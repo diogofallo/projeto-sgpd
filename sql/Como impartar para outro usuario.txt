@@ -1,0 +1,4 @@
+Primeiro cria-se o usuario novo no banco. Por exemplo: sgpd2
+
+Depois usa-se a linha abaixo
+C:\>imp IGNORE=Y FROMUSER=sgpd TOUSER=sgpd2

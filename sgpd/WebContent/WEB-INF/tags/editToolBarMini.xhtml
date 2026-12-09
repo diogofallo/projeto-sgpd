@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+				xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:t="http://www.mfap.com.br/tags">
+    
+    <c:if test="#{editable == null}"><c:set var="editable" value="true" /></c:if>
+    
+    <script>var deletar=false;</script>
+     
+    <f:loadBundle basename="messages" var="toolLabel" />
+    <h:panelGrid id="#{id}" columns="1" cellpadding="0" cellspacing="0">      
+		<rich:toolBar styleClass="toolBarCSS" id="editToolBar_#{id}" itemSeparator="line" width="1">
+			<rich:toolBarGroup rendered="#{menuAction.permissao.BInserir and editable}">
+				<h:commandLink id="btNew_#{id}" styleClass="toolBarLink" action="#{bean[actionNew]}">
+					<h:graphicImage value="/img/new_16.png" />
+					<ui:insert />
+				</h:commandLink>
+			</rich:toolBarGroup>
+			<rich:toolBarGroup rendered="#{menuAction.permissao.BAlterar and actionEdit != null and editable}">
+				<h:commandLink id="btEdit_#{id}" styleClass="toolBarLink" action="#{bean[actionEdit]}" disabled="#{selected eq null ? true : false}">
+					<h:graphicImage value="/img/edit_16.png" />
+					<ui:insert />
+				</h:commandLink>
+			</rich:toolBarGroup>
+			<rich:toolBarGroup rendered="#{menuAction.permissao.BVisualizar and actionView != null}">
+				<h:commandLink id="btView_#{id}" styleClass="toolBarLink" action="#{bean[actionView]}" disabled="#{selected eq null ? true : false}">
+					<h:graphicImage value="/img/view_16.png"/>
+					<ui:insert />
+				</h:commandLink>
+			</rich:toolBarGroup>
+			<rich:toolBarGroup rendered="#{menuAction.permissao.BRemover and actionDelete != null and editable}">
+				<h:commandLink id="btDelete_#{id}" styleClass="toolBarLink" onclick="if(! deletar) if(#{(selected eq null or disableDelete) ? false : true} ) { showModalPanel('#{id}_panDelete'); } return deletar;" action="#{bean[actionDelete]}" disabled="#{selected eq null ? true : false}">
+					<h:graphicImage value="/img/trash_16.png"/>
+					<ui:insert />
+				</h:commandLink>
+			</rich:toolBarGroup>
+		</rich:toolBar>
+	</h:panelGrid>
+	
+	<rich:modalPanel id="#{id}_panDelete">
+		<f:facet name="header"><h:outputText value="#{toolLabel['mfap.toolBar.delete_message_header']}" /></f:facet>
+		<f:facet name="controls"><h:graphicImage value="/img/close_16.png" style="cursor:pointer" onclick="hideModalPanel('#{id}_panDelete')" /></f:facet>
+		<h:outputText value="#{toolLabel['mfap.toolBar.delete_message']}" />
+		
+		<br />
+		<br />
+		<h:panelGrid columns="2">
+			<t:button id="#{id}_btD1" value="Confirmar" onclick="deletar = true; findObject('btDelete_#{id}').onclick(); return false;" />
+			<t:button id="#{id}_btD2" value="Cancelar" onclick="hideModalPanel('#{id}_panDelete'); return false;" />
+		</h:panelGrid>
+	</rich:modalPanel>
+</ui:composition>

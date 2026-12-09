@@ -1,0 +1,64 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template_prjAtivo.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.acompanhamento.lancamentoeconomico.resource.labels" />
+	<ui:param name="panelHeader" value="#{msg['edit.title']}" />
+	
+	<ui:define name="label">
+		#{prj.ativo.nome} - #{msg['title']}
+	</ui:define>
+	<ui:define name="body_projeto">
+		<h:panelGrid columns="3">
+			<h:panelGrid columns="2">
+				<t:text id="t_ano" label="label.ano" value="#{lancamentoEconomico.cicloProjeto.ciclo.sigla}" editable="false" />
+				<t:text id="t_mes" label="label.mes" value="#{lancamentoEconomico.mesSelected.label}" editable="false" />
+			</h:panelGrid>
+			<h:panelGrid columns="2" style="margin-left: 20px">
+				<t:text id="t_odi" label="label.odi" value="#{lancamentoEconomico.cicloProjeto.odi.numero}" editable="false" />
+				<t:text id="t_ods" label="label.ods" value="#{lancamentoEconomico.cicloProjeto.ods.numero}" editable="false" />
+			</h:panelGrid>
+			<h:panelGrid columns="2" style="margin-left: 20px">
+				<t:text id="t_cci" label="label.cci" value="#{lancamentoEconomico.cicloProjeto.cci.numero}" editable="false" />
+				<t:text id="t_ccd" label="label.ccd" value="#{lancamentoEconomico.cicloProjeto.ccd.numero}" editable="false" />
+			</h:panelGrid>
+		</h:panelGrid>
+		<t:separator />
+		
+		<rich:tabPanel switchType="ajax" selectedTab="#{utilAction.hmAux['tab_lanc_econ']}">
+			<rich:tab label="#{msg['tab.mao_obra_propria']}">
+				<f:subview id="lanc_econ-recurso_humano-proprio">
+					<ui:include src="lanc_econ-recurso_humano-proprio.xhtml" />
+				</f:subview>
+		   	</rich:tab>
+		   	<rich:tab label="#{msg['tab.mao_obra_terceiro']}">
+		   		<f:subview id="lanc_econ-recurso_humano-terceiro">
+					<ui:include src="lanc_econ-recurso_humano-terceiro.xhtml" />
+				</f:subview>
+		   	</rich:tab>
+		   	<rich:tab label="#{msg['tab.aplicacao_propria']}">
+		   		<f:subview id="lanc_econ-recurso_fisico-proprio">
+					<ui:include src="lanc_econ-recurso_fisico-proprio.xhtml" />
+				</f:subview>
+		   	</rich:tab>
+		   	<rich:tab label="#{msg['tab.aplicacao_terceiro']}">
+		   		<f:subview id="lanc_econ-recurso_fisico-terceiro">
+					<ui:include src="lanc_econ-recurso_fisico-terceiro.xhtml" />
+				</f:subview>
+		   	</rich:tab>
+   		</rich:tabPanel>
+   		
+   		<br />
+   		<t:button id="btSave" bean="#{lancamentoEconomico}" action="save" value="button.save" width="150" />
+		<t:button id="btCancel" bean="#{lancamentoEconomico}" action="cancel" value="button.cancel" width="150" immediate="true" />
+	</ui:define> 
+</ui:composition>

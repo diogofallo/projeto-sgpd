@@ -1,0 +1,37 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.cadastro.link.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body">
+		<h:form>
+		    <rich:panel header="#{msg['edit.title']}">
+		    	<h:panelGrid columns="2">
+		    		<t:text id="desc" label="edit.label.titulo" value="#{linkSelected.titulo}" 
+		    		width="250" editable="#{link.editable}" required="true" />
+		    		
+		    		<t:combo id="categoria" label="edit.label.tipo" value="#{linkSelected.categoriaLink}" required="true" editable="#{link.editable}"  
+		    		listItems="#{categoriaLink.all}" itemLabel="descricao" />
+		    		
+		    		<t:text id="url" label="edit.label.url" value="#{linkSelected.url}" 
+		    		width="400" editable="#{link.editable}" required="true" />
+		    	</h:panelGrid>
+		    	<br />
+		    	<t:button id="btSave" bean="#{link}" action="save" value="edit.button.save" rendered="#{link.editable}" />
+		    	<t:button id="btCancel" bean="#{link}" action="cancel" value="edit.button.cancel" immediate="true" />
+		    </rich:panel>
+	    </h:form>
+	</ui:define> 
+</ui:composition>

@@ -1,0 +1,41 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.cadastro.ciclo.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body">
+		<h:form>
+		    <rich:panel header="#{msg['edit.title']}">
+		    	<a:outputPanel ajaxRendered="true">
+			    	<h:panelGrid columns="2">
+			    		<t:lov idLov="lovPessoa" value="#{ciclo.pessoaLov.nome}" label="edit.coord.nome" bean="#{lov}" reset="reset"
+			    		beanClass="br.com.mfap.sgpd.prj.pessoa.model.PrjPessoa" orderBy="nome" />
+			    		
+			    		<t:text id="lov_cpf" label="edit.coord.cpf" value="#{ciclo.pessoaLov.cpfFormated}" editable="false" />
+	    				<t:text id="lov_nasc" label="edit.coord.nasc" value="#{ciclo.pessoaLov.dataNascimento}" editable="false" />
+	    				
+	    				<t:date id="data_inicio" label="edit.coord.data_inicio" value="#{ciclo.dataDeCoordenador}" />
+	    				<t:date id="data_fim" label="edit.coord.data_fim" value="#{ciclo.dataAteCoordenador}" />
+			    	</h:panelGrid>
+			    </a:outputPanel>
+		    	<br />
+		    	<t:button id="btNovo" bean="#{participante}" action="add" value="edit.button.novocoord" />
+		    	<t:button id="btSave" bean="#{ciclo}" action="saveChangeCoord" value="edit.button.save" />
+		    	<t:button id="btCancel" bean="#{ciclo}" action="backCoord" value="edit.button.cancel" immediate="true" />
+		    </rich:panel>
+	    </h:form>
+	    <ui:include src="ciclo-lov-coordenador.xhtml" />
+	</ui:define> 
+</ui:composition>

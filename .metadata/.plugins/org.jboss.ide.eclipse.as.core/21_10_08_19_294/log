@@ -1,0 +1,142 @@
+!SESSION 2009-01-27 13:25:40.675 -----------------------------------------------
+eclipse.buildId=M20080911-1700
+java.version=1.6.0_10
+java.vendor=Sun Microsystems Inc.
+BootLoader constants: OS=win32, ARCH=x86, WS=win32, NL=pt_BR
+Command-line arguments:  -os win32 -ws win32 -arch x86 -data C:\PROJETOS\SVN\MFAP\SGPD_JAVA_JBOSSDEVSTUDIO
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:09.487
+!MESSAGE 99 files modified in module sgpd-ear
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:17.644
+!MESSAGE 1465 files modified in module sgpd-ejb
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:27.767
+!MESSAGE 1570 files modified in module sgpd
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:27.799
+!MESSAGE 1 files modified in module lib/C:/PROJETOS/SVN/MFAP/SGPD_JAVA/sgpd-ear/EarContent/ojdbc6.jar
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:27.814
+!MESSAGE 1 files modified in module lib/C:/PROJETOS/SVN/MFAP/SGPD_JAVA/sgpd-ear/EarContent/iText-2.1.0.jar
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:27.825
+!MESSAGE 1 files modified in module lib/sgpd-ear/EarContent/antlr-2.7.6.jar
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:27.840
+!MESSAGE 1 files modified in module lib/sgpd-ear/EarContent/antlr-3.0ea8.jar
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:27.845
+!MESSAGE 1 files modified in module lib/sgpd-ear/EarContent/commons-jci-core-1.0-406301.jar
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:27.848
+!MESSAGE 1 files modified in module lib/sgpd-ear/EarContent/commons-jci-janino-2.4.3.jar
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:27.856
+!MESSAGE 1 files modified in module lib/sgpd-ear/EarContent/drools-compiler-3.0.5.jar
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:27.866
+!MESSAGE 1 files modified in module lib/sgpd-ear/EarContent/drools-core-3.0.5.jar
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:27.871
+!MESSAGE 1 files modified in module lib/sgpd-ear/EarContent/el-ri.jar
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:27.880
+!MESSAGE 1 files modified in module lib/sgpd-ear/EarContent/janino-2.4.3.jar
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:27.884
+!MESSAGE 1 files modified in module lib/sgpd-ear/EarContent/jboss-seam-debug.jar
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:27.888
+!MESSAGE 1 files modified in module lib/sgpd-ear/EarContent/jboss-seam-ioc.jar
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:27.891
+!MESSAGE 1 files modified in module lib/sgpd-ear/EarContent/jboss-seam-mail.jar
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:27.893
+!MESSAGE 1 files modified in module lib/sgpd-ear/EarContent/jboss-seam-pdf.jar
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:27.896
+!MESSAGE 1 files modified in module lib/sgpd-ear/EarContent/jboss-seam-remoting.jar
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:27.902
+!MESSAGE 1 files modified in module lib/sgpd-ear/EarContent/jboss-seam-ui.jar
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:27.915
+!MESSAGE 1 files modified in module lib/sgpd-ear/EarContent/jboss-seam.jar
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:27.924
+!MESSAGE 1 files modified in module lib/sgpd-ear/EarContent/jbpm-3.1.4.jar
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:27.931
+!MESSAGE 1 files modified in module lib/sgpd-ear/EarContent/jsf-facelets.jar
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:27.935
+!MESSAGE 1 files modified in module lib/sgpd-ear/EarContent/jstl.jar
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:27.939
+!MESSAGE 1 files modified in module lib/sgpd-ear/EarContent/oscache-2.3.2.jar
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:27.943
+!MESSAGE 1 files modified in module lib/sgpd-ear/EarContent/richfaces-api-3.1.4.GA.jar
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:28.021
+!MESSAGE 1 files modified in module lib/sgpd-ear/EarContent/richfaces-impl-3.1.4.GA.jar
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:28.057
+!MESSAGE 1 files modified in module lib/sgpd-ear/EarContent/richfaces-ui-3.1.4.GA.jar
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:28.065
+!MESSAGE 1 files modified in module lib/sgpd-ear/EarContent/standard.jar
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:28.079
+!MESSAGE 1 files modified in module lib/sgpd-ear/EarContent/stringtemplate-2.3b6.jar
+
+!ENTRY org.jboss.ide.eclipse.as.core 0 33685505 2009-01-27 13:31:28.084
+!MESSAGE 1 files modified in module lib/sgpd-ear/EarContent/zip.jar
+
+!ENTRY org.jboss.ide.eclipse.as.core 2 0 2009-01-27 13:31:28.085
+!MESSAGE No publisher found for module DeletedModule[josefas,org.eclipse.jst.j2ee.server:josefas]
+
+!ENTRY org.jboss.ide.eclipse.as.core 1 16842760 2009-01-27 13:31:30.462
+!MESSAGE Server Starting
+
+!ENTRY org.jboss.ide.eclipse.as.core 2 16908288 2009-01-27 13:31:36.509
+!MESSAGE jmx not bound
+!STACK 0
+javax.naming.NameNotFoundException: jmx not bound
+	at org.jnp.server.NamingServer.getBinding(NamingServer.java:529)
+	at org.jnp.server.NamingServer.getBinding(NamingServer.java:537)
+	at org.jnp.server.NamingServer.getObject(NamingServer.java:543)
+	at org.jnp.server.NamingServer.lookup(NamingServer.java:267)
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:39)
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:25)
+	at java.lang.reflect.Method.invoke(Method.java:597)
+	at sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:305)
+	at sun.rmi.transport.Transport$1.run(Transport.java:159)
+	at java.security.AccessController.doPrivileged(Native Method)
+	at sun.rmi.transport.Transport.serviceCall(Transport.java:155)
+	at sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:535)
+	at sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:790)
+	at sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:649)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.runTask(ThreadPoolExecutor.java:886)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:908)
+	at java.lang.Thread.run(Thread.java:619)
+	at sun.rmi.transport.StreamRemoteCall.exceptionReceivedFromServer(StreamRemoteCall.java:255)
+	at sun.rmi.transport.StreamRemoteCall.executeCall(StreamRemoteCall.java:233)
+	at sun.rmi.server.UnicastRef.invoke(UnicastRef.java:142)
+	at org.jnp.server.NamingServer_Stub.lookup(Unknown Source)
+	at org.jnp.interfaces.NamingContext.lookup(NamingContext.java:667)
+	at org.jnp.interfaces.NamingContext.lookup(NamingContext.java:627)
+	at javax.naming.InitialContext.lookup(InitialContext.java:392)
+	at org.jboss.ide.eclipse.as.core.extensions.jmx.JMXSafeRunner.run(JMXSafeRunner.java:56)
+	at org.jboss.ide.eclipse.as.core.extensions.jmx.JMXSafeRunner.run(JMXSafeRunner.java:35)
+	at org.jboss.ide.eclipse.as.core.extensions.polling.JMXPoller$PollerRunnable.run(JMXPoller.java:109)
+	at java.lang.Thread.run(Thread.java:619)
+
+!ENTRY org.jboss.ide.eclipse.as.core 1 16908290 2009-01-27 13:31:44.778
+!MESSAGE Server is starting
+
+!ENTRY org.jboss.ide.eclipse.as.core 1 16842769 2009-01-27 13:32:15.485
+!MESSAGE Server Startup Succeeded

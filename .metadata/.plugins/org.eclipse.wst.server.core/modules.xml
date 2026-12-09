@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<modules>
+  <module moduleId="org.jboss.ide.eclipse.as.core.PackageModuleFactory:1"/>
+  <module moduleId="org.eclipse.jst.jee.server:sgpd-ejb"/>
+  <module moduleId="org.eclipse.jst.jee.server:sgpd-ear"/>
+  <module moduleId="org.eclipse.jst.jee.server:sgpd" serverId="21_10_08_19_294"/>
+</modules>

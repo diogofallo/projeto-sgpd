@@ -1,0 +1,94 @@
+Tue Nov 18 09:53:42 GMT-03:00 2008  [debug] AvalonLogSystem initialized using logfile 'C:\PROJETOS\SVN\MFAP\SGPD_JAVA\.metadata\.plugins\org.jboss.tools.jst.web.ui\velocity.log'
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] ************************************************************** 
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] Starting Jakarta Velocity v1.3.1
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] RuntimeInstance initializing.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] Default Properties File: org\apache\velocity\runtime\defaults\velocity.properties
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] Trying to use logger class org.apache.velocity.runtime.log.AvalonLogSystem
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] Using logger class org.apache.velocity.runtime.log.AvalonLogSystem
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] Default ResourceManager initializing. (class org.apache.velocity.runtime.resource.ResourceManagerImpl)
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] Resource Loader Instantiated: org.apache.velocity.runtime.resource.loader.FileResourceLoader
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] FileResourceLoader : initialization starting.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] FileResourceLoader : adding path 'C:\PROJETOS\SVN\MFAP\SGPD_JAVA\.metadata\.plugins\org.jboss.tools.common.projecttemplates\templates\jsf-1.2-facelets\FaceletsBlankWithoutLibs'
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] FileResourceLoader : initialization complete.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] ResourceCache : initialized. (class org.apache.velocity.runtime.resource.ResourceCacheImpl)
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] Default ResourceManager initialization complete.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] Loaded System Directive: org.apache.velocity.runtime.directive.Literal
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] Loaded System Directive: org.apache.velocity.runtime.directive.Macro
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] Loaded System Directive: org.apache.velocity.runtime.directive.Parse
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] Loaded System Directive: org.apache.velocity.runtime.directive.Include
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] Loaded System Directive: org.apache.velocity.runtime.directive.Foreach
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] Created: 20 parsers.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] Velocimacro : initialization starting.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] Velocimacro : adding VMs from VM library template : VM_global_library.vm
+Tue Nov 18 09:53:42 GMT-03:00 2008  [error] ResourceManager : unable to find resource 'VM_global_library.vm' in any resource loader.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] Velocimacro : error using  VM library template VM_global_library.vm : org.apache.velocity.exception.ResourceNotFoundException: Unable to find resource 'VM_global_library.vm'
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] Velocimacro :  VM library template macro registration complete.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] Velocimacro : allowInline = true : VMs can be defined inline in templates
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] Velocimacro : allowInlineToOverride = false : VMs defined inline may NOT replace previous VM definitions
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] Velocimacro : allowInlineLocal = false : VMs defined inline will be  global in scope if allowed.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] Velocimacro : messages on  : VM system will output logging messages
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] Velocimacro : autoload off  : VM system will not automatically reload global library macros
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] Velocimacro : initialization complete.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [info] Velocity successfully started.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 7,column 21] : ${basedir} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 8,column 41] : ${basedir} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 9,column 40] : ${webroot.dir} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 15,column 29] : ${webinf.dir} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 16,column 29] : ${webinf.dir} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 17,column 29] : ${webinf.dir} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 18,column 29] : ${webinf.dir} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 19,column 29] : ${webinf.dir} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 20,column 29] : ${webinf.dir} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 21,column 29] : ${webinf.dir} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 22,column 29] : ${webinf.dir} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 23,column 29] : ${webinf.dir} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 24,column 29] : ${classpath.external} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 25,column 29] : ${classpath} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 38,column 22] : ${webinf.dir} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 51,column 45] : ${webinf.dir} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 59,column 20] : ${webinf.dir} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 60,column 20] : ${webinf.dir} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 69,column 19] : ${build.dir} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 71,column 18] : ${webroot.dir} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 72,column 18] : ${build.dir} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 72,column 31] : ${project.distname} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 73,column 17] : ${webinf.dir} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 74,column 32] : ${build.dir} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 82,column 22] : ${deploy.dir} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 82,column 36] : ${project.distname} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 83,column 21] : ${deploy.dir} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 83,column 35] : ${project.distname} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 84,column 20] : ${build.dir} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 84,column 33] : ${project.distname} is not a valid reference.
+Tue Nov 18 09:53:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 84,column 65] : ${deploy.dir} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 7,column 21] : ${basedir} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 8,column 41] : ${basedir} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 9,column 40] : ${webroot.dir} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 15,column 29] : ${webinf.dir} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 16,column 29] : ${webinf.dir} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 17,column 29] : ${webinf.dir} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 18,column 29] : ${webinf.dir} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 19,column 29] : ${webinf.dir} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 20,column 29] : ${webinf.dir} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 21,column 29] : ${webinf.dir} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 22,column 29] : ${webinf.dir} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 23,column 29] : ${webinf.dir} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 24,column 29] : ${classpath.external} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 25,column 29] : ${classpath} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 38,column 22] : ${webinf.dir} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 51,column 45] : ${webinf.dir} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 59,column 20] : ${webinf.dir} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 60,column 20] : ${webinf.dir} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 69,column 19] : ${build.dir} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 71,column 18] : ${webroot.dir} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 72,column 18] : ${build.dir} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 72,column 31] : ${project.distname} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 73,column 17] : ${webinf.dir} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 74,column 32] : ${build.dir} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 82,column 22] : ${deploy.dir} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 82,column 36] : ${project.distname} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 83,column 21] : ${deploy.dir} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 83,column 35] : ${project.distname} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 84,column 20] : ${build.dir} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 84,column 33] : ${project.distname} is not a valid reference.
+Tue Nov 18 10:10:42 GMT-03:00 2008   [warn] org.apache.velocity.runtime.exception.ReferenceException: reference : template =  [line 84,column 65] : ${deploy.dir} is not a valid reference.

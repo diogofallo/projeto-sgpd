@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- <?xml version='1.0' encoding='UTF-8' ?> -->
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:c="http://java.sun.com/jstl/core"
+	xmlns:t="http://www.mfap.com.br/tags" template="/layout/template.xhtml">
+	<ui:param name="resourceBundle"
+		value="br.com.mfap.sgpd.xml.gestao.cadastro.projeto.resource.labels" />
+	<ui:define name="label">
+        #{msg['title']}
+    </ui:define>
+	<ui:define name="body">
+		<h:form id="frm1">
+			<c:if
+				test="#{(GestaoProjetoBean.gestaoAtivo.id ne null) or (GestaoProjetoBean.boolNovo)}">
+				<f:view beforePhaseListener="#{GestaoProjetoBean.inicializa}">
+					<rich:panel header="#{msg['panel.titulo']}">
+						<table border="0" cellspacing="10">
+						<tr>
+                                <td><t:text id="cpCodAneel" label="label.codaneel"
+                                    value="#{GestaoProjetoBean.facade.selected.codanell}"
+                                    width="200" editable="#{GestaoProjetoBean.facade.selected.novo}">
+                                </t:text></td>
+                            </tr>
+							<tr>
+								<td><t:text id="txtcodigo" label="label.nome" width="200"
+									required="true"
+									value="#{GestaoProjetoBean.facade.selected.nome}" /></td>
+							</tr>
+							<tr>
+								<td><t:text id="cpDuracao" label="label.duracao"
+									required="true"
+									value="#{GestaoProjetoBean.facade.selected.duracao}"
+									width="200">
+								</t:text></td>
+							</tr>
+							<tr>
+								<td><t:textAreae9 id="txtdescricao" label="label.titulo"
+									value="#{GestaoProjetoBean.facade.selected.titulo}" width="600"
+									rows="5" required="true" readonly="false" rendered="true"
+									maxlength="200" /></td>
+							</tr>
+							<tr>
+								<td><h:outputText value="#{msg['label.participante']}" /><br />
+								<h:selectOneMenu id="cpParticipante"
+									value="#{GestaoProjetoBean.facade.selected.idGerente}"
+									style=" width : 600px;">
+									<f:selectItems value="#{GestaoProjetoBean.resultListPessoas}" />
+								</h:selectOneMenu></td>
+							</tr>
+							<tr>
+								<td><t:button id="btngravar" value="button.salvar"
+									bean="#{GestaoProjetoBean}" action="save" width="120" /> <t:button
+									id="btncancel" value="Cancelar" bean="#{GestaoProjetoBean}"
+									action="cancel" width="120" immediate="true" /></td>
+							</tr>
+						</table>
+					</rich:panel>
+				</f:view>
+			</c:if>
+			<c:if
+				test="#{(GestaoProjetoBean.gestaoAtivo.id eq null) and (not GestaoProjetoBean.boolNovo)}">
+				<h:panelGrid columns="1">
+					<h:outputText value="#{msg['label.definirativo']}"
+						style="font-size: 18px" />
+				</h:panelGrid>
+				<t:separator />
+				<t:button id="selecionaProjeto" bean="#{GestaoProjetoBean}"
+					action="menuPage" value="button.selecionar" width="200"
+					ajax="true" />
+				<t:separator />
+				<t:button id="CadastrarProjeto" bean="#{GestaoProjetoBean}"
+					action="novo" value="button.novo" width="200"
+					reRender="frm1" ajax="true" />
+			</c:if>
+		</h:form>
+	</ui:define>
+</ui:composition>
+

@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:t="http://www.mfap.com.br/tags" template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.xml.cadastro.projetointeresse.resource.labels" />
+
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}" />
+	</ui:define>
+	<ui:define name="body">
+
+		<h:form id="form1"> 
+			
+			     <rich:panel header="#{msg['edit.panel.title.cadinteresse']}">
+	               
+	
+					<h:panelGrid columns="6" cellspacing="10">
+						<t:text id="projeto" label="edit.label.projeto" value="#{ProjetoInteresseBean.camposModel.id}"
+								editable="false" required="true" />
+								
+						<t:text id="nAneel" label="edit.label.naneel" value="#{ProjetoInteresseBean.camposModel.numAneel}"
+								editable="false" required="true" />
+								
+						<t:text id="nomeProj" label="edit.label.nomeproj" value="#{ProjetoInteresseBean.camposModel.nome}"
+								editable="false" required="true" />
+					</h:panelGrid> 
+					<br/>
+					<h:panelGrid columns="4" cellspacing="1">
+						<t:text id="label" label="edit.label.msg" editable="false" required="true" width="150" />
+						<h:selectOneMenu id="interesse" value = "#{ProjetoInteresseBean.camposModel.interesse}" disabled="#{ProjetoInteresseBean.desativado}">
+	                    	            <f:selectItem itemValue="2" itemLabel=" "/>
+	                        	        <f:selectItem itemValue="1" itemLabel="#{msg['edit.combo.sim']}"/>
+	                            	    <f:selectItem itemValue="0" itemLabel="#{msg['edit.combo.nao']}"/>
+	               		</h:selectOneMenu>	               		
+	               		<h:outputLabel id ="msgErro" style="color:red;text-align:left;font-weight:bold" value="#{ProjetoInteresseBean.msgErro}"/><br/>
+	               		
+	               </h:panelGrid>
+	               <br/>
+	               <t:textAreae9 id="obs" label="txtarea.obscomplementar" value="#{ProjetoInteresseBean.camposModel.observacao}" width="600" rows="10" maxlength="2000" disabled="#{ProjetoInteresseBean.desativado}"/><br/>
+	               <h:outputLabel id="status" style="color:red;text-align:left;font-weight:bold" value="#{ProjetoInteresseBean.camposDAO.status}"/><br/>
+	
+	               <hr/><br/>
+	
+					
+	                <t:button id="btSalvar" bean="#{ProjetoInteresseBean}" action="salvaProjetoInteresseBean" value="edit.button.salvar" width="120" disabled="#{ProjetoInteresseBean.btSalvar}" ajax="true" reRender="btAcao, interesse, obs, msgErro, status"/>
+	                <t:button id="btAcao" bean="#{ProjetoInteresseBean}" action="cancelaProjetoInteresseBean" value="#{ProjetoInteresseBean.strBtAcao}" width="120" disabled="#{ProjetoInteresseBean.btAcao}" immediate="true"/>
+
+	            </rich:panel>
+				
+	    </h:form>		
+		
+		
+		
+		<h:form>
+			<rich:modalPanel resizeable="false" id="janelaCarregar" width="172"
+				height="60" style="text-align:center;font-weight:bold;">
+				<rich:spacer height="24" />
+				<h:outputText value="Carregando..." />
+			</rich:modalPanel>
+
+			<a4j:status id="status1"
+				onstart="Richfaces.showModalPanel('janelaCarregar')"
+				onstop="Richfaces.hideModalPanel('janelaCarregar')" />
+		</h:form>
+
+	</ui:define>
+</ui:composition>
+

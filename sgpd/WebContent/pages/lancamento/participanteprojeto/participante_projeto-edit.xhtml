@@ -1,0 +1,60 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.lancamento.participanteprojeto.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body">
+		<h:form>
+		    <rich:panel header="#{msg['search.title']}">
+		    	<a:outputPanel ajaxRendered="true">
+			    	<h:panelGrid columns="2">
+			    		<t:lov 
+			    		  idLov="lovPessoa" 
+			    		  value="#{titularizacaoSelected.nome eq null ? 'Recurso Humano' : titularizacaoSelected.nome}" 
+			    		  label="pessoa.nome"			    		   			    		  
+  			    		  bean="#{participanteProjeto}" 
+  			    		  reset="select" 
+  			    		  editable="#{participanteProjeto.editable}"
+  			    		  RHlabel="button.recursohumano"
+  			    		  RHrendered="#{participanteProjetoSelected.pessoa.nome ne null}"
+  			    		  RHaction="recursohumano"
+  			    		  RHajax="true"  			    		  
+  			    		  />
+			    		
+			    		<t:text id="lov_cpf" label="pessoa.cpf" value="#{participanteProjetoSelected.pessoa.cpfFormated}" editable="false" />
+			    		
+			    		<t:combo id="entidade" label="entidade_empregadora" value="#{participanteProjetoSelected.entidadeEmpregadora}" 
+			    		required="true" listItems="#{participanteProjeto.allEntidadeEmpregadoraList}" itemLabel="razaoSocial" editable="#{participanteProjeto.editable}" />
+			    		
+			    		<t:combo id="funcao" label="funcao"  value="#{participanteProjetoSelected.funcaParticipante}" itemLabel="descricao" required="true" editable="#{participanteProjeto.editable}">
+							<f:selectItems value="#{participanteProjeto.allFuncaoParticipante}" />
+						</t:combo>
+			    		
+			    		<t:combo id="categoria" label="categoria" value="#{participanteProjetoSelected.categoriaParticipante}" required="true" itemLabel="descricao" editable="#{participanteProjeto.editable}">
+			    			<f:selectItems value="#{participanteProjeto.allCategoriaParticipante}" />
+			    		</t:combo>
+			    		
+			    		<t:text id="custo" label="custo_hora" value="#{participanteProjetoSelected.custoHora}" width="100" editable="#{participanteProjeto.editable}" converter="#{utilAction.doubleConverter}" />
+			    	</h:panelGrid>
+		    	</a:outputPanel>
+		    	
+		    	<br />
+		    	<t:button id="btSave" bean="#{participanteProjeto}" action="save" value="button.save" width="150" rendered="#{participanteProjeto.editable}" />
+		    	<t:button id="btCancel" bean="#{participanteProjeto}" action="cancel" value="button.cancel" width="150" immediate="true" />
+		    </rich:panel>
+	    </h:form>
+	    <ui:include src="participante_projeto-lov-pessoa.xhtml" />
+	</ui:define> 
+</ui:composition>

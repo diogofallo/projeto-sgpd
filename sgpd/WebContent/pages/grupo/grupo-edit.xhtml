@@ -1,0 +1,123 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.grupo.resource.labels" />
+	<ui:define name="header">
+		<f:verbatim>
+			<script>
+				//<![CDATA[
+				
+					function selectAllByName(name, value) {
+						var e = document.forms['form'].elements;
+						var qtde = e.length;
+						
+						for(var i=0; i < qtde; i++) {
+							if(e[i].name.indexOf(name, 0) > 0) {
+								if(! e[i].disabled) {
+									e[i].checked = value;
+								}
+							}
+						}
+					}
+					
+				//]]>
+			</script>
+		</f:verbatim>
+	</ui:define>
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body">
+		<h:form id="form">
+		    <rich:panel header="#{msg['edit.title']}">
+		    	<h:panelGrid columns="2">
+		    		<t:text id="nome" label="edit.label.nome" value="#{grupoSelected.nome}" required="true" editable="#{grupoAction.editable}" />
+		    	</h:panelGrid>
+		    	<br />
+		    	<rich:tabPanel  switchType="server" >
+		    		<rich:tab label="#{msg['edit.tab.features']}" rendered="#{grupoAction.editable}">
+
+    					<t:list value="#{grupoAction.listaDisponiveis}" selection="#{grupoAction.listaSelecionados}" width="300" >
+    						<rich:column>
+    							<f:facet name="header">#{msg['edit.listShuttle.col']}</f:facet>
+    							<h:selectBooleanCheckbox value="#{item.selecionado}"  rendered="#{item.menuPai == null}" />
+		    					<h:graphicImage value="/img/ico_parent_menu.gif" rendered="#{item.menuPai == null}" style="position:relative;top:1px;left:-3px;"/>
+    							<h:selectBooleanCheckbox value="#{item.selecionado}"  rendered="#{item.menuPai != null}" style="margin-left: 16px;"/>    							
+		    					<h:graphicImage value="/img/ico_common.gif" rendered="#{item.menuPai != null}" style="position:relative;top:1px;left:-3px;"/>
+			    				<h:outputLabel value=" #{labelMenu[item.nome]}" style="white-space: no-wrap;position:relative;top:-3px;left:-4px;"/>
+    						</rich:column>
+    					</t:list>
+
+		    		</rich:tab>
+		    		<rich:tab label="#{msg['edit.tab.permission']}">
+		    			<h:panelGrid columns="1" cellpadding="0" cellspacing="0" width="700">
+		    				
+		    				<rich:dataTable id="tabPermissao" value="#{grupoAction.permissoes}" var="row" rowKeyVar="rk">
+			    				<f:facet name="header">
+			    					<rich:columnGroup>
+			    						<rich:column width="400"><h:outputText value="#{msg['edit.tabPermissao.feature']}" /></rich:column>
+			    						<rich:column width="80"><h:outputText value="Todos" /></rich:column>
+			    						<rich:column width="80"><h:outputText value="#{msg['edit.tabPermissao.insert']}" /></rich:column>
+			    						<rich:column width="80"><h:outputText value="#{msg['edit.tabPermissao.update']}" /></rich:column>
+			    						<rich:column width="80"><h:outputText value="#{msg['edit.tabPermissao.delete']}" /></rich:column>
+			    						<rich:column width="80"><h:outputText value="#{msg['edit.tabPermissao.view']}" /></rich:column>
+			    					</rich:columnGroup>
+			    				</f:facet>
+			    				<!-- f:facet name="footer">
+			    					<rich:datascroller for="tabPermissao"></rich:datascroller>
+			    				</f:facet-->
+								<rich:column>
+									<f:facet name="header"><h:outputText value="-" /></f:facet>
+									<h:graphicImage value="/img/ico_parent_menu.gif" rendered="#{row.menu.menuPai == null}" />
+			    					<h:graphicImage value="/img/ico_common.gif" rendered="#{row.menu.menuPai != null}" style="margin-left: 10px" />
+			    					<h:outputText value=" #{labelMenu[row.menu.nome]}" style="white-space: no-wrap;" />
+								</rich:column>
+								<rich:column style="text-align: center">
+									<f:facet name="header"><h:outputText value="-" /></f:facet>
+									<h:selectBooleanCheckbox id="sel" onclick="selectAllByName(':tabPermissao:#{rk}:ck', this.checked)" 
+									disabled="#{not grupoAction.editable or row.menu.menuPai eq null}" />
+								</rich:column>
+								<rich:column style="text-align: center">
+									<f:facet name="header"><h:selectBooleanCheckbox onclick="selectAllByName('ck_ins', this.checked)" 
+									disabled="#{not grupoAction.editable}"/></f:facet>
+									<h:selectBooleanCheckbox id="ck_ins" 
+									value="#{row.BInserir}" disabled="#{not grupoAction.editable or row.menu.menuPai eq null}" />
+								</rich:column>
+								<rich:column style="text-align: center">
+									<f:facet name="header"><h:selectBooleanCheckbox onclick="selectAllByName('ck_alt', this.checked)" 
+									disabled="#{not grupoAction.editable}"/></f:facet>
+									<h:selectBooleanCheckbox  id="ck_alt" 
+									value="#{row.BAlterar}" disabled="#{not grupoAction.editable or row.menu.menuPai eq null}" />
+								</rich:column>
+								<rich:column style="text-align: center">
+									<f:facet name="header"><h:selectBooleanCheckbox onclick="selectAllByName('ck_rem', this.checked)" 
+									disabled="#{not grupoAction.editable}"/></f:facet>
+									<h:selectBooleanCheckbox id="ck_rem" 
+									value="#{row.BRemover}" disabled="#{not grupoAction.editable or row.menu.menuPai eq null}" />
+								</rich:column>
+								<rich:column style="text-align: center">
+									<f:facet name="header"><h:selectBooleanCheckbox onclick="selectAllByName('ck_vis', this.checked)" 
+									disabled="#{not grupoAction.editable}"/></f:facet>
+									<h:selectBooleanCheckbox id="ck_vis"  
+									value="#{row.BVisualizar}" disabled="#{not grupoAction.editable or row.menu.menuPai eq null}" />
+								</rich:column>
+							</rich:dataTable>
+
+		    			</h:panelGrid>
+		    		</rich:tab>
+		    	</rich:tabPanel>
+		    	<t:button id="btSave" bean="#{grupoAction}" action="save" value="edit.button.save" rendered="#{grupoAction.editable and grupoAction.permissoesEditando}" />
+		    	<t:button id="btCancel" bean="#{grupoAction}" action="cancel" value="edit.button.cancel" immediate="true" />
+		    </rich:panel>
+	    </h:form>
+	</ui:define> 
+</ui:composition>

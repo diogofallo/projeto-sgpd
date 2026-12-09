@@ -1,0 +1,8 @@
+#Tue Jan 27 13:34:48 GMT-03:00 2009
+org.jboss.ide.eclipse.as.ui.defaultWebServer=21_10_08_19_294
+org.jboss.ide.eclipse.as.ui.views.server.providers.EventLogViewProvider.showTimestamp=2
+org.jboss.ide.eclipse.as.ui.views.server.providers.EventLogViewProvider.eventOnTop=1
+eclipse.preferences.version=1
+org.jboss.ide.eclipse.as.ui.preferences.enabledDecorators.1=true
+org.jboss.ide.eclipse.as.ui.views.server.providers.EventLogViewProvider.groupByCategory=2
+org.jboss.ide.eclipse.as.ui.preferences.disabled.automatic.server.view=true

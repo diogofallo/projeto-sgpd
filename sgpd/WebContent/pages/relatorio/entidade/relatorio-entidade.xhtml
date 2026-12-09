@@ -1,0 +1,68 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.relatorio.entidade.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+    <ui:define name="body">
+		<h:form>
+        	
+        	<table border="0">
+        		<tr>
+					<td>            	
+						<h:outputLabel value="#{msg['relatorio.label.grupo']}" for="cpGrupos" />
+					</td><td>
+						<h:selectOneMenu id="cpGrupos" value="#{relatorioEntidade.grupoSelected}" converter="#{utilAction.selectOneMenuConverter}" style=" width : 250px;">
+        	        		<c:forEach items="#{relatorioEntidade.grupoList}" var="item">
+            	        		<f:selectItem itemLabel="#{item.titulo}" itemValue="#{item}" />
+                			</c:forEach>
+                			<a:support event="onchange" reRender="cpProjetos, cpEntidades"/>                	
+						</h:selectOneMenu> 
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<h:outputLabel value="#{msg['relatorio.label.projetos']}" for="cpProjetos" />
+					</td>
+					<td>
+						<h:selectOneMenu id="cpProjetos" value="#{relatorioEntidade.projetoSelected}" converter="#{utilAction.selectOneMenuConverter}" style=" width : 250px;">
+							<c:forEach items="#{relatorioEntidade.projetoList}" var="item">
+								<f:selectItem itemLabel="#{item.nome}" itemValue="#{item}" />
+							</c:forEach>
+							<a:support event="onchange" reRender="cpEntidades"/>                	
+						</h:selectOneMenu> 
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<h:outputLabel value="#{msg['relatorio.label.entidade']}" for="cpEntidades"/>
+					</td>
+					<td>
+						<h:selectOneMenu id="cpEntidades" value="#{relatorioEntidade.entidadeSelected}" converter="#{utilAction.selectOneMenuConverter}" style=" width : 250px;">
+							<c:forEach items="#{relatorioEntidade.entidadeList}" var="item">
+								<f:selectItem itemLabel="#{item.razaoSocial}" itemValue="#{item}" />
+							</c:forEach>   	   
+						</h:selectOneMenu>
+					</td>
+				</tr>
+			</table>	
+        
+	        <br />
+	        
+    	    <t:button id="btAbrir" bean="#{relatorioEntidade}" action="AbrirRelatorio" value="#{msg['relatorio.abrir']}" width="120" />    	    	    
+	    </h:form>
+        
+    </ui:define> 
+</ui:composition>

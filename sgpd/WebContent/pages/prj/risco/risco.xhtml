@@ -1,0 +1,47 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template_prjAtivo.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.prj.risco.resource.labels" />
+	<ui:param name="panelHeader" value="#{msg['risco.title']}" />
+	
+	<ui:define name="label">
+		#{prj.ativo.nome} - #{msg['title']}
+	</ui:define>
+	<ui:define name="body_projeto">
+
+   		<rich:tabPanel  immediate="true">
+   			<rich:tab label="#{msg['risco.tab.fatores']}">
+   				<h:panelGrid columns="1">
+   					<t:textArea id="fatores" label="risco.label.fatores" value="#{prj.ativo.risco.fatores}" 
+   					editable="false" width="700" rows="20" />
+   				</h:panelGrid>
+   			</rich:tab>
+   			<rich:tab label="#{msg['risco.tab.classificacao']}" id="tabClassif">
+   				<h:panelGrid columns="1">
+   					<t:text id="classificacao" label="risco.label.classificacao" editable="false" />
+   					<t:list value="#{prj.ativo.classificacaoRiscoList}" width="500" height="200">
+		    			<rich:column width="350">
+		    				<f:facet name="header"><h:outputLabel style="font-weight: bold" value="#{msg['risco.list.tipo']}" /></f:facet>
+		    				<h:outputLabel value="#{item.tipoRisco.descricao}" />
+		    			</rich:column>
+		    			<rich:column width="150">
+		    				<f:facet name="header"><h:outputLabel style="font-weight: bold" value="#{msg['risco.list.probabilidade']}" /></f:facet>
+		    				<h:outputLabel value="#{item.probabilidadeRisco.descricao}" />
+		    			</rich:column>
+		    		</t:list>
+   				</h:panelGrid>
+   			</rich:tab>
+   		</rich:tabPanel>
+
+	</ui:define> 
+</ui:composition>

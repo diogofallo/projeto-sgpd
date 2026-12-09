@@ -1,0 +1,61 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"                
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template_prjAtivo.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.acompanhamento.memorias.resource.labels" />
+	<ui:param name="panelHeader" value="#{msg['search.title']}" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body_projeto">
+	
+		    	<h:panelGrid columns="2">
+		    		<t:text id="titulo" label="label.memoria.titulo" value="#{projetoMemoria.hmFilter['titulo']}" width="250" />
+					
+					<t:combo id="tipoMemoria" label="label.memoria.tipo" value="#{projetoMemoria.hmFilter['tipoMemoria']}" 
+				    		required="false" listItems="#{projetoMemoria.allTipoMemoria}" itemLabel="descricao" >
+						<a:support  event="onchange" reRender="categoriaMemoria" ajaxSingle="true"/>
+					</t:combo>
+					
+					<t:combo id="categoriaMemoria" label="label.memoria.categoria" value="#{projetoMemoria.hmFilter['categoriaMemoria']}" 
+				    		required="false" listItems="#{projetoMemoria.categoriaMemoria}" itemLabel="descricao" />
+
+		    	</h:panelGrid>
+		    	<br />
+		    	<t:button id="find" bean="#{projetoMemoria}" action="find" value="button.search" width="150"
+		    		ajax="true" reRender="tabSelecao, pan"/>		    	
+		    	<t:separator />
+
+	    	 	<t:editToolBar id="pan" bean="#{projetoMemoria}" selected="#{projetoMemoriaSelected}"
+		    	 actionNew="add" actionDelete="delete" actionView="view" actionEdit="edit" />
+		    	  
+	    		<t:table id="tabSelecao" value="#{projetoMemoriaResultList}" compareId="#{projetoMemoriaSelected.id}" maxPages="5" rows="5">
+	    			<f:facet name="header">
+		    			<rich:columnGroup>
+		    				<rich:column width="200"><h:outputText value="#{msg['label.memoria.titulo']}" /></rich:column>
+		    				<rich:column width="100"><h:outputText value="#{msg['label.memoria.data']}" /></rich:column>
+		    				<rich:column width="100"><h:outputText value="#{msg['label.memoria.tipo']}" /></rich:column>
+		    				<rich:column width="100"><h:outputText value="#{msg['label.memoria.categoria']}" /></rich:column>
+		    				<rich:column width="250"><h:outputText value="#{msg['label.memoria.titulo.arquivo']}" /></rich:column>
+	    				</rich:columnGroup>
+		    		</f:facet>
+	  				<rich:column width="200"><h:outputText value="#{row.titulo}" /></rich:column>
+	  				<rich:column width="100"><h:outputText value="#{row.data}" /></rich:column>
+	  				<rich:column width="100"><h:outputText value="#{row.categoriaMemoria.tipoMemoria.descricao}" /></rich:column>
+	  				<rich:column width="100"><h:outputText value="#{row.categoriaMemoria.descricao}" /></rich:column>
+	  				<rich:column width="250"><t:upload bean="#{row}" data="arquivo" fileName="arquivoTitulo" editable="false" /></rich:column>
+
+    				<t:selectColumn bean="#{projetoMemoria}" action="select" reRender="pan" />
+		    	</t:table>
+	</ui:define> 
+</ui:composition>

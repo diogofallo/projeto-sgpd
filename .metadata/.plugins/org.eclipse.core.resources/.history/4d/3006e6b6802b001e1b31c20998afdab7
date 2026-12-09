@@ -1,0 +1,167 @@
+package br.com.mfap.sgpd.XML.projeto.prorrogacao.action;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+
+import javax.faces.event.PhaseEvent;
+import javax.faces.model.SelectItem;
+
+import enove.OrdenaSelectItems;
+
+import br.com.mfap.sgpd.XML.projeto.prorrogacao.facade.PdProjetoProrrogacaoDAO;
+import br.com.mfap.sgpd.XML.projeto.prorrogacao.model.PdProjetoProrrogacaoModel;
+import br.com.mfap.sgpd.XML.projeto.prorrogacao.model.ProjetosDuracaoModel;
+import br.com.mfap.sgpd.template.GenericAction;
+
+public class PdProjetoProrrogacaoBean{
+	
+	private PdProjetoProrrogacaoModel campos;
+	private ProjetosDuracaoModel camposList;
+	
+	private String idProjeto;
+	private String status = "";
+	
+	private boolean editable, alteraReg;
+	private boolean abilitaXML;
+	
+	private List<ProjetosDuracaoModel> resultListDuracao;
+	private List<SelectItem> resultListProjetos;
+	private List<SelectItem> mesDuracao;
+	
+	public String getIdProjeto() {
+		return idProjeto;
+	}
+
+	public void setIdProjeto(String idProjeto) {
+		this.idProjeto = idProjeto;
+	}
+	
+	public PdProjetoProrrogacaoBean() {
+		this.campos = null;
+		//campos = new PdProjetoProrrogacaoModel();
+		
+		resultListProjetos = new ArrayList<SelectItem>();
+		findProjetos();
+	}
+	
+	public PdProjetoProrrogacaoModel getCampos() {
+		return campos;
+	}
+	
+	public void setCampos(PdProjetoProrrogacaoModel campos) {
+		this.campos = campos;
+	}
+	
+	public ProjetosDuracaoModel getCamposList() {
+		return camposList;
+	}
+	
+	public void setCamposList(ProjetosDuracaoModel camposList) {
+		this.camposList = camposList;
+	}
+		
+	public List<ProjetosDuracaoModel> getResultListDuracao() {
+		return resultListDuracao;
+	}
+
+	public void setResultListDuracao(List<ProjetosDuracaoModel> resultListDuracao) {
+		this.resultListDuracao = resultListDuracao;
+	}
+	
+	public List<SelectItem> getResultListProjetos() {
+		return resultListProjetos;
+	}
+
+	public void setResultListProjetos(List<SelectItem> resultListProjetos) {
+		this.resultListProjetos = resultListProjetos;
+	}
+
+	public List<SelectItem> getMesDuracao() {
+        return mesDuracao;
+    }
+
+    public void setMesDuracao(List<SelectItem> mesDuracao) {
+        this.mesDuracao = mesDuracao;
+    }
+	
+    public boolean isEditable(){return editable; }
+    public void setEditable(boolean editable) { this.editable = editable;}
+
+    public boolean isAlteraReg() {return alteraReg; }
+    public boolean isAbilitaXML() { return abilitaXML; }
+  //=========================================================================================================================== 
+	
+	public String save() {
+		String pg = "pd-projeto-prorrogacao-find";
+		if(campos.getNovaDuracao() <= campos.getDuracaoAtual()){
+			pg = "";
+			status = "Nova Duração não pode ser menor ou igual a duração atual...";
+		}else {
+			PdProjetoProrrogacaoDAO facade = new PdProjetoProrrogacaoDAO(campos);
+			facade.mtIncluiProjtProrrogacao();
+		}
+		if(status != "") {enove.Util.addMessage(status); }
+		return pg;
+	}
+	
+	public String edit() {	
+		return "pd-projeto-prorrogacao-edit";
+ 	}
+	
+	public String cancel() {
+		clearView();
+		return "pd-projeto-prorrogacao-find";
+	}
+  //===========================================================================================================================
+	
+	public void findProjetos(){
+	   PdProjetoProrrogacaoDAO facade = new PdProjetoProrrogacaoDAO(campos);	
+	   resultListProjetos = facade.listaProjetos();
+	}
+	
+	public void findDuracao(){
+		PdProjetoProrrogacaoDAO facade = new PdProjetoProrrogacaoDAO(campos);
+		facade.setIdProjeto(idProjeto);
+		
+		resultListDuracao = facade.listaDuracaoProjeto();
+	}
+	
+	public String listaMesDuracao(){
+		SelectItem mes;
+		
+		try{
+			for (int x = 1; x < 61; x++) {
+				Integer aux = x;
+				
+				mes = new SelectItem("", "");
+				mes.setValue(x);
+				mes.setLabel(aux.toString());
+				
+				mesDuracao.add(mes);
+			}
+		} catch(Exception er) {
+			
+		}
+		return null;
+	}
+  //===========================================================================================================================	
+	
+	public void inicializa(PhaseEvent event){
+		if (event.getPhaseId() == javax.faces.event.PhaseId.RENDER_RESPONSE){
+			if (!event.getFacesContext().getRenderKit().getResponseStateManager().isPostback(event.getFacesContext())){
+				cancel();
+			}
+		}
+	}
+    
+    private void clearView() {
+    	
+    	idProjeto = "";
+    	campos.setNovaDuracao(0);
+    	
+    	resultListProjetos = null;
+    	findProjetos();
+    }
+  //===========================================================================================================================
+}

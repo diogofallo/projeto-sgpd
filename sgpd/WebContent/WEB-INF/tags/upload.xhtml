@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+				xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:s="http://jboss.com/products/seam/taglib">
+
+	<c:if test="#{rendered == null}"><c:set var="rendered" value="true"></c:set></c:if>
+	<c:if test="#{required == null}"><c:set var="required" value="false"></c:set></c:if>
+	<c:if test="#{editable == null}"><c:set var="editable" value="true"></c:set></c:if>
+	<c:if test="#{idEntity == null}"><c:set var="idEntity" value="id"></c:set></c:if>
+	<c:if test="#{renderDownload == null}"><c:set var="renderDownload" value="true"></c:set></c:if>
+	<c:if test="#{customLabel == null or not customLabel}"><c:set var="labelFile" value="#{bean[fileName]}"></c:set></c:if>
+	<c:if test="#{className eq null}"><c:set var="className" value="#{bean.class.name}" /></c:if>
+	
+	<h:outputLabel value="#{(required and editable ? '* ' : '')}#{msg[label]}#{(not editable ? ': ' : '')}" style="white-space: nowrap;"
+	styleClass="#{(required and editable ? 'labelRequired' : '')}#{(not editable ? 'labelNonEditable' : '')}" rendered="#{rendered and label ne null}" />
+	
+	<h:panelGrid columns="2" cellpadding="0" cellspacing="0" rendered="#{rendered}">
+		<h:panelGrid columns="1" rendered="#{editable}" cellpadding="0" cellspacing="0">
+			<s:fileUpload data="#{bean[data]}" fileName="#{bean[fileName]}" />
+		</h:panelGrid>
+		
+		<h:panelGrid columns="2" rendered="#{not editable and renderDownload}" cellpadding="0" cellspacing="0">
+			<h:commandLink value="#{labelFile}" actionListener="#{download.downloadListener}">
+				<f:param name="class" value="#{className}" />
+				<f:param name="method" value="#{data}" />
+				<f:param name="id" value="#{bean[idEntity]}" />
+				<f:param name="fileName" value="#{bean[fileName]}" />
+			</h:commandLink>
+			<a:commandLink styleClass="toolBarLink" reRender="#{reRender}" rendered="#{renderRemoveFile}">
+				<f:setPropertyActionListener value="#{null}" target="#{bean[fileName]}" />
+				<f:setPropertyActionListener value="#{null}" target="#{bean[data]}" />
+				<h:graphicImage value="/img/remove_12.png" style="margin-left: 10px" />
+			</a:commandLink>
+		</h:panelGrid>
+		
+		<h:outputText value="#{bean[fileName]}" rendered="#{not renderDownload}" />
+	</h:panelGrid>
+</ui:composition>

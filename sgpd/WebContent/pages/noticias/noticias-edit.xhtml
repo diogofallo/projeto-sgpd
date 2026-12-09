@@ -1,0 +1,41 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.noticia.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body">
+		<h:form enctype="multipart/form-data">
+		    <rich:panel header="#{msg['edit.title']}" id="pan_noticia">
+		    	
+		    	<h:panelGrid columns="2">
+		    		<t:text id="codigo" label="search.label.code" value="#{noticiaSelected.codigo}" width="100" editable="#{noticiaAction.editable}" required="true" />
+		    		
+		    		<t:date id="validade" label="edit.label.validade" value="#{noticiaSelected.dataValidade}" required="true" editable="#{noticiaAction.editable}" />
+		    		
+		    		<t:text id="titulo" label="edit.label.title" value="#{noticiaSelected.titulo}" required="true" editable="#{noticiaAction.editable}" width="200" />
+		    		
+		    		<t:upload label="label.arquivo" bean="#{noticiaSelected}" data="arquivo" fileName="arquivoNome" required="false"
+					editable="#{noticiaAction.editable and noticiaSelected.arquivoNome eq null}" renderDownload="#{noticiaSelected.id ne null}"
+					renderRemoveFile="#{noticiaSelected.arquivoNome ne null}" reRender="pan_noticia" />
+		    		
+		    		<t:textArea id="conteudo" label="edit.label.body" value="#{noticiaSelected.descricao}" editable="#{noticiaAction.editable}" width="500" rows="10"  />
+		    	</h:panelGrid>
+		    	<br />
+		    	<t:button id="btSave" bean="#{noticiaAction}" action="save" value="edit.button.save" rendered="#{noticiaAction.editable}" />
+		    	<t:button id="btCancel" bean="#{noticiaAction}" action="cancel" value="edit.button.cancel" immediate="true" />
+		    </rich:panel>
+	    </h:form>
+	</ui:define> 
+</ui:composition>

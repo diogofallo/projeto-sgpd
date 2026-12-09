@@ -1,0 +1,114 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.cadastro.dadosfornecedor.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body">
+		<h:form id="form">
+		    <rich:panel header="#{msg['edit.title']}">
+		    	<rich:tabPanel selectedTab="#{utilAction.hmAux['tabDadosFornecedor']}">
+		    		<rich:tab label="#{msg['edit.label.tab.prj']}">
+		    			<h:panelGrid columns="2">
+				    		<t:text id="razao_social" label="edit.label.razao_social" editable="#{dadosFornecedor.editableEntidade}"
+				    		value="#{dadosFornecedorSelected.prjEntidade.razaoSocial}" required="true" width="600" 
+				    		maxlength="1000" />
+				    		
+				    		<t:text id="sigla" label="edit.label.sigla" editable="#{dadosFornecedor.editableEntidade}"
+				    		value="#{dadosFornecedorSelected.prjEntidade.sigla}" maxlength="50"/>
+				    		
+				    		<t:text id="cnpj" label="edit.label.cnpj" editable="#{dadosFornecedor.editableEntidade}"
+				    		value="#{dadosFornecedorSelected.prjEntidade.cnpjFormat}" required="true" />
+				    		
+				    		<t:combo id="tipo" label="edit.label.tipo" value="#{dadosFornecedorSelected.prjEntidade.tipoEntidade}" editable="#{dadosFornecedor.editableEntidade}" 
+				    		required="false" listItems="#{dadosFornecedor.allTipoEntidade}" itemLabel="descricao" />
+				    		
+				    		<t:text id="numero_aneel" label="edit.label.numero_aneel" editable="true"
+				    		value="#{dadosFornecedorSelected.prjEntidade.numeroAneel}" required="false" />	
+				    		
+				    		<h:outputLabel value="#{msg['edit.label.intituicao']}"/>				    		
+					        <h:selectOneMenu value = "#{dadosFornecedorSelected.prjEntidade.ensino}" editable="#{dadosFornecedor.editableEntidade}">
+                            	<f:selectItem itemValue="N" itemLabel="#{msg['edit.combo.nao']}"/>
+                        		<f:selectItem itemValue="S" itemLabel="#{msg['edit.combo.sim']}"/>
+               				</h:selectOneMenu>
+				    		
+				    	</h:panelGrid>
+		    		</rich:tab>
+		    		<rich:tab label="#{msg['edit.label.tab.complementar']}">
+	    				<h:panelGrid columns="2">
+	    					<t:text id="numero" label="edit.label.numero" value="#{dadosFornecedorSelected.numero}" editable="#{dadosFornecedor.editable}" />
+	    				</h:panelGrid>
+	    				<br />
+	    				<rich:tabPanel selectedTab="#{utilAction.hmAux['tabEnderecoContato']}">
+	    					<rich:tab label="#{msg['edit.tab.comp.endereco']}">
+		    					<t:editToolBar id="pan" bean="#{endereco}" selected="#{endereco.endereco}"
+							    	actionNew="add" actionDelete="delete" actionView="view" actionEdit="edit" editable="#{dadosFornecedor.editable}" />
+							    	
+					        	<t:table id="tableEndereco" value="#{dadosFornecedorSelected.enderecoFornecedorList}" compareId="#{endereco.endereco.hashCode}" rowId="#{row.hashCode}" maxPages="5" rows="5" width="700">
+					        		<f:facet name="header">
+					        			<rich:columnGroup>
+											<t:column width="100" value="#{msg['edit.label.uf']}" />
+						        			<t:column width="300" value="#{msg['edit.table.endereco.rua']}" />
+						        			<t:column width="100" value="#{msg['edit.table.endereco.numero']}" />
+						        			<t:column width="100" value="#{msg['edit.table.endereco.bairro']}" />
+						        			<t:column width="200" value="#{msg['edit.table.endereco.municipio']}" />
+						        		</rich:columnGroup>
+					        		</f:facet>
+					        		
+					        		<t:column width="100" value="#{row.uf.nome}" />
+					        		<t:column width="300" value="#{row.logradouro}" />
+					       			<t:column width="100" value="#{row.numero}" />
+					       			<t:column width="100" value="#{row.bairro}" />
+					       			<t:column width="200" value="#{row.municipio}" />
+					        		
+					        		<t:selectColumnListener bean="#{endereco}" rowId="hashCode" actionListener="selectListener" reRender="pan">
+					        			<a:actionparam name="p_e" value="#{row.hashCode}" />
+					        		</t:selectColumnListener>
+					        	</t:table>
+		    				</rich:tab>
+		    				<rich:tab label="#{msg['edit.tab.comp.contato']}">
+		    					<t:editToolBar id="panContato" bean="#{contato}" selected="#{contato.contato}"
+							    	actionNew="add" actionDelete="delete" actionView="view" actionEdit="edit" editable="#{dadosFornecedor.editable}"/>
+							    	
+					        	<t:table id="tableContato" value="#{dadosFornecedorSelected.contatoFornecedorList}" compareId="#{contato.contato.hashCode}" rowId="#{row.hashCode}" maxPages="5" rows="5" width="450">
+					        		<f:facet name="header">
+					        			<rich:columnGroup>
+						        			<t:column width="150" value="#{msg['edit.table.contato.telefone']}" />
+						        			<t:column width="100" value="#{msg['edit.table.contato.ramal']}" />
+						        			<t:column width="200" value="#{msg['edit.table.contato.tipo']}" />
+						        		</rich:columnGroup>
+					        		</f:facet>
+					        		
+					        		<t:column width="150" value="#{row.telefone}" />
+					       			<t:column width="100" value="#{row.ramal}" />
+					       			<t:column width="200" value="#{row.tipo}" />
+					        		
+					        		<t:selectColumnListener bean="#{contato}" rowId="hashCode" actionListener="selectListener" reRender="panContato">
+					        			<a:actionparam name="p_c" value="#{row.hashCode}" />
+					        		</t:selectColumnListener>
+					        	</t:table>
+		    				</rich:tab>
+	    				</rich:tabPanel>
+		    		</rich:tab>
+		    	</rich:tabPanel>
+		    	<br />
+		    	<t:button id="btSave" bean="#{dadosFornecedor}" action="save" value="edit.button.save" rendered="#{dadosFornecedor.editable}" />
+		    	<t:button id="btCancel" bean="#{dadosFornecedor}" action="cancel" value="edit.button.cancel" immediate="true" />
+		    </rich:panel>
+	    </h:form>
+	    
+	    <script>new CnpjField("form:cnpj");</script>
+	    <script>new NumberMaskField('form:numero', 'wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww', '^(\\wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww)$');</script>
+	</ui:define> 
+</ui:composition>

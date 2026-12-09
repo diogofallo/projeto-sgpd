@@ -1,0 +1,60 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.cadastro.centrocusto.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body">
+		<h:form>
+		    <rich:panel header="#{msg['search.title']}">
+		    	
+		    	<h:panelGrid columns="2">
+		    		<t:text id="searchDescricao" label="search.label.descricao" value="#{centroCusto.hmFilter['descricao']}" width="350" />
+		    		<t:combo id="searchTipo" label="search.label.tipo" value="#{centroCusto.hmFilter['tipoCentroCusto']}" 
+		    		listItems="#{centroCusto.allTipoCentroCusto}" itemLabel="descricao" />
+		    	</h:panelGrid>
+		    	<br />
+		    	<t:button id="find" bean="#{centroCusto}" action="find" value="search.button.search" width="250"
+		    		ajax="true" reRender="tabSelecao, pan"/>
+		    	
+		    	<t:separator />
+		    	
+		    	<t:editToolBar id="pan" bean="#{centroCusto}" selected="#{centroCustoSelected}"
+		    	actionNew="add" actionDelete="delete" actionView="view" actionEdit="edit" />
+		    	
+	    		<t:table id="tabSelecao" value="#{centroCustoResultList}" compareId="#{centroCustoSelected.id}" maxPages="5" rows="5">
+	    			<f:facet name="header">
+		    			<rich:columnGroup>
+		    				<rich:column width="185"><h:outputText value="#{msg['search.table.column.numero']}" /></rich:column>
+		    				<rich:column width="200"><h:outputText value="#{msg['search.label.descricao']}" /></rich:column>
+		    				<rich:column width="75"><h:outputText value="#{msg['search.table.column.tipo']}" /></rich:column>
+		    				<rich:column width="90"><h:outputText value="#{msg['search.table.column.data_abertura']}" /></rich:column>
+		    				<rich:column width="200"><h:outputText value="#{msg['search.table.column.responsavel']}" /></rich:column>
+	    				</rich:columnGroup>
+		    		</f:facet>
+		    		<rich:column width="185"><h:outputText styleClass="number_text" value="#{row.numero}" /></rich:column>
+		    		<rich:column width="200"><h:outputText value="#{row.descricao}" /></rich:column>
+    				<rich:column width="75"><h:outputText value="#{row.tipoCentroCusto.descricao}" /></rich:column>
+    				<rich:column width="90">
+    					<h:outputText value="#{row.dataAbertura}" styleClass="date_text">
+    						<f:convertDateTime pattern="dd/MM/yyyy"/>
+    					</h:outputText>
+    				</rich:column>
+    				<rich:column width="200"><h:outputText value="#{row.responsavel.nome}" /></rich:column>
+    				<t:selectColumn bean="#{centroCusto}" action="select" reRender="pan" />
+		    	</t:table>
+		    </rich:panel>
+	    </h:form>
+	</ui:define> 
+</ui:composition>

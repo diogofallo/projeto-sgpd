@@ -1,0 +1,288 @@
+<!DOCTYPE pages PUBLIC
+          "-//JBoss/Seam Pages Configuration DTD 1.2//EN"
+          "http://jboss.com/products/seam/pages-1.2.dtd">
+
+<pages no-conversation-view-id="/home.xhtml"
+                 login-view-id="/login.xhtml">
+	 
+    <page view-id="/login.xhtml">
+    	<navigation>
+    		<rule if="#{identity.loggedIn}"><redirect view-id="/home.xhtml" /></rule>
+    		<rule if="#{! identity.loggedIn}">
+    			<redirect view-id="/login.xhtml">
+    				<message>(login) Sessao Expirada: login!!</message>
+    			</redirect>
+    		</rule>
+    	</navigation>
+    </page>
+    
+    <page view-id="*">
+    	<navigation from-action="#{identity.login}">
+    		<redirect view-id="/home.xhtml" />
+    	</navigation>
+    	
+    	<navigation from-action="#{identity.logout}">
+    		<redirect view-id="/login.xhtml" />
+    	</navigation>
+    
+        <navigation>
+        	<rule if-outcome="login"><redirect view-id="/login.xhtml"/></rule>
+        	
+        	<rule if="#{! identity.loggedIn}">
+    			<redirect view-id="/home.xhtml">
+    				<message>Sessao Expirada</message>
+    			</redirect>
+    		</rule>
+    		
+            <rule if-outcome="home"><redirect view-id="/home.xhtml"/></rule>
+            <rule if-outcome="profile-change_pass"><redirect view-id="/pages/profile/profile-change_pass.xhtml"/></rule>
+            <rule if-outcome="profile"><redirect view-id="/pages/profile/profile.xhtml"/></rule>
+            
+            <!-- Administracao -->
+            <rule if-outcome="cad-noticias"><redirect view-id="/pages/noticias/noticias-find.xhtml" /></rule>
+            
+            <rule if-outcome="adm-usuario"><redirect view-id="/pages/usuario/usuario-find.xhtml" /></rule>
+            <rule if-outcome="adm-usuario-edit"><redirect view-id="/pages/usuario/usuario-edit.xhtml" /></rule>
+            <rule if-outcome="adm-usuario-change_pass"><redirect view-id="/pages/usuario/usuario-change_pass.xhtml" /></rule>
+            
+            <rule if-outcome="adm-grupos"><redirect view-id="/pages/grupo/grupo-find.xhtml" /></rule>
+            <rule if-outcome="adm-grupos-edit"><redirect view-id="/pages/grupo/grupo-edit.xhtml" /></rule>
+            
+            <rule if-outcome="adm-noticias"><redirect view-id="/pages/noticias/noticias-find.xhtml" /></rule>
+            <rule if-outcome="adm-noticias-edit"><redirect view-id="/pages/noticias/noticias-edit.xhtml" /></rule>
+            
+            <rule if-outcome="amd-upload_prj"><redirect view-id="/pages/prj/upload/upload.xhtml" /></rule>
+            <rule if-outcome="amd-upload_prj-result"><redirect view-id="/pages/prj/upload/upload-result.xhtml" /></rule>
+            
+            <rule if-outcome="amd-download_prj"><redirect view-id="/pages/XML/projeto/exportacao/projeto_exportacao.xhtml" /></rule>
+			
+			<rule if-outcome="cad-materialapoio-find"><redirect view-id="/pages/cadastro/materialapoio/materialapoio-find.xhtml" /></rule>
+			<rule if-outcome="cad-materialapoio-edit"><redirect view-id="/pages/cadastro/materialapoio/materialapoio-edit.xhtml" /></rule>	
+            
+            <!-- PRJ -->
+            <rule if-outcome="prj-ativo"><redirect view-id="/pages/prj/ativo/projetoativo-find.xhtml" /></rule>
+            <rule if-outcome="prj-change_name"><redirect view-id="/pages/prj/ativo/projeto-edit.xhtml" /></rule>
+            <rule if-outcome="prj-identificacao"><redirect view-id="/pages/prj/identificacao/identificacao.xhtml" /></rule>
+            <rule if-outcome="prj-area"><redirect view-id="/pages/prj/area/area.xhtml" /></rule>
+            <rule if-outcome="prj-descricao"><redirect view-id="/pages/prj/descricao/descricao.xhtml" /></rule>
+            <rule if-outcome="prj-risco"><redirect view-id="/pages/prj/risco/risco.xhtml" /></rule>
+            <rule if-outcome="prj-resultado"><redirect view-id="/pages/prj/resultado/resultado.xhtml" /></rule>
+            <rule if-outcome="prj-entidade"><redirect view-id="/pages/prj/entidade/entidade.xhtml" /></rule>
+            <rule if-outcome="prj-equipe"><redirect view-id="/pages/prj/equipe/equipe.xhtml" /></rule>
+            <rule if-outcome="prj-recurso"><redirect view-id="/pages/prj/recurso/recurso.xhtml" /></rule>
+            <rule if-outcome="prj-etapa"><redirect view-id="/pages/prj/etapa/etapa.xhtml" /></rule>
+            
+            <!-- CADASTROS -->
+            <rule if-outcome="cad-responsavel-find"><redirect view-id="/pages/cadastro/responsavel/responsavel-find.xhtml" /></rule>
+            <rule if-outcome="cad-responsavel-edit"><redirect view-id="/pages/cadastro/responsavel/responsavel-edit.xhtml" /></rule>
+            
+            <rule if-outcome="cad-centro_custo-find"><redirect view-id="/pages/cadastro/centrocusto/centrocusto-find.xhtml" /></rule>
+            <rule if-outcome="cad-centro_custo-edit"><redirect view-id="/pages/cadastro/centrocusto/centrocusto-edit.xhtml" /></rule>
+            
+            <rule if-outcome="cad-ordem-find"><redirect view-id="/pages/cadastro/ordem/ordem-find.xhtml" /></rule>
+            <rule if-outcome="cad-ordem-edit"><redirect view-id="/pages/cadastro/ordem/ordem-edit.xhtml" /></rule>
+            
+            <rule if-outcome="cad-rubricaaneel-find"><redirect view-id="/pages/cadastro/rubricaaneel/rubricaaneel-find.xhtml" /></rule>
+            <rule if-outcome="cad-rubricaaneel-edit"><redirect view-id="/pages/cadastro/rubricaaneel/rubricaaneel-edit.xhtml" /></rule>
+            
+            <rule if-outcome="cad-classecontabil-find"><redirect view-id="/pages/cadastro/classecontabil/classecontabil-find.xhtml" /></rule>
+            <rule if-outcome="cad-classecontabil-edit"><redirect view-id="/pages/cadastro/classecontabil/classecontabil-edit.xhtml" /></rule>
+            
+            <rule if-outcome="cad-ciclo-teste"><redirect view-id="/pages/cadastro/ciclo/ciclo-teste.xhtml" /></rule>
+            <rule if-outcome="cad-ciclo-find"><redirect view-id="/pages/cadastro/ciclo/ciclo-find.xhtml" /></rule>
+            <rule if-outcome="cad-ciclo-edit"><redirect view-id="/pages/cadastro/ciclo/ciclo-edit.xhtml" /></rule>
+           	<rule if-outcome="ciclo-edit-coord"><redirect view-id="/pages/cadastro/ciclo/ciclo-edit-coordenador.xhtml" /></rule>
+           	<rule if-outcome="ciclo-edit-alterar_coord_ativo"><redirect view-id="/pages/cadastro/ciclo/ciclo-edit-alterar_coordenador_ativo.xhtml" /></rule>
+           	<rule if-outcome="cad-ciclo-memoria"><redirect view-id="/pages/cadastro/ciclo/memoria/memoria-edit.xhtml" /></rule>
+            
+            <rule if-outcome="cad-dados_fornecedor-edit"><redirect view-id="/pages/cadastro/dadosfornecedor/dados_fornecedor-edit.xhtml" /></rule>
+            <rule if-outcome="cad-dados_fornecedor-find"><redirect view-id="/pages/cadastro/dadosfornecedor/dados_fornecedor-find.xhtml" /></rule>
+            <rule if-outcome="cad-endereco_fornecedor"><redirect view-id="/pages/cadastro/dadosfornecedor/endereco_fornecedor.xhtml" /></rule>
+            <rule if-outcome="cad-contato_fornecedor"><redirect view-id="/pages/cadastro/dadosfornecedor/contato_fornecedor.xhtml" /></rule>
+            
+            <rule if-outcome="cad-participante-find"><redirect view-id="/pages/cadastro/participante/participante-find.xhtml" /></rule>
+            <rule if-outcome="cad-participante-edit"><redirect view-id="/pages/cadastro/participante/participante-edit.xhtml" /></rule>
+            <rule if-outcome="cad-participante-endereco"><redirect view-id="/pages/cadastro/participante/endereco_participante.xhtml" /></rule>
+            <rule if-outcome="cad-participante-contato"><redirect view-id="/pages/cadastro/participante/contato_participante.xhtml" /></rule>
+            <rule if-outcome="cad-participante-entidade"><redirect view-id="/pages/cadastro/participante/entidade_participante.xhtml" /></rule>
+			
+            <rule if-outcome="cad-categorialink-find"><redirect view-id="/pages/cadastro/categorialink/categorialink-find.xhtml" /></rule>
+            <rule if-outcome="cad-categorialink-edit"><redirect view-id="/pages/cadastro/categorialink/categorialink-edit.xhtml" /></rule>
+			
+            <rule if-outcome="cad-link-find"><redirect view-id="/pages/cadastro/link/link-find.xhtml" /></rule>
+            <rule if-outcome="cad-link-edit"><redirect view-id="/pages/cadastro/link/link-edit.xhtml" /></rule>
+        
+            <rule if-outcome="cad-contasrol-find"><redirect view-id="/pages/cadastro/contasrol/contasrol-find.xhtml" /></rule>
+            <rule if-outcome="cad-contasrol-edit"><redirect view-id="/pages/cadastro/contasrol/contasrol-edit.xhtml" /></rule>
+
+            <rule if-outcome="cad-interesse-find"><redirect view-id="/pages/cadastro/interesse/interesse-find.xhtml" /></rule>
+            <rule if-outcome="cad-interesse-edit"><redirect view-id="/pages/cadastro/interesse/interesse-edit.xhtml" /></rule>
+
+			<rule if-outcome="cad-grpprojeto-find"><redirect view-id="/pages/cadastro/grupoprojeto/grupoprojeto-find.xhtml" /></rule>        	
+        	<rule if-outcome="cad-grpprojeto-edit"><redirect view-id="/pages/cadastro/grupoprojeto/grupoprojeto-edit.xhtml" /></rule>
+
+			<rule if-outcome="cad-cicloprojeto-find"><redirect view-id="/pages/cadastro/cicloprojeto/cicloprojeto-find.xhtml" /></rule>        	
+        	<rule if-outcome="cad-cicloprojeto-edit"><redirect view-id="/pages/cadastro/cicloprojeto/cicloprojeto-edit.xhtml" /></rule>
+        
+        	<rule if-outcome="menu-cad-recursosfisicos-find">
+        		<end-conversation before-redirect="true" />
+        		<redirect view-id="/pages/lancamento/recursofisico/recursofisico-find.xhtml" />
+        	</rule>
+        	<rule if-outcome="cad-recursosfisicos-find"><redirect view-id="/pages/lancamento/recursofisico/recursofisico-find.xhtml" /></rule>
+        	<rule if-outcome="cad-recursosfisicos-edit"><redirect view-id="/pages/lancamento/recursofisico/recursofisico-edit.xhtml" /></rule>
+        	
+        	<rule if-outcome="menu-cad-recursoshumanos-find">
+        		<end-conversation before-redirect="true" />
+        		<redirect view-id="/pages/lancamento/recursohumano/recursohumano-find.xhtml" />
+        	</rule>
+        	<rule if-outcome="cad-recursoshumanos-find"><redirect view-id="/pages/lancamento/recursohumano/recursohumano-find.xhtml" /></rule>
+        	<rule if-outcome="cad-recursoshumanos-edit"><redirect view-id="/pages/lancamento/recursohumano/recursohumano-edit.xhtml" /></rule>
+        	
+        	<rule if-outcome="lanc-resumo-find"><redirect view-id="/pages/lancamento/resumo/resumo-find.xhtml" /></rule>
+        	<rule if-outcome="lanc-resumo-humano"><redirect view-id="/pages/lancamento/resumo/resumo-humano.xhtml" /></rule>
+        	<rule if-outcome="lanc-resumo-fisico"><redirect view-id="/pages/lancamento/resumo/resumo-fisico.xhtml" /></rule>
+        	
+        	<rule if-outcome="lanc-participante-find"><redirect view-id="/pages/lancamento/participanteprojeto/participante_projeto-find.xhtml" /></rule>
+        	<rule if-outcome="lanc-participante-edit"><redirect view-id="/pages/lancamento/participanteprojeto/participante_projeto-edit.xhtml" /></rule>
+        	
+        	<rule if-outcome="cad-entidades-find"><redirect view-id="/pages/lancamento/entidadeprojeto/entidade_projeto-find.xhtml" /></rule>
+        	<rule if-outcome="cad-entidades-edit"><redirect view-id="/pages/lancamento/entidadeprojeto/entidade_projeto-edit.xhtml" /></rule>
+        	
+        	<!-- ACOMPANHAMENTO -->
+        	<rule if-outcome="acomp-lanc_economico-find"><redirect view-id="/pages/acompanhamento/lancamentoeconomico/lancamento_economico_find.xhtml" /></rule>
+        	<rule if-outcome="acomp-lanc_economico-edit"><redirect view-id="/pages/acompanhamento/lancamentoeconomico/lancamento_economico_edit.xhtml" /></rule>
+        	
+        	<rule if-outcome="acomp-lanc_fiscal-find"><redirect view-id="/pages/acompanhamento/lancamentofiscal/lancamento_fiscal_find.xhtml" /></rule>
+        	<rule if-outcome="acomp-lanc_fiscal-edit"><redirect view-id="/pages/acompanhamento/lancamentofiscal/lancamento_fiscal_edit.xhtml" /></rule>
+        	
+        	<rule if-outcome="cad-etapasprevistas-find"><redirect view-id="/pages/acompanhamento/etapaprevista/etapaprevista_find.xhtml" /></rule>
+        	<rule if-outcome="cad-etapasprevistas-edit"><redirect view-id="/pages/acompanhamento/etapaprevista/etapaprevista_edit.xhtml" /></rule>
+        	
+        	<rule if-outcome="acomp-lanc_fisico-find"><redirect view-id="/pages/acompanhamento/lancamentofisico/lancamento_fisico_find.xhtml" /></rule>
+        	<rule if-outcome="acomp-lanc_fisico-edit"><redirect view-id="/pages/acompanhamento/lancamentofisico/lancamento_fisico_edit.xhtml" /></rule>
+        	
+        	<rule if-outcome="acomp-capacitacao-find"><redirect view-id="/pages/acompanhamento/capacitacao/capacitacao_find.xhtml" /></rule>
+        	<rule if-outcome="acomp-capacitacao-edit"><redirect view-id="/pages/acompanhamento/capacitacao/capacitacao_edit.xhtml" /></rule>
+        	
+        	<rule if-outcome="acomp-memorias-find"><redirect view-id="/pages/acompanhamento/memorias/memorias_find.xhtml" /></rule>
+        	<rule if-outcome="acomp-memorias-edit"><redirect view-id="/pages/acompanhamento/memorias/memorias_edit.xhtml" /></rule>   
+        	
+        	<rule if-outcome="acomp-arquivos-find"><redirect view-id="/pages/acompanhamento/arquivos/arquivos_find.xhtml" /></rule>
+        	<rule if-outcome="acomp-arquivos-edit"><redirect view-id="/pages/acompanhamento/arquivos/arquivos_edit.xhtml" /></rule>
+        	
+        	<rule if-outcome="acomp-publicacao-set_mes"><redirect view-id="/pages/acompanhamento/publicacao/publicacao_set_mes.xhtml" /></rule>
+        	<rule if-outcome="acomp-publicacao-find"><redirect view-id="/pages/acompanhamento/publicacao/publicacao_find.xhtml" /></rule>
+        	<rule if-outcome="acomp-publicacao-edit"><redirect view-id="/pages/acompanhamento/publicacao/publicacao_edit.xhtml" /></rule>
+        	
+        	<rule if-outcome="acomp-titularizacao-set_mes"><redirect view-id="/pages/acompanhamento/titularizacao/titularizacao_set_mes.xhtml" /></rule>
+            <rule if-outcome="acomp-titularizacao-find"><redirect view-id="/pages/acompanhamento/titularizacao/titularizacao_find.xhtml" /></rule>
+        	<rule if-outcome="acomp-titularizacao-edit"><redirect view-id="/pages/acompanhamento/titularizacao/titularizacao_edit.xhtml" /></rule>
+        	
+        	<rule if-outcome="ace-relfinal-find"><redirect view-id="/pages/acompanhamento/relfinal/relfinal-find.xhtml" /></rule>
+        	<rule if-outcome="ace-relauditoria-find"><redirect view-id="/pages/acompanhamento/relauditoria/relauditoria-find.xhtml" /></rule>
+
+            <!-- Relatorios -->
+        	<rule if-outcome="rel-financeiro"><redirect view-id="/pages/relatorio/financeiro/relatorio-financeiro.xhtml" /></rule>
+            <rule if-outcome="rel-fiscal"><redirect view-id="/pages/relatorio/fiscal/relatorio-fiscal.xhtml" /></rule>
+            <rule if-outcome="rel-entidade"><redirect view-id="/pages/relatorio/entidade/relatorio-entidade.xhtml" /></rule>
+            <rule if-outcome="rel-participante"><redirect view-id="/pages/relatorio/participante/relatorio-participante.xhtml" /></rule>
+            <rule if-outcome="rel-td_pub"><redirect view-id="/pages/relatorio/td_pub/relatorio-td_pub.xhtml" /></rule>
+            <rule if-outcome="rel-fisico"><redirect view-id="/pages/relatorio/fisico/relatorio-fisico.xhtml" /></rule>       
+        	<rule if-outcome="rel-ciclos"><redirect view-id="/pages/relatorio/ciclos_pd/relatorio-ciclos_pd.xhtml" /></rule>
+ 			<rule if-outcome="rel-resumo"><redirect view-id="/pages/relatorio/resumo/relatorio-resumo.xhtml" /></rule>       
+ 			
+ 			<rule if-outcome="rel-movimentacaorol"><redirect view-id="/pages/relatorio/movimentacaorol/relatorio-movimentacaorol.xhtml" /></rule>
+ 	        <rule if-outcome="rel-planejestrategico"><redirect view-id="/pages/relatorio/planejamentoestrategico/relatorio-planejamentoestrategico.xhtml" /></rule>
+ 			<rule if-outcome="rel-finalauditoria"><redirect view-id="/pages/relatorio/finalauditoria/relatorio-finalauditoria.xhtml" /></rule>
+ 			
+ 			<!-- XML-CADASTRO-->
+ 			 
+ 			<rule if-outcome="pd-categoriacontabil-find"><redirect view-id="/pages/XML/cadastro/categoriacontabil/pd-categoriacontabil-find.xhtml"/></rule>
+ 			<rule if-outcome="pd-categoriacontabil-edit"><redirect view-id="/pages/XML/cadastro/categoriacontabil/pd-categoriacontabil-edit.xhtml"/></rule>
+ 			<rule if-outcome="pd-categoriacontabil-add"><redirect view-id="/pages/XML/cadastro/categoriacontabil/pd-categoriacontabil-add.xhtml"/></rule>
+ 			
+ 			<rule if-outcome="gestao-categoriacontabil-find"><redirect view-id="/pages/XML/cadastro/classecontabilgestao/gestao-categoriacontabil-find.xhtml"/></rule>
+ 			<rule if-outcome="gestao-categoriacontabil-edit"><redirect view-id="/pages/XML/cadastro/classecontabilgestao/gestao-categoriacontabil-edit.xhtml"/></rule>
+ 			<rule if-outcome="gestao-categoriacontabil-add"><redirect view-id="/pages/XML/cadastro/classecontabilgestao/gestao-categoriacontabil-add.xhtml"/></rule>
+ 			
+ 			<rule if-outcome="pd-faseinovacao-cadastro-find"><redirect view-id="/pages/XML/cadastro/pd-faseinovacao/pd-faseinovacao-cadastro-find.xhtml"/></rule>
+ 			<rule if-outcome="pd-faseinovacao-cadastro-edit"><redirect view-id="/pages/XML/cadastro/pd-faseinovacao/pd-faseinovacao-cadastro-edit.xhml"/></rule>
+ 			<rule if-outcome="pd-faseinovacao-cadastro-add"><redirect view-id="/pages/XML/cadastro/pd-faseinovacao/pd-faseinovacao-cadastro-add.xhtml"/></rule>
+ 			
+ 			<rule if-outcome="pd-segmento-cadastro-find"><redirect view-id="/pages/XML/cadastro/pd-segmento/pd-segmento-cadastro-find.xhtml"/></rule>
+ 			<rule if-outcome="pd-segmento-cadastro-edit"><redirect view-id="/pages/XML/cadastro/pd-segmento/pd-segmento-cadastro-edit.xhtml"/></rule>
+ 			<rule if-outcome="pd-segmento-cadastro-add"><redirect view-id="/pages/XML/cadastro/pd-segmento/pd-segmento-cadastro-add.xhtml"/></rule>
+			
+		 	<rule if-outcome="pd-funcao-find"><redirect view-id="/pages/XML/cadastro/funcao/pd-funcao-find.xhtml"/></rule>
+ 			<rule if-outcome="pd-funcao-edit"><redirect view-id="/pages/XML/cadastro/funcao/pd-funcao-edit.xhtml"/></rule>
+ 			<rule if-outcome="pd-funcao-add"><redirect view-id="/pages/XML/cadastro/funcao/pd-funcao-add.xhtml"/></rule>
+		 						 
+			<rule if-outcome="pd-tema-cadastro-find"><redirect view-id="/pages/XML/cadastro/tema/pd-tema-cadastro-find.xhtml"/></rule>
+ 			<rule if-outcome="pd-tema-cadastro-edit"><redirect view-id="/pages/XML/cadastro/tema/pd-tema-cadastro-edit.xhtml"/></rule>
+ 			<rule if-outcome="pd-tema-cadastro-add"><redirect view-id="/pages/XML/cadastro/tema/pd-tema-cadastro-add.xhtml"/></rule>
+ 			
+ 			<rule if-outcome="pd-subtema-cadastro-find"><redirect view-id="/pages/XML/cadastro/pd-subtema/pd-subtema-cadastro-find.xhtml"/></rule>
+ 			<rule if-outcome="pd-subtema-cadastro-edit"><redirect view-id="/pages/XML/cadastro/pd-subtema/pd-subtema-cadastro-edit.xhtml"/></rule>
+ 			<rule if-outcome="pd-subtema-cadastro-add"><redirect view-id="/pages/XML/cadastro/pd-subtema/pd-subtema-cadastro-add.xhtml"/></rule>
+		
+			<rule if-outcome="pd-tipoproduto-find"><redirect view-id="/pages/XML/cadastro/tipoproduto/pd-tipoproduto-find.xhtml"/></rule>
+ 			<rule if-outcome="pd-tipoproduto-edit"><redirect view-id="/pages/XML/cadastro/tipoproduto/pd-tipoproduto-edit.xhtml"/></rule>
+ 			<rule if-outcome="pd-tipoproduto-add"><redirect view-id="/pages/XML/cadastro/tipoproduto/pd-tipoproduto-add.xhtml"/></rule>		
+			
+			<rule if-outcome="pd-titulacao-find"><redirect view-id="/pages/XML/cadastro/titulacao/pd-titulacao-find.xhtml"/></rule>
+ 			<rule if-outcome="pd-titulacao-edit"><redirect view-id="/pages/XML/cadastro/titulacao/pd-titulacao-edit.xhtml"/></rule>
+ 			<rule if-outcome="pd-titulacao-add"><redirect view-id="/pages/XML/cadastro/titulacao/pd-titulacao-add.xhtml"/></rule>		
+			
+			<!-- XML-PROJETO -->
+		    <rule if-outcome="xml-projeto-base"><redirect view-id="/pages/XML/projeto/cadastro/projetobase/projeto_cadastro.xhtml"/></rule>
+			<rule if-outcome="xml-projeto-entidade"><redirect view-id="/pages/XML/projeto/cadastro/entidade/projeto_entidade.xhtml"/></rule>					
+			<rule if-outcome="xml-projeto-participante"><redirect view-id="/pages/XML/projeto/cadastro/participante/projeto_participante.xhtml"/></rule>
+			<rule if-outcome="xml-projeto-recurso"><redirect view-id="/pages/XML/projeto/cadastro/recursos/projeto_recursos.xhtml"/></rule>			
+		    <rule if-outcome="xml-projeto-base"><redirect view-id="/pages/XML/projeto/cadastro/projetobase/projeto_cadastro.xhtml"/></rule>
+		    
+		    <!-- XML-GESTAO -->
+		    <rule if-outcome="gestao-exportar"><redirect view-id="/pages/XML/gestao/exportacao/projeto_exportacao.xhtml"/></rule>
+		     <rule if-outcome="projeto-gestao-find"><redirect view-id="/pages/XML/gestao/cadastro/projeto/gestao-projeto-find.xhtml"/></rule>
+		    <rule if-outcome="gestao-projeto-add"><redirect view-id="/pages/XML/gestao/cadastro/projeto/gestao-projeto-add.xhtml"/></rule>
+		    <rule if-outcome="projeto_entidade"><redirect view-id="/pages/XML/gestao/cadastro/entidade/projeto_entidade.xhtml"/></rule>
+		    <rule if-outcome="entidade-custo"><redirect view-id="/pages/XML/gestao/cadastro/custocontabil/entidade-custo.xhtml"/></rule>
+		    <rule if-outcome="projeto_participante"><redirect view-id="/pages/XML/gestao/cadastro/participante/projeto_participante.xhtml"/></rule>
+		    <rule if-outcome="custo-atividade"><redirect view-id="/pages/XML/gestao/cadastro/atividades/gestao-atividades-find.xhtml"/></rule>
+			
+			<!-- XML -->
+
+			<rule if-outcome="xml-projeto_inicio-execucao-find"><redirect view-id="/pages/XML/projeto/inic_execucao/inicexec_projet_find.xhtml"/></rule>
+            <rule if-outcome="xml-projeto_inicio-execucao-edit"><redirect view-id="/pages/XML/projeto/inic_execucao/inicexec_projet_edit.xhtml"/></rule>
+ 			
+ 			<rule if-outcome="gestped-movfinanc"><redirect view-id="/pages/XML/gestao/mov_financeira/movfinanc_ccpd_find.xhtml"/></rule>
+ 			<rule if-outcome="gestped-movfinanc-edit"><redirect view-id="/pages/XML/gestao/mov_financeira/movfinanc_ccpd_edit.xhtml"/></rule>
+ 			
+ 			<rule if-outcome="gestped-planejquinque"><redirect view-id="/pages/XML/gestao/programa/programaped.xhtml" /></rule>
+        	
+        	<rule if-outcome="pd-projeto-prorrogacao-find"><redirect view-id="/pages/XML/projeto/prorrogacao/pd-projeto-prorrogacao-find.xhtml"/></rule>
+        	<rule if-outcome="pd-projeto-prorrogacao-edit"><redirect view-id="/pages/XML/projeto/prorrogacao/pd-projeto-prorrogacao-edit.xhtml"/></rule>
+        	
+        	<rule if-outcome="cad-projetointeresse-find"><redirect view-id="/pages/XML/projeto/interesse/projetointeresse-find.xhtml" /></rule>
+            <rule if-outcome="cad-projetointeresse-edit"><redirect view-id="/pages/XML/projeto/interesse/projetointeresse-edit.xhtml" /></rule>
+        	
+        </navigation>
+    </page>
+    
+    <exception class="br.com.mfap.sgpd.exception.DatabaseException">
+        <redirect>
+            <message severity="error">#{org.jboss.seam.handledException.message}</message>
+        </redirect>
+    </exception>
+ 
+ 	<exception class="javax.ejb.EJBTransactionRolledbackException">
+        <redirect>
+            <message severity="error">Erro inesperado: #{org.jboss.seam.handledException.message}</message>
+        </redirect>
+    </exception>
+ 
+    <exception class="java.lang.Exception">
+        <redirect>
+            <message severity="error">Erro inesperado: #{org.jboss.seam.handledException}</message>
+        </redirect>
+    </exception>
+</pages>

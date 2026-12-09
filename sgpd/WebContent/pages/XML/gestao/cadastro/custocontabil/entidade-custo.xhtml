@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:s="http://jboss.com/products/seam/taglib"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:a="http://richfaces.org/a4j"
+	xmlns:c="http://java.sun.com/jstl/core"
+	xmlns:t="http://www.mfap.com.br/tags" template="/layout/template.xhtml"
+>
+	<ui:param name="resourceBundle"
+		value="br.com.mfap.sgpd.xml.gestao.cadastro.custoentidade.resource.labels"
+	/>
+	<ui:define name="label">
+		#{msg['title']}
+	</ui:define>
+	<ui:define name="body">
+		<f:loadBundle basename="br.com.mfap.sgpd.prj.ativo.resource.labels"
+			var="labels"
+		/>
+		<h:form id="form1">
+			<c:if test="#{GestaoProjetoBean.gestaoAtivo.id ne null}">
+				<f:view beforePhaseListener="#{GestaoCustoEntidadeBean.inicializa}">
+					<rich:panel header="#{msg['panel.titulo']}">
+						<table border="0" cellspacing="10">
+							<tr>
+								<td><h:outputText value="#{msg['label.entidade']}" /> <br />
+								<h:selectOneMenu id="cpEntidade"
+									value="#{GestaoCustoEntidadeBean.strEntidade}"
+									style=" width : 600px;"
+								>
+									<f:selectItems value="#{GestaoCustoEntidadeBean.entidadeList}" />
+								</h:selectOneMenu></td>
+							</tr>
+							<tr>
+								<td><h:outputText value="#{msg['label.categoria']}" /><br />
+								<h:selectOneMenu id="cpClasse"
+									value="#{GestaoCustoEntidadeBean.strClasse}"
+									style=" width : 600px;"
+								>
+									<f:selectItems value="#{GestaoCustoEntidadeBean.classeList}" />
+								</h:selectOneMenu></td>
+							</tr>
+							<tr>
+								<td><h:outputText value="#{msg['label.valor']}" /><br />
+								<h:inputText id="cpValor"
+									value="#{GestaoCustoEntidadeBean.valor}" style="width:100px"
+									converter="#{utilAction.doubleConverter}"
+								>
+								</h:inputText></td>
+							</tr>
+							<tr>
+								<td><t:button id="btninserir"
+									value="#{msg['button.insere']}"
+									bean="#{GestaoCustoEntidadeBean}" action="insere" width="120"
+									ajax="true" reRender="tablerelacao, cpEntidade, cpValor"
+								/></td>
+							</tr>
+						</table>
+						<rich:panel header="#{msg['panel.custos']}" style="margin-top: 5px">
+							<h:panelGrid id="tabela" columns="1">
+								<t:table id="tablerelacao"
+									value="#{GestaoCustoEntidadeBean.custoEntidade}"
+									compareId="#{GestaoCustoEntidadeBean.custoSelected.id}"
+									maxPages="5" rows="5"
+								>
+									<f:facet name="header">
+										<rich:columnGroup>
+											<rich:column width="300">
+												<h:outputText value="#{msg['label.entidade']}" />
+											</rich:column>
+											<rich:column width="300">
+												<h:outputText value="#{msg['label.categoria']}" />
+											</rich:column>
+											<rich:column width="100">
+												<h:outputText value="#{msg['label.valor']}" />
+											</rich:column>
+										</rich:columnGroup>
+									</f:facet>
+									<rich:column width="300">
+										<h:outputText value="#{row.ent}" />
+									</rich:column>
+									<rich:column width="300">
+										<h:outputText value="#{row.des}" />
+									</rich:column>
+									<rich:column width="100">
+										<h:outputText value="#{row.valor}" />
+									</rich:column>
+									<t:selectColumn bean="#{GestaoCustoEntidadeBean}"
+										action="select" reRender="btnexcluir"
+									/>
+									<a:support id="support1" event="onRowClick" reRender="tabela">
+										<f:setPropertyActionListener
+											target="#{GestaoCustoEntidadeBean.custoSelected}"
+											value="#{row}"
+										/>
+									</a:support>
+								</t:table>
+								<t:button id="btnexcluir" value="#{msg['button.exclue']}"
+									bean="#{GestaoCustoEntidadeBean}" action="exclue" width="120"
+									ajax="true" reRender="tablerelacao, cpEntidade, cpValor"
+								/>
+							</h:panelGrid>
+						</rich:panel>
+						<t:button id="btngrava" value="button.garvar"
+                                    bean="#{GestaoCustoEntidadeBean}" action="grava"
+                                    width="120" ajax="true" reRender="tablerelacao, cpEntidade, cpValor"
+                                />
+                                <t:button id="btncancela" value="button.cancelar"
+                                    bean="#{GestaoCustoEntidadeBean}" action="cancela"
+                                    width="120" ajax="true" reRender="tablerelacao, cpEntidade, cpValor"
+                                />
+					</rich:panel>
+				</f:view>
+			</c:if>
+			<c:if test="#{GestaoProjetoBean.gestaoAtivo.id eq null}">
+				<h:panelGrid columns="1">
+					<h:outputText value="#{msg['label.definirativo']}"
+						style="font-size: 18px"
+					/>
+				</h:panelGrid>
+				<t:separator />
+				<t:button id="selecionaProjeto" bean="#{GestaoProjetoBean}"
+					action="menuPage" value="#{msg['button.selecionar']}"
+					width="200" ajax="true"
+				/>
+			</c:if>
+		</h:form>
+	</ui:define>
+</ui:composition>

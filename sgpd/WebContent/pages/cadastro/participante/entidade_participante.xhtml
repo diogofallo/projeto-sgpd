@@ -1,0 +1,51 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.cadastro.participante.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body">
+		<h:form>
+		    <rich:panel header="#{msg['entidade.title']}">
+		    	
+		    	<h:panelGrid columns="2">
+		    		<t:text id="searchRazaoSocial" label="search.label.razao_social" value="#{participanteEntidade.hmFilter['razao_social']}" width="350" />
+		    	</h:panelGrid>
+		    	<br />
+		    	<t:button id="find" bean="#{participanteEntidade}" action="find" value="search.button.entidade" width="150"
+		    		ajax="true" reRender="tabSelecao, btSave" />
+		    	
+		    	<t:separator />
+		    			    	
+	    		<t:table id="tabSelecao" value="#{participanteEntidade.findResultList}" compareId="#{participanteEntidade.findEntidade.hashCode}" maxPages="5" rows="5">
+	    			<f:facet name="header">
+		    			<rich:columnGroup>
+		    				<t:column width="350" value="#{msg['search.table.column.razao_social']}" />
+		    				<t:column width="200" value="#{msg['search.table.column.cnpj']}" />
+	    				</rich:columnGroup>
+		    		</f:facet>
+		    		
+		    		<t:column width="350" value="#{row.razaoSocial}" />
+		    		<t:column width="200" value="#{row.cnpjFormat}" />
+					<t:selectColumnListener bean="#{participanteEntidade}" actionListener="selectEntidadeListener" reRender="btSave">
+	        			<a:actionparam name="p_ent" value="#{row.hashCode}" />
+	        		</t:selectColumnListener>
+		    	</t:table>
+		    	<br />
+		    	<t:button id="btSave" bean="#{participanteEntidade}" action="save" value="edit.button.save" disabled="#{participanteEntidade.findEntidade == null}" />
+		    	<t:button id="btCancel" bean="#{participanteEntidade}" action="cancel" value="edit.button.cancel" immediate="true" />
+		    </rich:panel>
+	    </h:form>
+	</ui:define> 
+</ui:composition>

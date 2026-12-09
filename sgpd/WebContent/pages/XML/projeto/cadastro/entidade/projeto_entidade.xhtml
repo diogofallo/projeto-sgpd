@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+                      
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:s="http://jboss.com/products/seam/taglib"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:a="http://richfaces.org/a4j"
+	xmlns:c="http://java.sun.com/jstl/core"
+	xmlns:t="http://www.mfap.com.br/tags" template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle"
+		value="br.com.mfap.sgpd.xml.projeto.cadastro.entidade.resource.labels" />
+
+	<ui:define name="label">
+		#{prj.ativo.nome} - #{msg['title']}
+	</ui:define>
+	<ui:define name="body">
+	<f:loadBundle basename="br.com.mfap.sgpd.prj.ativo.resource.labels" var="labels" />
+		<h:form id="form1">
+		<c:if test="#{prj.ativo.id ne null}">
+		<f:view beforePhaseListener="#{ProjetoEntidadeBean.inicializa}">
+			<rich:panel header="Entidades">
+				<table border="0" cellspacing="10">
+					<tr>
+						<td>
+							<h:selectOneMenu id="cpEntidade" value="#{ProjetoEntidadeBean.strEntidade}" style=" width : 600px;">
+        	        			<f:selectItems value="#{ProjetoEntidadeBean.entidadeList}"/>
+							</h:selectOneMenu>
+						</td>
+						<td>
+							<h:selectOneMenu id="cpFuncao" value="#{ProjetoEntidadeBean.strFuncao}" style=" width : 100px;">
+        	        			<f:selectItems value="#{ProjetoEntidadeBean.funcaoList}"/>
+							</h:selectOneMenu>
+						</td>
+					</tr>
+					<tr>
+					   <td>
+						  <t:button id="btninserir" value="#{msg['edit.button.new']}" bean="#{ProjetoEntidadeBean}" action="insere" width="120" ajax="true"
+						  reRender="cpEntidade, cpFuncao, tablerelacao"/>
+					   </td>
+					</tr>
+				</table>
+				<rich:panel header="Entidades do Projeto" style="margin-top: 5px">
+				<h:panelGrid id="tabela" columns="1">
+
+					<t:table id="tablerelacao" value="#{ProjetoEntidadeBean.projentList}"
+						compareId="#{ProjetoEntidadeBean.projentSelected.id}" maxPages="5" rows="5">
+						<f:facet name="header">
+							<rich:columnGroup>
+								<rich:column width="600">
+									<h:outputText value="Entidade" />
+								</rich:column>
+								<rich:column width="100">
+									<h:outputText value="Fun��o" />
+								</rich:column>
+							</rich:columnGroup>
+						</f:facet>
+						<rich:column width="600">
+							<h:outputText value="#{row.razaosocial}" />
+						</rich:column>
+						<rich:column width="100">
+							<h:outputText value="#{row.funcao}" />
+						</rich:column>
+						
+						<t:selectColumn bean="#{ProjetoEntidadeBean}" action="select" reRender="btnexcluir" />
+						
+						<a:support id="support1" event="onRowClick" reRender="tabela">
+                        	<f:setPropertyActionListener target="#{ProjetoEntidadeBean.projentSelected}" value="#{row}"/>
+                    	</a:support>
+					
+					</t:table>
+			    	<t:button id="btnexcluir" value="#{msg['edit.button.delete']}" bean="#{ProjetoEntidadeBean}" action="exclue" width="120" ajax="true"
+                          reRender="cpEntidade, cpFuncao, tablerelacao" />
+				</h:panelGrid>
+				</rich:panel>
+			</rich:panel>
+			<table border="0" cellspacing="10">
+				<tr>
+			    	<td>
+			    		<t:button id="btnSalvar" value="#{msg['edit.button.save']}" bean="#{ProjetoEntidadeBean}" action="grava" width="120" />
+					</td>
+					<td>
+			    		<t:button id="btnCancelar" value="#{msg['edit.button.cancel']}" bean="#{ProjetoEntidadeBean}" action="cancela" width="120" />
+					</td>
+			    </tr>
+			</table>
+			</f:view>
+			</c:if>
+			<c:if test="#{prj.ativo.id eq null}">
+				<h:panelGrid columns="1">
+					<h:outputText value="#{labels['projeto.naoselecionado']}" style="font-size: 18px" />
+		    	</h:panelGrid>
+				<t:separator />
+				<t:button id="selecionaProjeto" bean="#{prj.ativoAction}" action="menuPage" value="#{labels['projeto.selecionar']}" width="200"
+		    			ajax="true" />
+			</c:if>		
+		</h:form>
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,55 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.noticia.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body">
+		<h:form>
+		    <rich:panel>
+		    	<f:facet name="header">#{msg['search.title']}</f:facet>
+		    	<h:panelGrid columns="2">
+		    		<t:text id="codigo" label="search.label.code" value="#{noticiaAction.hmFilter['codigo']}" />
+		    		<t:date id="dataDe" label="search.label.date_from" value="#{noticiaAction.hmFilter['dataDe']}" />
+		    		<t:date id="dataAte" label="search.label.date_to" value="#{noticiaAction.hmFilter['dataAte']}" />
+		    		<t:text id="titulo" label="search.label.notice_title" value="#{noticiaAction.hmFilter['titulo']}" width="200" />
+		    	</h:panelGrid>
+		    	<br />
+		    	<t:button id="btFind" bean="#{noticiaAction}" action="find" value="search.button.search" width="150"
+		    		ajax="true" reRender="tabSelecao, pan"/>
+		    	
+		    	<t:separator />
+		    	
+				<t:editToolBar id="pan" bean="#{noticiaAction}" selected="#{noticiaSelected}"
+		    	actionNew="add" actionDelete="delete" actionView="view" actionEdit="edit" />
+		    	
+	    		<t:table id="tabSelecao" value="#{noticiaList}" compareId="#{noticiaSelected.id}" maxPages="5" rows="5">
+	    			<f:facet name="header">
+		    			<rich:columnGroup>
+		    				<rich:column width="150"><h:outputText value="#{msg['search.table.column.validade']}" /></rich:column>
+			    			<rich:column width="100"><h:outputText value="#{msg['search.table.column.codigo']}" /></rich:column>
+			    			<rich:column width="250"><h:outputText value="#{msg['search.table.column.titulo']}" /></rich:column>
+			    			<rich:column width="150"><h:outputText value="#{msg['label.arquivo']}" /></rich:column>
+	    				</rich:columnGroup>
+		    		</f:facet>
+		    		<rich:column width="150"><h:outputText value="#{row.dataValidade}" /></rich:column>
+    				<rich:column width="100"><h:outputText value="#{row.codigo}" /></rich:column>
+    				<rich:column width="250"><h:outputText value="#{row.titulo}" /></rich:column>
+    				<rich:column width="150"><t:upload bean="#{row}" data="arquivo" fileName="arquivoNome" editable="false" rendered="#{row.arquivoNome ne null}" /></rich:column>
+    				<t:selectColumn bean="#{noticiaAction}" action="select" reRender="pan" />
+		    	</t:table>
+		    </rich:panel>
+	    </h:form>
+	</ui:define> 
+</ui:composition>

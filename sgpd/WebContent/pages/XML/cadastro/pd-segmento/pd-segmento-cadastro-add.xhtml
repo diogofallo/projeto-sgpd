@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- <?xml version='1.0' encoding='UTF-8' ?> -->
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:t="http://www.mfap.com.br/tags" template="/layout/template.xhtml">
+	<ui:param name="resourceBundle"
+		value="br.com.mfap.sgpd.xml.cadastro.pd-segmento.resource.labels" />
+		
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}" />
+	</ui:define>
+	<ui:define name="body">
+		<h:form id="frm1">
+			<rich:panel header="#{msg['add.panel.title']}">
+				<table border="0" cellspacing="10">
+					<tr>
+						<td><t:text id="txtcodigo" label="add.label.txt_codigo" width="200" required="true"
+							value="#{PdSegmentoBean.segmento.selected.codigo}" /></td>
+					</tr>
+					<tr>
+						<td><t:text id="txtdescricao" label="add.label.txt_descricao" width="400" required="true"
+							value="#{PdSegmentoBean.segmento.selected.descricao}" /></td>
+					</tr>
+					<tr>
+					<td>
+					<t:textArea id="txtComentarios" label="add.txtarea.comentarios" width="600"
+					value="#{PdSegmentoBean.segmento.selected.comentario}"/></td>
+					</tr>
+					<tr>
+						<td><t:button id="btngravar" value="add.button.salvar"
+							bean="#{PdSegmentoBean}" action="insert" width="120"/>
+						<t:button id="btncancel" value="add.button.cancelar"
+							bean="#{PdSegmentoBean}" action="cancel" width="120" immediate="true"/>
+					</td>
+					</tr>
+				</table>
+			</rich:panel>
+		</h:form>
+	</ui:define>
+</ui:composition>
+

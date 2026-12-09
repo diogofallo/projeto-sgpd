@@ -1,0 +1,86 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags">
+                
+                
+                
+	<t:table id="tabMTerc" value="#{lancamentoEconomico.recursoHumanoTerceiroList}" selectable="false" width="740" maxPages="5" rows="10">
+		<f:facet name="header">
+			<rich:columnGroup>
+				<t:column width="20" value="" />
+				<t:column width="300" value="#{msg['table.nome']}" />
+				<t:column width="100" value="#{msg['table.previsto']}" />
+				<t:column width="100" value="#{msg['table.real']}" />
+				<t:column width="200" value="#{msg['table.cc']}" />
+				<t:column width="100" value="#{msg['table.odi_ods']}" />
+				<t:column width="100" value="#{msg['table.cci_ccd']}" />
+			</rich:columnGroup>
+		</f:facet>
+		<rich:column width="20">
+			<h:commandLink action="acomp-arquivos-find" actionListener="#{arquivo.actionSelect}" style="border: 0px" rendered="#{row.id ne null}">
+				<h:graphicImage value="/img/files.png" style="border: 0px" />
+				<f:param name="p_origem" value="LANCAMENTO_ECONOMICO_RH_TERCEIRO" />
+				<f:param name="p_id_origem" value="#{row.id}" />
+				<f:param name="p_view_id" value="acomp-lanc_economico-edit" />
+			</h:commandLink>
+			<f:facet name="footer"><h:outputText value="" /></f:facet>
+		</rich:column>
+		<rich:column width="300">
+			<h:outputLabel value="#{row.recursoHumano.pessoa.nomeLimite200 eq null ? 'Recurso Humano' : row.recursoHumano.pessoa.nomeLimite200}" />
+			<f:facet name="footer"><h:outputText value="" /></f:facet>
+		</rich:column>
+		<rich:column width="100">
+			<h:outputLabel value="#{row.valorLancar}">
+				<f:convertNumber type="currency"/>
+			</h:outputLabel>
+			<f:facet name="footer">
+				<h:outputText id="txtTotalHTercPrev" value="#{lancamentoEconomico.totalHumanoTerceiroPrevisto}">
+					<f:convertNumber type="currency" />
+				</h:outputText>
+			</f:facet>
+		</rich:column>
+		<rich:column width="100">
+			<h:inputText id="txtValorHTerc" value="#{row.valor}" converter="#{utilAction.doubleConverter}">
+				<a:support event="onchange" reRender="txtValorHTerc, txtTotalHTercReal" />
+			</h:inputText>
+			<f:facet name="footer">
+				<h:outputText id="txtTotalHTercReal" value="#{lancamentoEconomico.totalHumanoTerceiroRealizado}">
+					<f:convertNumber type="currency" />
+				</h:outputText>
+			</f:facet>
+		</rich:column>
+		<rich:column width="200">
+			<h:panelGrid columns="1" cellpadding="0" cellspacing="0" style="width: 100%">
+				<t:combo renderLabel="false" value="#{row.classeContabil}"
+				listItems="#{lancamentoEconomico.classeContabilMaoDeObraTerceiroList}" itemLabel="numero" width="100" />
+			</h:panelGrid>
+			<f:facet name="footer"><h:outputText value="" /></f:facet>
+		</rich:column>
+		<rich:column width="100">
+			<h:panelGrid columns="1" cellpadding="0" cellspacing="0" style="width: 100%">
+				<h:selectOneMenu value="#{row.ordem}" width="100" converter="#{utilAction.selectOneMenuConverter}">
+					<f:selectItem itemLabel="" itemValue="#{null}" />
+					<f:selectItems value="#{lancamentoEconomico.ordemList}" />
+				</h:selectOneMenu>
+			</h:panelGrid>
+			<f:facet name="footer"><h:outputText value="" /></f:facet>
+		</rich:column>
+		<rich:column width="100">
+			<h:panelGrid columns="1" cellpadding="0" cellspacing="0" style="width: 100%">
+				<h:selectOneMenu value="#{row.centroCusto}" width="100" converter="#{utilAction.selectOneMenuConverter}">
+					<f:selectItem itemLabel="" itemValue="#{null}" />
+					<f:selectItems value="#{lancamentoEconomico.centroCustoList}" />
+				</h:selectOneMenu>
+			</h:panelGrid>
+			<f:facet name="footer"><h:outputText value="" /></f:facet>
+		</rich:column>
+  	</t:table>
+                
+                
+</ui:composition>

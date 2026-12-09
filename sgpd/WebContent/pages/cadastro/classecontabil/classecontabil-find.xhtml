@@ -1,0 +1,54 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.cadastro.classecontabil.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body">
+		<h:form>
+		    <rich:panel header="#{msg['search.title']}">
+		    	
+		    	<h:panelGrid columns="2">
+		    		<t:text id="searchDescricao" label="search.label.descricao" value="#{classeContabil.hmFilter['descricao']}" width="350" />
+		    		<t:combo id="rubrica" label="edit.label.rubrica" value="#{classeContabil.hmFilter['rubrica']}"
+		    		listItems="#{rubricaAneel.all}" itemLabel="descricao" />
+		    	</h:panelGrid>
+		    	<br />
+		    	<t:button id="find" bean="#{classeContabil}" action="find" value="search.button.search" width="250"
+		    		ajax="true" reRender="tabSelecao, pan"/>
+		    	
+		    	<t:separator />
+		    	
+		    	<t:editToolBar id="pan" bean="#{classeContabil}" selected="#{classeContabilSelected}"
+		    	actionNew="add" actionDelete="delete" actionView="view" actionEdit="edit" />
+		    	
+	    		<t:table id="tabSelecao" value="#{classeContabilResultList}" compareId="#{classeContabilSelected.id}" maxPages="5" rows="5">
+	    			<f:facet name="header">
+		    			<rich:columnGroup>
+		    				<rich:column width="100"><h:outputText value="#{msg['search.table.column.numero']}" /></rich:column>
+		    				<rich:column width="350"><h:outputText value="#{msg['search.table.column.descricao']}" /></rich:column>
+		    				<rich:column width="100"><h:outputText value="#{msg['search.table.column.aplicacao']}" /></rich:column>
+		    				<rich:column width="100"><h:outputText value="#{msg['search.table.column.rubrica']}" /></rich:column>
+	    				</rich:columnGroup>
+		    		</f:facet>
+		    		<rich:column width="100"><h:outputText styleClass="number_text" value="#{row.numero}" /></rich:column>
+    				<rich:column width="350"><h:outputText value="#{row.descricao}" /></rich:column>
+    				<rich:column width="100"><h:outputText value="#{row.aplicacao.descricao}" /></rich:column>
+    				<rich:column width="100"><h:outputText value="#{row.rubricaMenor.descricao}" /></rich:column>
+    				<t:selectColumn bean="#{classeContabil}" action="select" reRender="pan" />
+		    	</t:table>
+		    </rich:panel>
+	    </h:form>
+	</ui:define> 
+</ui:composition>

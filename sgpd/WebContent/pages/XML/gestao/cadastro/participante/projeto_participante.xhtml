@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:c="http://java.sun.com/jstl/core"
+	xmlns:t="http://www.mfap.com.br/tags" template="/layout/template.xhtml"
+>
+	<ui:param name="resourceBundle"
+		value="br.com.mfap.sgpd.xml.gestao.cadastro.participante.resource.labels"
+	/>
+	<ui:define name="label">
+		#{msg['title']}
+	</ui:define>
+	<ui:define name="body">
+		<f:loadBundle basename="br.com.mfap.sgpd.prj.ativo.resource.labels"
+			var="labels"
+		/>
+		<h:form id="frm1">
+			<c:if test="#{GestaoProjetoBean.gestaoAtivo.id ne null}">
+				<f:view beforePhaseListener="#{GestaoParticipanteBean.inicializa}">
+					<rich:panel header="#{msg['panel.titulo']}">
+						<table border="0" cellspacing="10">
+							<tr>
+								<td><h:outputText value="#{msg['label.entidade']}" /><br />
+								<h:selectOneMenu id="cpEntidade"
+									value="#{GestaoParticipanteBean.strEntidade}"
+									style=" width : 600px;"
+								>
+									<f:selectItems value="#{GestaoParticipanteBean.entidadeList}" />
+								</h:selectOneMenu></td>
+							</tr>
+							<tr>
+								<td><h:outputText value="#{msg['label.participante']}" /><br />
+								<h:selectOneMenu id="cpParticipante"
+									value="#{GestaoParticipanteBean.strParticipante}"
+									style=" width : 600px;"
+								>
+									<f:selectItems
+										value="#{GestaoParticipanteBean.participanteList}"
+									/>
+								</h:selectOneMenu></td>
+							</tr>
+							<tr>
+								<td><t:button id="btninserir"
+									value="button.inserir"
+									bean="#{GestaoParticipanteBean}" action="insere" width="120"
+									ajax="true" reRender="tablerelacao, cpEntidade, cpParticipante"
+								/></td>
+								</tr>
+						</table>
+						<rich:panel id="panel1" header="#{msg['panel.participantes']}"
+							style="margin-top: 5px"
+						>
+							<h:panelGrid id="teste" columns="1">
+								<t:table id="tablerelacao"
+									value="#{GestaoParticipanteBean.projpartList}"
+									compareId="#{GestaoParticipanteBean.projpartSelected.id}"
+									maxPages="5" rows="5"
+								>
+									<f:facet name="header">
+										<rich:columnGroup>
+											<rich:column width="300">
+												<h:outputText value="#{msg['label.entidade']}" />
+											</rich:column>
+											<rich:column width="300">
+												<h:outputText value="#{msg['label.participante']}" />
+											</rich:column>
+										</rich:columnGroup>
+									</f:facet>
+									<rich:column width="300">
+										<h:outputText value="#{row.razaosocial}" />
+									</rich:column>
+									<rich:column width="300">
+										<h:outputText value="#{row.nome}" />
+									</rich:column>
+									<t:selectColumn bean="#{GestaoParticipanteBean}"
+										action="select" reRender="btnexcluir"
+									/>
+									<a4j:support id="support1" event="onRowClick" reRender="teste">
+										<f:setPropertyActionListener
+											target="#{GestaoParticipanteBean.projpartSelected}"
+											value="#{row}"
+										/>
+									</a4j:support>
+								</t:table>
+								<t:button id="btnexcluir" value="#{msg['button.exclue']}"
+									bean="#{GestaoParticipanteBean}" action="exclue" width="120"
+									reRender="tablerelacao, cpEntidade, cpParticipante"
+								/>
+							</h:panelGrid>
+						</rich:panel>
+					</rich:panel>
+					<table border="0" cellspacing="10">
+						<tr>
+							<td><t:button id="btnSalvar"
+								value="#{msg['button.salvar']}"
+								bean="#{GestaoParticipanteBean}" action="grava" width="120"
+							/></td>
+							<td><t:button id="btnCancelar"
+								value="#{msg['button.cancelar']}"
+								bean="#{GestaoParticipanteBean}" action="cancela" width="120"
+							/></td>
+						</tr>
+					</table>
+				</f:view>
+			</c:if>
+			<c:if test="#{GestaoProjetoBean.gestaoAtivo.id eq null}">
+				<h:panelGrid columns="1">
+					<h:outputText value="#{msg['label.definirativo']}"
+						style="font-size: 18px"
+					/>
+				</h:panelGrid>
+				<t:separator />
+				<t:button id="selecionaProjeto" bean="#{GestaoProjetoBean}"
+					action="menuPage" value="#{msg['button.ativo']}"
+					width="200" ajax="true"
+				/>
+			</c:if>
+		</h:form>
+	</ui:define>
+</ui:composition>

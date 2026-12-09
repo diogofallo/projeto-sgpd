@@ -1,0 +1,667 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<f:template xmlns:f="http:/jsf.exadel.com/template"
+   xmlns:u="http:/jsf.exadel.com/template/util" 
+   xmlns="http://www.w3.org/1999/xhtml">
+
+	<f:verbatim><![CDATA[
+		a:active, a:link, a:visited {
+			color: #0D5798;
+		}
+		a:hover {
+			color: #8CAFCD;
+		}
+		
+		.number_text {
+			display: block;
+			text-align: right;
+		}
+		
+		.date_text {
+			display: block; 
+			text-align: center;
+		}
+		
+		.toolBarLink {
+			vertical-align: middle;
+			cursor: pointer;
+			cursor: hand;
+			
+			display: block;
+			text-decoration: none;
+		}
+		
+		.toolBarCSS .rich-toolbar-item:hover {
+			vertical-align: middle;
+			cursor: pointer;
+			cursor: hand;
+			
+			text-decoration: none;
+			background: #E4EAEF;
+			color: #555555;
+		}
+		
+		.toolBarCSS .rich-toolbar-item:hover .toolBarLink label {
+			vertical-align: middle;
+			cursor: pointer;
+			cursor: hand;
+			
+			margin-left: 10px;
+			text-decoration: none;
+			background: #E4EAEF;
+			color: #555555;
+		}
+		
+		.toolBarLink label {
+			vertical-align: middle;
+			cursor: pointer;
+			cursor: hand;
+			
+			margin-left: 10px;
+			color: black;
+			text-decoration: none;
+		}
+		
+		.toolBarLink img {
+			vertical-align: middle;
+			cursor: pointer;
+			cursor: hand;
+			
+			border: 0px;
+		}
+		
+		label {
+			font-family : verdana;
+			font-size : 11px;
+		}
+		
+		.labelRequired {
+			font-style: italic;
+		}
+		
+		.labelNonEditable {
+			font-weight: bold;
+		}
+		
+		.textNonEditable {
+			font-family : verdana;
+			font-size : 11px;
+		}
+		
+		input, textarea, select, file {
+			font-family : verdana;
+			font-size : 11px;
+			border: 1px solid #BBBBBB;
+			background: #E4EAEF;
+			color: black;
+		}
+		
+		input:disabled, textarea:disabled, select:disabled {
+			font-family : verdana;
+			font-size : 11px;
+			border: 1px solid #BBBBBB;
+			background: #ccc;
+			color: black;
+		}
+		
+		.button_over {
+			font-family: Verdana;
+			font-size: 10px;
+			background: #E4EAEF;
+			color: #555555;
+			margin: 5px;
+			border-color: gray;
+			font-weight: bold;
+		}
+		
+		.button_normal {
+			font-family: Verdana;
+			font-size: 10px;
+			background-repeat : repeat-x;
+			color: #222222;
+			margin: 5px;
+			border-color: gray;
+			font-weight: bold;
+		}
+		
+		.button_disabled:disabled, .button_disabled {
+			font-family: Verdana;
+			font-size: 10px;
+			background-repeat : repeat-x;
+			color: gray;
+			margin: 5px;
+			border-color: gray;
+			font-weight: bold;
+		}
+		
+		.tableControl, .actionButtons {
+			width: 100%;
+		}
+		
+		.tableControl {
+			text-align: right;
+		}
+		
+		.rich-ordering-list-cell {
+			font-family : verdana;
+			font-size : 11px;
+		}
+		
+		.footer {
+			text-align: right;
+			font-size: 10px;
+		}
+		
+		.rich-table {
+		    width:100%;
+		}
+		
+		.rich-tab-disabled {
+			background: #ccc;
+			color: black;
+			background-image: none;
+			cursor: default;
+		}
+		
+		.rich-tab-active {
+			font-weight: bold;
+		}
+		
+		h1 {
+			font-family: Arial,sans-serif;
+			color: #578BB8;
+			font-size: 1.6em;
+			margin-top: 0;
+		}
+		
+		body {
+			margin: 0px;
+			font-family: Arial,sans-serif;
+			color: #616161;
+		}
+		
+		.body {
+			padding: 0px;
+		}
+		
+		.columnHeader:hover
+		{
+		    color: #FF6600;
+		}
+		
+		.error_message {
+			color: red;
+		}
+		
+		.warn_message {
+			display: none;
+		}
+		
+		.rich-messages-label {
+			margin-left: 5px;
+		}
+		
+		.message {
+			border: 2px solid;
+			padding: 3px;
+			
+			margin-top: 5px;
+			margin-bottom: 5px;
+			font-size: 12px;
+		}
+		
+		.localMessage {
+			font-family: Verdana;
+			font-size: 10px;
+			color: red;
+		}
+		
+		.name {
+			vertical-align: top;
+			font-weight: bold;
+			width: 115px;
+			float: left;
+			padding: 5px;
+			margin-top: 3px;
+			clear: left;
+		}
+		.value {
+			float: left;
+			padding: 5px;
+		}
+		.error {
+			margin-left: 20px;
+			margin-top: 5px;
+			float: left;
+			padding: 5px;
+			border: 1px solid red;
+		}
+		
+		.errors {
+			color: red;
+		}
+		.errors input {
+			border: 1px solid red;
+		}
+		.errors textarea {
+			border: 1px solid red;
+		}
+		.required {
+			color: red;
+			padding-left: 2px;
+		}
+		
+		/* date picker style */
+		div.seam-date 
+		{
+		  margin-top: 5px;
+		  border: 1px solid #AAAAAA;
+		  background-color: #FFFFFF;  
+		  color: #505050;
+		  font-family: Tahoma, Arial, Helvetica, sans-serif;
+		  font-size: 12px;
+		}
+		
+		table.seam-date td {
+		  font-family: Tahoma, Arial, Helvetica, sans-serif;
+		  font-weight: 12px; 
+		}
+		
+		.seam-date-monthNames
+		{
+		  width: 70px;
+		  border: 1px solid #dddddd;
+		  border-right: 3px solid #444444;
+		  border-bottom: 3px solid #444444;
+		  background-color: #ffffff; 
+		  font-size: 12px;
+		  cursor: pointer;	
+		  font-family: Tahoma, Arial, Helvetica, sans-serif;
+		  font-weight: normal;
+		}
+		
+		a.seam-date-monthNameLink, a.seam-date-monthNameLink:visited
+		{
+		  text-align: center;
+		  display: block;
+		  color: #555555;  
+		}
+		
+		a.seam-date-monthNameLink:hover
+		{ 
+		  background-color: #CCCCCC;
+		  color: red;  
+		}
+		
+		.seam-date-years
+		{
+		  height: 10em;
+		  overflow: auto;
+		  width: 60px;
+		  border: 1px solid #dddddd;
+		  border-right: 3px solid #444444;
+		  border-bottom: 3px solid #444444;
+		  background-color: #ffffff; 
+		  font-size: 12px;
+		  cursor: pointer;	
+		  font-family: Tahoma, Arial, Helvetica, sans-serif;
+		  font-weight: normal;
+		}
+		
+		a.seam-date-yearLink, a.seam-date-yearLink:visited
+		{
+		  text-align: center;
+		  display: block;
+		  color: #555555;    
+		}
+		
+		a.seam-date-yearLink:hover
+		{
+		  background-color: #CCCCCC;
+		  color: red;    
+		}  
+		
+		tr.seam-date-header
+		{
+		  padding: 2px 0px 2px 0px;
+		}
+		  
+		td.seam-date-header
+		{
+		  padding: 0px 8px 0px 8px;
+		  text-align: center;
+		  color: gray;
+		  font-family: Tahoma, Arial, Helvetica, sans-serif;
+		  font-weight: bold;
+		  font-size: 12px;  
+		}
+		
+		td.seam-date-header-prevMonth
+		{
+		  background-image: url("../img/cal-prev.png");
+		  background-repeat: no-repeat;
+		  background-position: center;
+		  padding: 0px 2px 0px 2px;
+		  width: 17px;
+		  height: 16px;
+		  margin-left: 2px;
+		}
+		
+		td.seam-date-header-nextMonth
+		{
+		  background-image: url("../img/cal-next.png");
+		  background-repeat: no-repeat;
+		  background-position: center;
+		  padding: 0px 2px 0px 2px;
+		  width: 17px;
+		  height: 16px;
+		  margin-right: 2px;
+		}
+		
+		tr.seam-date-headerDays
+		{
+		  color: white;
+		  font-weight: normal;
+		}
+		
+		tr.seam-date-headerDays > td
+		{
+		  background-color: #CCCCCC;
+		  border: 1px solid #AAAAAA;
+		  color: white;
+		  text-align: center;
+		  width: 26px;   
+		}
+		
+		tr.seam-date-footer
+		{
+		  background-color: white; 
+		  color: #505050;
+		  font-weight: bold;
+		}
+		
+		tr.seam-date-footer > td
+		{
+		  text-align: center;
+		}
+		
+		td.seam-date-inMonth
+		{
+		  background-color: white; 
+		  color: black;
+		  font-weight: normal;
+		  cursor: pointer;
+		  border: 1px solid #ece9d8;
+		}
+		
+		td.seam-date-outMonth
+		{
+		  background-color: white; 
+		  color: #999999;
+		  font-weight: normal;
+		  cursor: pointer;
+		  border: 1px solid #ece9d8;
+		}
+		
+		td.seam-date-selected
+		{
+		  background-color: #CCCCCC;        
+		  border: 1px solid #AAAAAA; 
+		  color: black;
+		  font-weight: normal;
+		}
+		
+		td.seam-date-dayOff-inMonth
+		{
+		  background-color: #efefef;
+		  color: black;
+		  font-weight: normal;
+		  cursor: pointer;
+		  border: 1px solid #ece9d8;
+		}
+		
+		td.seam-date-dayOff-outMonth
+		{
+		  background-color: #efefef;
+		  color: #999999;
+		  font-weight: normal;
+		  cursor: pointer;
+		  border: 1px solid #ece9d8;
+		}
+		
+		td.seam-date-hover 
+		{
+		  background-color: #CCCCCC;
+		  border: 1px solid #AAAAAA;
+		  cursor: pointer;
+		  color: red;
+		}
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		h1.hsample {
+			font-size:19px;
+		}
+		div.esample {
+			border:1px solid #CCCCCC;
+			padding:0px 8px 0px 8px;
+		}
+		
+		.viewsourcepanel {
+						 padding-bottom:0px;
+						 width:100%;
+						 overflow:auto;
+						 border-width:0;
+						 background-color:#FFFFE7;
+					}
+					.viewsourcebody {
+						padding:0;
+					}
+					.viewsourceheader {
+						background-color:#E6F3F7;
+						background-image:none;
+						border-width:0px;
+						padding:0px;
+						height:6px;
+					}
+					.viewsourcediv {
+						padding:0 10px 10px 10px;
+					}
+					.viewsourcediv pre {
+						margin:0;
+					}
+					
+					.viewsourcelooklink {
+						cursor:pointer;
+						text-decoration:underline;
+						padding-left:5px;
+						color:blue;
+						font-size:11px;
+						font-family:Verdana;
+					}
+					
+					.viewsourcehidelink {
+						text-align:right;
+						cursor:pointer;
+						display:block;
+						background-color:#E6F3F7;
+						text-decoration:none;
+					}
+		
+		
+		.titulo_sombra1 {
+			color: #ACBECE;
+			font: 20px "Arial";
+		}
+		
+		.titulo_sombra2 {
+			color: #BDCFDF;
+			font: 20px "Arial";
+		}
+		
+		.titulo_sombra3 {
+			color: #E6F3F7;
+			font: 20px "Arial";
+		}
+		
+		.panel_menu{
+			background-color : transparent;
+			background-position : left;
+			background-repeat : repeat-y;
+			background-color : transparent;
+		}
+		
+		.panel_menu div .rich-panelbar-header, .panel_menu div .rich-panelbar-header-act {
+			background-color: #e4eaef;
+			background-image: none;
+			padding-top: 3px;
+			
+			padding-bottom: 3px;
+			
+			border-top-width: 1px;
+			border-top-style: solid;
+			border-top-color: white;
+			border-bottom-width: 1px;
+			border-bottom-style: solid;
+			border-bottom-color: white;
+			color: black;
+		}
+			
+		.panel_menu div {
+			padding-top: 0px;
+			padding-bottom: 0px;
+		}
+		
+		.panel_menu > div {
+			overflow: hidden;
+		}
+		
+		.panel_menu div {
+			_overflow: hidden;
+		}
+		
+		.panel_menu div.rich-panelbar {
+		    border-color: #ACBECE;
+		}
+		
+		.dr-pnlbar-c {
+    		padding-left: 0px;
+    		padding-left: 0px;
+    	}
+		
+		.panel_menu table .unactive .ico{
+			border : 1px solid #FFFFFF;
+		}
+		
+		.panel_menu table .active .ico{
+			border : 1px solid #ACBECE;
+		}
+		
+		.menu_active {
+			padding-bottom: 5px;
+			padding-top: 5px;
+			font-weight: bold;
+		}
+		
+		.menu_normal {
+			padding-bottom: 5px;
+			padding-top: 5px;
+		}
+		
+		.panel_menu a {
+			display: block;
+			color : #000;
+			font-size: 11px;
+			font-family: verdana;
+			text-decoration: none;
+		}
+		
+		.panel_menu .menu_active a {
+			color: #0D5798;
+		}
+		
+		.panel_menu table .unactive .text{
+			color: #000;
+			font-family : verdana;
+			font-size : 11px;
+			padding-left : 10px
+		}
+		
+		.text {
+			cursor : pointer;
+			padding:0px 0px 0px 10px;
+		}
+		
+		.ico{
+			cursor: pointer;
+			padding-top:1px;
+			padding-right:3px;
+			padding-bottom:1px;
+			padding-left:3px; 
+		}
+		
+		.menuSeparator {
+			background-color: #ACBECE;
+		}
+		
+		.tab_row_selected {
+			cursor: default;
+			background-color: #EDF2B1;
+		}
+		
+		.tab_row_over {
+			cursor: default;
+		}
+		
+		.tab_row_normal {
+			cursor: default;
+		}
+		
+		.rich-shuttle-source-row, .rich-shuttle-target-row {
+			cursor: default;
+		}
+		
+		.do_nothing {
+			color: black;
+		}
+		
+		.do_nothing2 {
+			color: black;
+		}
+	]]></f:verbatim>
+	
+	<u:selector name=".message">
+		<u:style name="border-color" skin="headerGradientColor" />
+	</u:selector>
+	
+	<u:selector name=".button_normal">
+		<u:style name="background-image">
+           <f:resource f:key="org.richfaces.renderkit.html.gradientimages.OrderingListHeaderGradient"/>
+    	</u:style>
+    </u:selector>
+     
+    <u:selector name=".tab_row_over">
+		<u:style name="background-color" skin="headerGradientColor" />
+    </u:selector>
+    
+    <u:selector name=".do_nothing">
+		<u:style name="background-image">
+           <f:resource f:key="org.richfaces.renderkit.html.images.SpinnerButtonGradient"/>
+    	</u:style>
+    </u:selector>
+    
+    <u:selector name=".do_nothing2">
+    	<u:style name="background-image">
+           <f:resource f:key="org.richfaces.renderkit.html.iconimages.CalendarSeparator"/>
+    	</u:style>
+    </u:selector>
+</f:template>

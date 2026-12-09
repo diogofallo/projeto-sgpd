@@ -1,0 +1,83 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                xmlns:fn="http://java.sun.com/jsp/jstl/functions">
+		
+	<t:table id="tabEntidade" value="#{recursoHumano.distribuicaoList}" width="740" maxPages="5" rows="10" selectable="false">
+		<f:facet name="header">
+			<rich:columnGroup>
+				<t:column width="100" value="#{msg['tab_entidade.sigla']}" />
+				<t:column width="100" value="#{msg['tab_entidade.funcao']}" />
+				<t:column width="100" value="#{msg['tab_entidade.custeadora']}" />
+				<t:column width="100" value="#{msg['tab_entidade.valor']}" />
+				<t:column width="100" value="#{msg['tab_entidade.classe_contabil']}" />
+				<c:forEach begin="1" end="12" var="mes">
+					<rich:column width="50">
+						<h:outputText value="#{recursoHumano.hmLabelMes[mes]}"></h:outputText>
+					</rich:column>
+				</c:forEach>
+			</rich:columnGroup>
+		</f:facet>
+		<rich:column width="100">
+			<h:outputText value="#{row.projetoEntidade.entidade.sigla}" />
+			<f:facet name="footer"><h:outputText value="" /></f:facet>
+		</rich:column>
+		<rich:column width="100">
+			<h:outputText value="#{row.projetoEntidade.funcaoEntidade.descricao eq null ? 'Proponente' : row.projetoEntidade.funcaoEntidade.descricao}" />
+			<f:facet name="footer"><h:outputText value="" /></f:facet>
+		</rich:column>
+		<rich:column width="100">
+			<h:selectBooleanCheckbox value="#{row.BCusteadora}">
+				<a:support event="onchange" reRender="txt_valor, txt_valor_total" />
+			</h:selectBooleanCheckbox>
+			<f:facet name="footer"><h:outputText value="" /></f:facet>
+		</rich:column>
+		<rich:column width="100">
+			<h:panelGrid id="txt_valor" columns="1" cellpadding="0" cellspacing="0">
+				<h:inputText value="#{row.valor}" rendered="#{row.BCusteadora and recursoHumano.editable}" converter="#{utilAction.doubleConverter}">
+					<a:support event="onblur" reRender="txt_valor, txt_valor_total" />
+				</h:inputText>
+				<h:outputText style="white-space: nowrap" value="#{row.valor}" rendered="#{row.BCusteadora and not recursoHumano.editable}" converter="#{utilAction.doubleConverter}">
+					<f:convertNumber type="currency" />
+				</h:outputText>
+			</h:panelGrid>
+			<f:facet name="footer">
+				<h:outputText id="txt_valor_total" style="white-space: nowrap" value="#{recursoHumano.totalDistribuido}">
+					<f:convertNumber type="currency" />
+				</h:outputText>
+			</f:facet>
+		</rich:column>
+				<rich:column width="100">
+					<h:panelGrid id="pan_combo" columns="1" cellpadding="0" cellspacing="0">
+						<h:panelGrid columns="1" cellpadding="0" cellspacing="0" rendered="#{row.BCusteadora}" style="width: 100%">
+							<t:combo renderLabel="false" value="#{row.classeContabil}" editable="#{recursoHumano.editable}"
+							listItems="#{recursoHumano.classeContabilList}" itemLabel="numero" width="100" />
+						</h:panelGrid>
+					</h:panelGrid>
+					
+					<f:facet name="footer"><h:outputText value="" /></f:facet>
+				</rich:column>		
+		<c:forEach items="#{recursoHumano.hmValorDistribuidoMesList}" var="hm" varStatus="k">
+			<rich:column width="50">
+				<a:outputPanel ajaxRendered="true">
+					<h:outputText style="white-space: nowrap" value="#{hm[row.projetoEntidade]}" rendered="#{hm[row.projetoEntidade] > 0}">
+						<f:convertNumber type="currency" />
+					</h:outputText>
+				</a:outputPanel>
+				<f:facet name="footer">
+					<a:outputPanel ajaxRendered="true">
+						<h:outputText style="white-space: nowrap" value="#{recursoHumano.hmTotalMes[k.index]}">
+							<f:convertNumber type="currency" />
+						</h:outputText>
+					</a:outputPanel>
+				</f:facet>
+			</rich:column>
+		</c:forEach>
+	</t:table>
+</ui:composition>

@@ -1,0 +1,5 @@
+#Tue Jan 27 13:26:16 GMT-03:00 2009
+seam.scopePresentation=label
+eclipse.preferences.version=1
+org.jboss.tools.seam.core.runtime.list=name|Seam 1.2.AP|version|1.2|homeDir|C\:\\Sun\\jbdevstudio\\jboss-eap\\seam|default|true,name|Seam 2.0.FP|version|2.0|homeDir|C\:\\Sun\\jbdevstudio\\jboss-eap\\seamfp|default|true
+seam.packageStructure=editable

@@ -1,0 +1,39 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.cadastro.dadosfornecedor.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body">
+		<h:form>
+		    <rich:panel header="#{msg['endereco.title']}">
+		    	<h:panelGrid columns="2">
+			    	<t:combo id="uf" label="edit.label.uf" value="#{endereco.endereco.uf}" required="true" editable="#{endereco.editable}"
+	    			listItems="#{prj.municipioAction.ufList}" itemLabel="nome" />
+
+		    		<t:text id="rua" label="endereco.label.rua" value="#{endereco.endereco.logradouro}" editable="#{endereco.editable}" required="false" width="300" />
+			    	<t:text id="numero" label="endereco.label.numero" value="#{endereco.endereco.numero}" editable="#{endereco.editable}" required="false" />
+			    	<t:text id="bairro" label="endereco.label.bairro" value="#{endereco.endereco.bairro}" editable="#{endereco.editable}" required="false" width="150" />			    	
+			    	<t:text id="cidade" label="endereco.label.municipio" value="#{endereco.endereco.municipio}" editable="#{endereco.editable}" required="false" width="200" />
+		    	</h:panelGrid>
+		    </rich:panel>
+		    
+		    <br />
+		    
+		    <t:button id="btSave" bean="#{endereco}" action="save" value="edit.button.save" rendered="#{endereco.editable}" />
+		    <t:button id="btCancel" bean="#{endereco}" action="cancel" value="edit.button.cancel" immediate="true" />
+		</h:form>
+	</ui:define>
+</ui:composition>
+

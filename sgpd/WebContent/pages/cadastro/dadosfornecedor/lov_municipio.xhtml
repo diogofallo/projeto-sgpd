@@ -1,0 +1,31 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags">
+        
+        <ui:composition template="/layout/lovTemplate.xhtml">
+        	<ui:param name="id" value="lovMunicipio" />
+        	<ui:param name="title" value="Seleciono um Municipio" />
+        	<ui:param name="bean" value="#{endereco}" />
+        	<ui:param name="actionListener" value="selectMunicipio" />
+        	<ui:param name="compareId" value="#{endereco.endereco.prjMunicipio.id}" />
+        	
+        	<ui:define name="filtro">
+        		<t:text id="lov_nome" label="endereco.label.municipio" value="#{lov.hmFilter['nome']}" width="200" /> 
+        	</ui:define>
+        	
+        	<ui:define name="headers">
+        		<t:column width="200" value="#{msg['endereco.label.municipio']}" />
+        		
+        	</ui:define>
+        	
+        	<ui:define name="columns">
+        		<t:column width="200" value="#{row}" />
+        		
+        	</ui:define>
+        </ui:composition>
+</ui:composition>

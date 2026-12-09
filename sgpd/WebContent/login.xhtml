@@ -1,0 +1,53 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:rich="http://richfaces.org/rich"
+      xmlns:s="http://jboss.com/products/seam/taglib"
+      xmlns:a="http://richfaces.org/a4j">
+      
+	<head>    
+	    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	    <title>..:: SGPD ::..</title>
+	    <a:loadScript src="resource:///js/table.js" />
+	    <a:loadStyle src="resource:///stylesheet/theme.xcss"/>
+	</head>
+	
+	<body>
+		<h:form>
+			<f:loadBundle basename="br.com.mfap.sgpd.home.resource.labels" var="msg" />
+			<table style="margin: auto; margin-top: 30px; height: 500px; border: 1px solid #888; background-color: #FFF">
+				<tr>
+					<td style="width: 700px;" valign="top" align="center">
+						<h:graphicImage value="/img/topo.jpg" />
+					</td>
+				</tr>
+				<tr>
+					<td valign="middle" align="center" >
+						<h:messages styleClass="message" globalOnly="true" />
+						
+						<rich:panel style="width: 250px; height: 120px">
+					    	<f:facet name="header">#{msg['login.title']}</f:facet>
+					    	<h:panelGrid columns="2">
+					    		<h:outputLabel value="#{msg['login.username']}" for="login" />
+					    		<h:inputText id="login" value="#{login.user}" style="width: 180px" />
+					    		
+					    		<h:outputLabel value="#{msg['login.pass']}" for="pass" />
+					    		<h:inputSecret id="pass" value="#{login.pass}" style="width: 180px" />
+					    	</h:panelGrid>
+					    	<h:commandButton value="#{msg['login.button.login']}" action="#{login.login}" style="width: 100px; margin-top: 20px" styleClass="button_normal" 
+								onmouseover="this.className='button_over'" onmouseout="this.className='button_normal'"/>
+					    </rich:panel>
+					</td>
+				</tr>
+				<tr>
+					<td valign="bottom" align="center">
+						<h:graphicImage value="/img/rodape.jpg" />
+					</td>
+				</tr>
+			</table>
+		</h:form>
+	</body>
+</html>

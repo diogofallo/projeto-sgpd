@@ -1,0 +1,16 @@
+#Fri Sep 12 17:26:38 BRT 2008
+action.package=org.domain.sgpd.session
+action.sources=/sgpd/src
+eclipse.preferences.version=1
+model.package=org.domain.sgpd.entity
+model.sources=/sgpd/src
+seam.ear.project=sgpd-ear
+seam.ejb.project=sgpd-ejb
+seam.project.connection.profile=
+seam.project.deployment.type=ear
+seam.project.settings.version=1.1
+seam.project.web.root.folder=/sgpd/WebContent
+seam.test.creating=false
+seam.test.project=sgpd-test
+test.package=org.domain.sgpd.test
+test.sources=/sgpd/src

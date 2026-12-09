@@ -1,0 +1,127 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:c="http://java.sun.com/jstl/core"
+	xmlns:t="http://www.mfap.com.br/tags" template="/layout/template.xhtml"
+>
+	<ui:param name="resourceBundle"
+		value="br.com.mfap.sgpd.xml.gestao.cadastro.atividades.resource.labels"
+	/>
+	<ui:define name="label">
+		 #{msg['title']}
+	</ui:define>
+	<ui:define name="body">
+		<h:form id="frm1">
+			<c:if test="#{GestaoProjetoBean.gestaoAtivo.id ne null}">
+				<f:view
+					beforePhaseListener="#{GestaoEntidadeAtividadeBean.inicializa}"
+				>
+					<rich:panel header="#{msg['panel.titulo.atividades']}">
+						<table border="0" cellspacing="10">
+							<tr>
+								<td><h:outputLabel value="#{msg['label.atividade']}" for="" /> <br />
+								<h:selectOneMenu id="cpAtividade"
+									value="#{GestaoEntidadeAtividadeBean.facade.selected.tipoAtividade}"
+									style=" width : 600px;"
+								>
+									<f:selectItems
+										value="#{GestaoEntidadeAtividadeBean.resultListTemas}"
+									/>
+								</h:selectOneMenu></td>
+							</tr>
+							<tr>
+								<td><h:outputText value="#{msg['label.valor']}" /><br />
+								<h:inputText id="cpValor"
+									value="#{GestaoEntidadeAtividadeBean.facade.selected.valor}"
+									style="width:100px" converter="#{utilAction.doubleConverter}"
+								>
+								</h:inputText></td>
+							</tr>
+							<tr>
+								<td><t:textAreae9 id="desc" label="#{msg['label.descricao']}" width="600"
+									value="#{GestaoEntidadeAtividadeBean.facade.selected.descricao}"
+									rows="6" maxlength="1000"
+								/></td>
+							</tr>
+							<tr>
+								<td><t:button id="btninserir" value="#{msg['button.insere']}"
+									bean="#{GestaoEntidadeAtividadeBean}" action="save" width="120"
+									ajax="true" reRender="tablesegmento, cpValor"
+								/></td>
+							</tr>
+							<tr>
+								<td>
+								<table border="0">
+									<tr>
+										<td><t:table id="tablesegmento" label="Segmentos"
+											maxPages="5" rows="5"
+											value="#{GestaoEntidadeAtividadeBean.resultList}"
+											compareId="#{GestaoEntidadeAtividadeBean.facade.selected.id}"
+										>
+											<f:facet name="header">
+												<rich:columnGroup>
+													<rich:column width="50">
+														<h:outputText value="#{msg['label.codigo']}" />
+													</rich:column>
+													<rich:column width="750">
+														<h:outputText value="#{msg['label.descricao']}" />
+													</rich:column>
+													<rich:column width="50">
+														<h:outputText value="#{msg['label.valor']}" />
+													</rich:column>
+												</rich:columnGroup>
+											</f:facet>
+											<rich:column width="50">
+												<h:outputText value="#{row.descricaoAtividade}" />
+											</rich:column>
+											<rich:column width="850">
+												<h:outputText value="#{row.descricao}" />
+											</rich:column>
+											<rich:column width="50">
+												<h:outputText value="#{row.valor}" />
+											</rich:column>
+											<t:selectColumn bean="#{GestaoEntidadeAtividadeBean}"
+												action="select" reRender="tablesegmento"
+											/>
+											<a4j:support id="support" event="onRowClick" reRender="frm1">
+												<f:setPropertyActionListener
+													target="#{GestaoEntidadeAtividadeBean.facade.selected}"
+													value="#{row}"
+												/>
+											</a4j:support>
+										</t:table></td>
+									</tr>
+								</table>
+								</td>
+							</tr>
+							<tr>
+								<td><t:button id="btnexclue" value="button.delete"
+									bean="#{GestaoEntidadeAtividadeBean}" action="delete"
+									width="120" ajax="true" reRender="tablesegmento, cpValor, desc"
+								/></td>
+							</tr>
+						</table>
+					</rich:panel>
+				</f:view>
+			</c:if>
+			<c:if test="#{GestaoProjetoBean.gestaoAtivo.id eq null}">
+				<h:panelGrid columns="1">
+					<h:outputText value="#{msg['projeto.naoselecionado']}"
+						style="font-size: 18px"
+					/>
+				</h:panelGrid>
+				<t:separator />
+				<t:button id="selecionaProjeto" bean="#{GestaoProjetoBean}"
+					action="menuPage" value="#{msg['projeto.selecionar']}"
+					width="200" ajax="true"
+				/>
+			</c:if>
+		</h:form>
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+				xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:rich="http://richfaces.org/rich">
+                
+	<c:if test="#{rowId == null}"><c:set var="rowId" value="id" /></c:if>
+			
+	<rich:column style="display: none">
+		<h:commandLink value="#{row[rowId] == compareId ? 'XselectedX' : 'Select'}">
+			<a:support event="onclick" action="#{bean[action]}" disableDefault="true" reRender="#{reRender}" oncomplete="#{oncomplete}" />
+		</h:commandLink>
+	</rich:column>
+</ui:composition>

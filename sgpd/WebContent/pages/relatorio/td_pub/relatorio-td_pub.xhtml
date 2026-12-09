@@ -1,0 +1,91 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.relatorio.tdpub.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+    <ui:define name="body">
+		<h:form>
+        	<table border="0">
+        		<tr>
+					<td>            	
+						<h:outputLabel value="#{msg['relatorio.label.grupo']}" for="cpGrupos" />
+					</td><td>
+						<h:selectOneMenu id="cpGrupos" value="#{relatorioTDPUB.grupoSelected}" converter="#{utilAction.selectOneMenuConverter}" style=" width : 250px;">
+        	        		<c:forEach items="#{relatorioTDPUB.grupoList}" var="item">
+            	        		<f:selectItem itemLabel="#{item.titulo}" itemValue="#{item}" />
+                			</c:forEach>
+                			<a:support event="onchange" reRender="cpProjetos, cpDataInicial, cpDataFinal"/>                	
+						</h:selectOneMenu> 
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<h:outputLabel value="#{msg['relatorio.label.projetos']}" for="cpProjetos" />
+					</td>
+					<td>
+						<h:selectOneMenu id="cpProjetos" value="#{relatorioTDPUB.projetoSelected}" converter="#{utilAction.selectOneMenuConverter}" 
+						                                                                                                        style=" width : 250px;">
+							<c:forEach items="#{relatorioTDPUB.projetoList}" var="item">
+								<f:selectItem itemLabel="#{item.nome}" itemValue="#{item}" />
+							</c:forEach>
+							<a:support event="onchange" reRender="cpDataInicial, cpDataFinal"/>                	
+						</h:selectOneMenu> 
+					</td>
+				</tr>
+				<tr>
+					<td colspan="2">
+						<table border="0" cellpadding="0" cellspacing="0" style="width:100%">  
+							<tr>
+								<td style="width:188px">
+									<h:outputLabel value="#{msg['relatorio.label.DataInicial']}" for="cpDataInicial"/><br/>
+									<rich:calendar id="cpDataInicial" value="#{relatorioTDPUB.dataInicial}" datePattern="dd/MMMM/yyyy"/>									        	    
+								</td>
+								<td>
+									<h:outputLabel value="#{msg['relatorio.label.DataFinal']}" for="cpDataFinal"/><br/>
+									<rich:calendar id="cpDataFinal" value="#{relatorioTDPUB.dataFinal}" datePattern="dd/MMMM/yyyy"/>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="2">
+						<table border="0" cellpadding="0" cellspacing="0" style="width:100%">  
+							<tr>
+								<td>
+									<h:selectBooleanCheckbox id="cpTitularizacao" value="#{relatorioTDPUB.BTitularizacao}" />
+									<h:outputLabel value="#{msg['relatorio.label.titularizacao']}" for="cpTitularizacao" /> 
+								</td>
+								<td>            	
+									<h:selectBooleanCheckbox id="cpCapacitacao" value="#{relatorioTDPUB.BCapacitacao}"/>
+									<h:outputLabel value="#{msg['relatorio.label.capacitacao']}" for="cpCapacitacao" />
+								</td>
+								<td>            	
+									<h:selectBooleanCheckbox id="cpPublicacao" value="#{relatorioTDPUB.BPublicacao}"/>
+									<h:outputLabel value="#{msg['relatorio.label.publicacao']}" for="cpPublicacao" />
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+			</table>
+	        <br />
+	        
+	        <t:button id="btAbrirGeral" bean="#{relatorioTDPUB}" action="AbrirRelatorioGeral" value="#{msg['relatorio.label.relatorio']}" width="120" />
+	    </h:form>
+        
+    </ui:define> 
+</ui:composition>

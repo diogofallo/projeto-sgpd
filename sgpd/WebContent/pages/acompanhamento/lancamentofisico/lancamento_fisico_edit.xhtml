@@ -1,0 +1,62 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template_prjAtivo.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.acompanhamento.lancamentofisico.resource.labels" />
+	<ui:param name="panelHeader" value="#{msg['search.title']}" />
+	
+	<ui:define name="label">
+		#{prj.ativo.nome} - #{msg['title']}
+	</ui:define>
+	<ui:define name="body_projeto">
+		<h:panelGrid columns="2">
+			<t:text id="t_ano" label="label.ano" value="#{lancamentoFisico.cicloProjeto.ciclo.sigla}" editable="false" />
+			<t:text id="t_mes" label="label.mes" value="#{lancamentoFisico.mesSelected.label}" editable="false" />
+		</h:panelGrid>
+		<t:separator />
+		
+		<t:table id="tabRecurso" value="#{lancamentoFisico.cicloProjeto.prjCicloProjeto.etapaList}" rowId="#{row['id']}" width="600" maxPages="5" rows="20" selectable="false">
+			<f:facet name="header">
+				<rich:columnGroup>
+					<t:column width="20" value="" />
+					<rich:column width="50"><h:outputText value="#{msg['table.numero']}" /></rich:column>
+					<rich:column width="350"><h:outputText value="#{msg['table.nome']}" /></rich:column>
+					<rich:column width="100"><h:outputText value="#{msg['table.previsto']}" /></rich:column>
+					<rich:column width="100"><h:outputText value="#{msg['table.realizado']}" /></rich:column>
+				</rich:columnGroup>
+			</f:facet>
+			<rich:column width="20">
+				<h:commandLink action="acomp-arquivos-find" actionListener="#{arquivo.actionSelect}" style="border: 0px" rendered="#{row.id ne null}">
+					<h:graphicImage value="/img/files.png" style="border: 0px" />
+					<f:param name="p_origem" value="LANCAMENTO_FISICO" />
+					<f:param name="p_id_origem" value="#{row.id}" />
+					<f:param name="p_view_id" value="acomp-lanc_fisico-edit" />
+				</h:commandLink>
+			</rich:column>
+   			<rich:column width="50" style="text-align: center"><h:outputLabel value="#{rowKey + 1}" /></rich:column>
+   			<rich:column width="350"><h:outputLabel value="#{row.nome}" /></rich:column>
+   			<rich:column width="100">
+				<h:outputText id="txt_total_1" value="#{lancamentoFisico.hmCronogramaFisico[row].valorPrevisto}" converter="#{utilAction.doubleConverter}">
+					<!-- <f:convertNumber type="currency" />  -->
+				</h:outputText>
+   			</rich:column>
+   			<rich:column width="100">
+				<h:inputText id="txt_reali" value="#{lancamentoFisico.hmCronogramaFisico[row].valorRealizado}" converter="#{utilAction.doubleConverter}" style="width: 75px" >
+				</h:inputText>
+   			</rich:column>
+   		</t:table>
+		
+		<br />
+		<t:button id="btSave" bean="#{lancamentoFisico}" action="save" value="button.save" width="150" />
+		<t:button id="btCancel" bean="#{lancamentoFisico}" action="cancel" value="button.cancel" width="150" immediate="true" />
+	</ui:define> 
+</ui:composition>

@@ -1,0 +1,25 @@
+<ui:composition 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:a="http://richfaces.org/a4j"
+	xmlns:c="http://java.sun.com/jstl/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:t="http://www.mfap.com.br/tags">
+	
+	<c:if test="#{rendered == null}"><c:set var="rendered" value="true"></c:set></c:if>
+	<c:if test="#{editable == null}"><c:set var="editable" value="true"></c:set></c:if>
+	
+	<rich:listShuttle sourceValue="#{bean[source]}" targetValue="#{bean[target]}" var="item" listsHeight="#{height}" sourceListWidth="#{width}" targetListWidth="#{width}"
+	targetCaptionLabel="#{msg[targetCaption]}" sourceCaptionLabel="#{msg[sourceCaption]}" stateVar="st"
+	converter="#{utilAction.listShuttleConverter}" fastOrderControlsVisible="false" orderControlsVisible="false" showButtonLabels="false"
+	rendered="#{rendered and editable}" >
+		<ui:insert />
+	</rich:listShuttle>
+
+	<t:list value="#{bean[target]}" width="#{width}" height="#{height}" 
+			rendered="#{rendered and !editable}"
+			captionLabel="#{msg[targetCaption]}">
+		<ui:insert />
+	</t:list>
+	
+</ui:composition>

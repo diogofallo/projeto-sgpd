@@ -1,0 +1,64 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template_prjAtivo.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.lancamento.recursofisico.resource.labels" />
+	<ui:param name="panelHeader" value="#{msg['search.title']}" />
+	
+	<ui:define name="label">
+		#{prj.ativo.nome} - #{msg['title']}
+	</ui:define>
+	<ui:define name="body_projeto">
+		<rich:panel header="#{msg['edit.title']}">
+			<rich:tabPanel>
+				<rich:tab label="#{msg['recurso.tab.geral']}">
+					<h:panelGrid columns="2">
+						<t:text id="rubrica" label="recurso.table.rubrica" value="#{recursoFisicoSelected.rubricaMenor.descricao}" editable="false" />
+						<t:text id="desc" label="edit.label.recurso" value="#{recursoFisicoSelected.descricao}" editable="false" />
+						<t:text id="valor" label="recurso.table.valor" value="#{recursoFisicoSelected.custoTotal}" editable="false">
+							<f:convertNumber type="currency"/>
+						</t:text>
+						<t:text id="perc" label="recurso.label.percentual" value="#{recursoFisicoSelected.custoTotal * 100 / recursoFisico.totalRecursos}" editable="false">
+							<f:convertNumber pattern="0.00" />
+						</t:text>
+						<h:outputLabel value="#{msg['recurso.table.tipocentrocusto']}:" for="cpTipoCentroCusto" style="font-weight:bold" />
+
+
+						<h:selectOneMenu id="cpTipoCentroCusto" value="#{recursoFisicoSelected.tipoCentroCusto}" 
+						    converter="#{utilAction.selectOneMenuConverter}" style=" width : 150px;"  disabled="#{recursoFisico.editable eq false}">
+        		        	<c:forEach items="#{recursoFisico.tipoCentroCustoList}" var="item">
+        	    	       		<f:selectItem itemLabel="#{item.descricao}" itemValue="#{item}" />
+    	            		</c:forEach>
+						</h:selectOneMenu> 
+					</h:panelGrid>
+					<t:separator />					
+				</rich:tab>
+				<rich:tab label="#{msg['recurso.tab.lancamento']}">
+					<h:panelGrid columns="2">
+						<t:combo id="c_ano" label="recurso.label.ano" value="#{recursoFisico.cicloProjeto}" 
+						required="true" itemLabel="ciclo" fullSubmit="formprojetoativo">
+							<c:forEach items="#{recursoFisico.cicloProjetoList}" var="item">
+								<f:selectItem itemLabel="#{item.ciclo.sigla}" itemValue="#{item}" />
+							</c:forEach>
+						</t:combo>
+					</h:panelGrid>
+					
+					<br />
+					<ui:include src="recursofisico-edit-distribuicao.xhtml" />
+				</rich:tab>
+			</rich:tabPanel>
+			
+			<t:button id="btSave" bean="#{recursoFisico}" action="save" value="button.save" width="150" rendered="#{recursoFisico.editable}" />
+		    <t:button id="btCancel" bean="#{recursoFisico}" action="cancel" value="button.cancel" width="150" immediate="true" /> 
+		</rich:panel>
+	</ui:define> 
+</ui:composition>

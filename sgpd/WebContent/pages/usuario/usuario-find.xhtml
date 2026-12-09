@@ -1,0 +1,51 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.usuario.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body">
+		<h:form>
+		    <rich:panel header="#{msg['search.title']}">
+		    	
+		    	<h:panelGrid columns="2">
+		    		<t:text id="searchNome" label="search.label.username" value="#{usuarioAction.hmFilter['username']}" />
+		    		<t:text id="searchUsername" label="search.label.name" value="#{usuarioAction.hmFilter['nome']}" width="200" />
+		    	</h:panelGrid>
+		    	<br />
+		    	<t:button id="find" bean="#{usuarioAction}" action="find" value="search.button.search" width="150"
+		    		ajax="true" reRender="tabSelecao, pan"/>
+		    	
+		    	<t:separator />
+		    	
+		    	<t:editToolBar id="pan" bean="#{usuarioAction}" selected="#{usuarioSelected}"
+		    	actionNew="add" actionDelete="delete" actionView="view" actionEdit="edit" />
+		    	
+	    		<t:table id="tabSelecao" value="#{usuarioList}" compareId="#{usuarioSelected.id}" maxPages="5" rows="5">
+	    			<f:facet name="header">
+		    			<rich:columnGroup>
+		    				<rich:column width="50"><h:outputText value="#{msg['search.table.column.id']}" /></rich:column>
+		    				<rich:column width="150"><h:outputText value="#{msg['search.table.column.username']}" /></rich:column>
+		    				<rich:column width="300"><h:outputText value="#{msg['search.table.column.nome']}" /></rich:column>
+	    				</rich:columnGroup>
+		    		</f:facet>
+		    		<rich:column><h:outputText value="#{row.id}" /></rich:column>
+    				<rich:column><h:outputText value="#{row.username}" /></rich:column>
+    				<rich:column><h:outputText value="#{row.nome}" /></rich:column>
+    				<t:selectColumn bean="#{usuarioAction}" action="select" reRender="pan" />
+		    	</t:table>
+		    </rich:panel>
+	    </h:form>
+	</ui:define> 
+</ui:composition>

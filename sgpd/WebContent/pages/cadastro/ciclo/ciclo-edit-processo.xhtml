@@ -1,0 +1,39 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags">
+        
+        <t:text id="desc_primeira" label="edit.proc.prim" editable="false" />
+		<h:panelGrid columns="4" columnClasses=",,space,">
+			<t:date id="data_1" label="edit.proc.data" value="#{cicloSelected.processoCiclo.dataPrimeiraSubmissao}" 
+			editable="#{ciclo.editable}" />
+			
+			<t:text id="prot_1" label="edit.proc.protocolo" value="#{cicloSelected.processoCiclo.protocoloPrimeiraSubmissao}"
+			editable="#{ciclo.editable}" />
+		</h:panelGrid>
+		<br />
+		
+		<t:text id="desc_segunda" label="edit.proc.seg" editable="false" />
+		<h:panelGrid columns="4" columnClasses=",,space,">
+			<t:date id="data_2" label="edit.proc.data" value="#{cicloSelected.processoCiclo.dataSegundaSubmissao}" 
+			editable="#{ciclo.editable}" />
+			
+			<t:text id="prot_2" label="edit.proc.protocolo" value="#{cicloSelected.processoCiclo.protocoloSegundaSubmissao}"
+			editable="#{ciclo.editable}" />
+		</h:panelGrid>
+		<br />
+		
+		<t:text id="desc_despacho" label="edit.proc.despacho" editable="false" />
+		<h:panelGrid columns="4" columnClasses=",,space,">
+			<t:date id="data_3" label="edit.proc.data" value="#{cicloSelected.despachoCiclo.data}" 
+			editable="#{ciclo.editable}" />
+			
+			<t:text id="prot_3" label="edit.proc.numero" value="#{cicloSelected.despachoCiclo.numero}"
+			editable="#{ciclo.editable}" />
+		</h:panelGrid>
+		<br />
+</ui:composition>

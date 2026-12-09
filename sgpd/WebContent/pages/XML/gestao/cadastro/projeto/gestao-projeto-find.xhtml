@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:c="http://java.sun.com/jstl/core"
+	xmlns:t="http://www.mfap.com.br/tags" template="/layout/template.xhtml"
+>
+<ui:define name="label">
+         #{msg['title']}
+    </ui:define>
+	<ui:param name="resourceBundle"
+		value="br.com.mfap.sgpd.xml.gestao.cadastro.projeto.resource.labels"
+	/>
+	<ui:define name="body">
+		<h:form id="frm1">
+			<f:view beforePhaseListener="#{GestaoProjetoBean.inicializa}">
+				<rich:panel header="#{msg['panel.titulo']}">
+					<table border="0" cellspacing="10">
+						<tr>
+							<td><t:text id="txtcodigo" label="label.nome" width="200"
+								value="#{GestaoProjetoBean.facade.txtBuscaCodigo}"
+							/></td>
+						</tr>
+						<tr>
+							<td><t:text id="txtdescricao" label="label.titulo" width="400"
+								value="#{GestaoProjetoBean.facade.txtBuscaDescricao}"
+							/></td>
+						</tr>
+						<tr>
+							<td><t:button id="btnpesquisar" value="button.pesquisar"
+								bean="#{GestaoProjetoBean}" action="find" width="120"
+							/></td>
+						</tr>
+						<tr>
+							<td>
+							<table border="0">
+								<tr>
+									<td><t:editToolBar id="pan" bean="#{GestaoProjetoBean}"
+										actionNew="add" actionEdit="edit" actionDelete="delete"
+										disableEdit="#{GestaoProjetoBean.facade.selected == null or GestaoProjetoBean.facade.selected.id == 0}"
+										disableDelete="#{GestaoProjetoBean.facade.selected == null or GestaoProjetoBean.facade.selected.id == 0}"
+										selected="#{GestaoProjetoBean.facade.selected}"
+									/><t:table id="tablesegmento" label="Segmentos" maxPages="5"
+										rows="5" value="#{GestaoProjetoBean.resultList}"
+										compareId="#{GestaoProjetoBean.facade.selected.id}"
+									>
+										<f:facet name="header">
+											<rich:columnGroup>
+												<rich:column width="50">
+													<h:outputText value="#{msg['label.nome']}" />
+												</rich:column>
+												<rich:column width="750">
+													<h:outputText value="#{msg['label.titulo']}" />
+												</rich:column>
+											</rich:columnGroup>
+										</f:facet>
+										<rich:column width="50">
+											<h:outputText value="#{row.nome}" />
+										</rich:column>
+										<rich:column width="750">
+											<h:outputText value="#{row.titulo}" />
+										</rich:column>
+										<t:selectColumn bean="#{GestaoProjetoBean}" action="select"
+											reRender="tablesegmento"
+										/>
+										<a4j:support id="support" event="onRowClick" reRender="frm1">
+											<f:setPropertyActionListener
+												target="#{GestaoProjetoBean.facade.selected}" value="#{row}"
+											/>
+										</a4j:support>
+									</t:table></td>
+								</tr>
+								<tr>
+									<td><t:button id="btnativo"
+										value="#{msg['button.ativo']}" bean="#{GestaoProjetoBean}"
+										action="active" width="200"
+										disabled="#{GestaoProjetoBean.facade.selected == null or GestaoProjetoBean.facade.selected.id == 0}" ajax="true"
+										reRender="tablesegmento"
+									/></td>
+								</tr>
+							</table>
+							</td>
+						</tr>
+					</table>
+				</rich:panel>
+			</f:view>
+		</h:form>
+	</ui:define>
+</ui:composition>

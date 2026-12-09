@@ -1,0 +1,43 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template_prjAtivo.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.prj.identificacao.resrouce.labels" />
+	<ui:param name="panelHeader" value="#{msg['identification.title']}" />
+	
+	<ui:define name="label">
+		#{prj.ativo.nome} - #{msg['title']}
+	</ui:define>
+	<ui:define name="body_projeto">
+	
+	    		<h:panelGrid columns="2" columnClasses="">
+	    			<t:text id="titulo" label="identification.label.title" value="#{prj.ativo.titulo}" width="500" editable="false" />
+	    			<t:text id="url" label="identification.label.url" value="#{prj.ativo.url}" width="500" editable="false" />
+	    			<t:text id="duracao" label="identification.label.duracao" value="#{prj.ativo.duracao}" width="50" editable="false" />
+	    			<t:text id="ano" label="identification.label.ano" value="#{prj.ativo.anoInicio}" width="50" editable="false" />
+	    			<t:text id="categoria" label="identification.label.categoria" value="#{prj.ativo.categoriaPesquisa.descricao}" width="200" editable="false" />
+	    			<t:text id="tema" label="identification.label.tema" value="#{prj.ativo.temaPesquisa.descricao}" width="200" editable="false" />
+	    			
+	    			<h:outputLabel value="#{msg['arquivo']}: " styleClass="labelNonEditable" />
+	    			<t:upload bean="#{prj.ativo}" data="arquivo" fileName="arquivoNome" editable="false" 
+	    			className="br.com.mfap.sgpd.prj.projeto.model.PrjProjeto" rendered="#{prj.ativo.arquivoNome ne null}" />
+	    		</h:panelGrid>
+	    		<br /><br />
+	    		
+	    		<t:list value="#{prj.ativo.palavraChaveList}" width="400" height="200">
+	    			<rich:column>
+	    				<f:facet name="header"><h:outputLabel style="font-weight: bold" value="#{msg['identification.label.keyword']}" /></f:facet>
+	    				<h:outputLabel style="white-space: nowrap" value="#{item.descricao}" />
+	    			</rich:column>
+	    		</t:list>
+	</ui:define> 
+</ui:composition>

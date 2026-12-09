@@ -1,0 +1,45 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template_prjAtivo.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.lancamento.recursofisico.resource.labels" />
+	<ui:param name="panelHeader" value="#{msg['search.title']}" />
+	
+	<ui:define name="label">
+		#{prj.ativo.nome} - #{msg['title']}
+	</ui:define>
+	<ui:define name="body_projeto">
+		<t:editToolBar id="pan" bean="#{recursoFisico}" selected="#{recursoFisicoSelected}"
+			actionView="view" actionEdit="edit" />
+		    	
+		<t:table id="tabRecurso" value="#{recursoFisicoResultList}" compareId="#{recursoFisicoSelected.id}" maxPages="5" rows="5">
+			<f:facet name="header">
+				<rich:columnGroup>
+					<rich:column ><h:outputLabel style="font-weight: bold" value="#{msg['recurso.table.descricao']}" /></rich:column>
+					<rich:column width="180"><h:outputLabel style="font-weight: bold" value="#{msg['recurso.table.rubrica']}" /></rich:column>
+					<rich:column width="40"><h:outputLabel style="font-weight: bold" value="#{msg['recurso.table.quantidade']}" /></rich:column>
+					<rich:column width="100"><h:outputLabel style="font-weight: bold" value="#{msg['recurso.table.valor']}" /></rich:column>
+				</rich:columnGroup>
+			</f:facet>
+   			<rich:column ><h:outputLabel value="#{row.descricaoLimite200}" /></rich:column>
+   			<rich:column ><h:outputLabel value="#{row.rubricaMenor.descricao}" /></rich:column>
+   			<rich:column ><h:outputLabel styleClass="number_text" value="#{row.quantidade}" /></rich:column>
+   			<rich:column >
+   				<h:outputLabel value="#{row.custoTotal}" styleClass="number_text">
+   					<f:convertNumber type="currency"/>
+   				</h:outputLabel>
+   			</rich:column>
+   			
+   			<t:selectColumn bean="#{recursoFisico}" action="select" reRender="pan" />
+   		</t:table>
+	</ui:define> 
+</ui:composition>

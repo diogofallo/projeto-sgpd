@@ -1,0 +1,105 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.cadastro.financeiro.movimentacaofinanc.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body">
+		<h:form id="form1">
+            <rich:panel header="#{msg['search.title']}">
+            	<table border="0">
+            		<tr>
+						<td><h:outputLabel value="#{msg['search.label.mes_ref']}"/></td>
+						<td>
+							<h:selectOneMenu value="#{MFCCPDBean.stringMesRef}" style="width:40px" >
+                                <f:selectItems value="#{MFCCPDBean.mesRef}"/>
+                            </h:selectOneMenu>
+						</td>
+						<td><h:outputLabel value="#{msg['search.label.ano_ref']}"/></td>
+						<td>
+							 <h:selectOneMenu value="#{MFCCPDBean.stringAnoRef}" style="width:60px" >
+                                <f:selectItems value="#{MFCCPDBean.anoRef}"/>
+                            </h:selectOneMenu>
+						</td>
+					</tr>
+            	</table>
+            	<t:button id="btAbrir" bean="#{MFCCPDBean}" action="abrir" value="#{msg['search.button.open']}" width="120" disabled="#{not MFCCPDBean.bt_Abrir}"/>
+            </rich:panel>
+	    </h:form>
+		<h:form id="form2">
+		    <rich:panel header="#{msg['edit.title']}">
+		    	<table border="0">
+		    		<tr>
+						<td><h:outputLabel value="#{msg['edit.label.cod_empresa']}"/></td>
+		    			<td><h:outputLabel value="#{MFCCPDBean.mfcBean.cod_empresa}"/></td>
+		    			<td></td>
+		    			<td><h:outputLabel value="#{msg['edit.label.mes_ref']}"/></td>
+		    			<td>
+                        	<h:selectOneMenu value="#{MFCCPDBean.mfcBean.mesref}" style="width:40px" disabled="#{not MFCCPDBean.abilitaMesAno}">
+                                <f:selectItems value="#{MFCCPDBean.mesRef}"/>
+                            </h:selectOneMenu>
+                        </td>
+                        <td></td>
+                        <td><h:outputLabel value="#{msg['edit.label.ano_ref']}"/></td>
+                        <td>
+                            <h:selectOneMenu value="#{MFCCPDBean.mfcBean.anoref}" style="width:60px" disabled="#{not MFCCPDBean.abilitaMesAno}">
+                                <f:selectItems value="#{MFCCPDBean.anoRef}"/>
+                            </h:selectOneMenu>
+                        </td>
+		    		</tr>
+		    		<tr>
+		    			<td><h:outputLabel value="#{msg['edit.label.vlr_rol_mesref']}"/></td>
+		    			<td><h:inputText id="vlr_rol_mesref" value="#{MFCCPDBean.mfcBean.vlr_rol_mesref}" style="width:70px" converter="#{utilAction.doubleConverter}" disabled="#{not MFCCPDBean.editable}"/></td>
+		    			<td></td>
+                        <td><h:outputLabel value="#{msg['edit.label.vlr_fndct_mesref']}"/></td>
+                        <td><h:inputText id="vlr_fndct_mesref" value="#{MFCCPDBean.mfcBean.vlr_fndct_mesref}" style="width:70px" converter="#{utilAction.doubleConverter}" disabled="#{not MFCCPDBean.editable}"/></td>
+                        <td></td>
+                        <td><h:outputLabel value="#{msg['edit.label.vlr_mme_mesref']}"/></td>
+                        <td><h:inputText id="vlr_mme_mesref" value="#{MFCCPDBean.mfcBean.vlr_mme_mesref}" style="width:70px" converter="#{utilAction.doubleConverter}" disabled="#{not MFCCPDBean.editable}"/></td>
+		    		</tr>
+		    		<tr>
+                        <td><h:outputLabel value="#{msg['edit.label.vlr_aneel_mesref']}"/></td>
+                        <td><h:inputText id="vlr_aneel_mesref" value="#{MFCCPDBean.mfcBean.vlr_aneel_mesref}" style="width:70px" converter="#{utilAction.doubleConverter}" disabled="#{not MFCCPDBean.editable}"/></td>
+                        <td></td>
+                        <td><h:outputLabel value="#{msg['edit.label.sld_mesant_mesref']}"/></td>
+                        <td><h:inputText id="sld_mesant_mesref" value="#{MFCCPDBean.mfcBean.sld_mesant_mesref}" style="width:70px" converter="#{utilAction.doubleConverter}" disabled="#{not MFCCPDBean.editable}"/></td>
+                        <td></td>
+                        <td><h:outputLabel value="#{msg['edit.label.lanc_aneel_mesref219']}"/></td>
+                        <td><h:inputText id="lanc_aneel_mesref219" value="#{MFCCPDBean.mfcBean.lanc_aneel_mesref219}" style="width:70px" converter="#{utilAction.doubleConverter}" disabled="#{not MFCCPDBean.editable}"/></td>
+                    </tr>
+                    <tr>
+                        <td><h:outputLabel value="#{msg['edit.label.lanc_aneel_mesref316']}"/></td>
+                        <td><h:inputText id="lanc_aneel_mesref316" value="#{MFCCPDBean.mfcBean.lanc_aneel_mesref316}" style="width:70px" converter="#{utilAction.doubleConverter}" disabled="#{not MFCCPDBean.editable}"/></td>
+                        <td></td>
+                        <td><h:outputLabel value="#{msg['edit.label.vlr_selic_mesref']}"/></td>
+                        <td><h:inputText id="vlr_selic_mesref" value="#{MFCCPDBean.mfcBean.vlr_selic_mesref}" style="width:70px" converter="#{utilAction.doubleConverter}" disabled="#{not MFCCPDBean.editable}"/></td>
+                        <td></td>
+                        <td><h:outputLabel value="#{msg['edit.label.vlr_totped_mesref']}"/></td>
+                        <td><h:inputText id="vlr_totped_mesref" value="#{MFCCPDBean.mfcBean.vlr_totped_mesref}" style="width:70px" converter="#{utilAction.doubleConverter}" disabled="#{not MFCCPDBean.editable}"/></td>
+                    </tr>
+		    	</table>
+		    	<br />
+		    	<h:outputLabel value="#{msg['edit.label.obs']}"/>
+				<t:textArea id="obs" value="#{MFCCPDBean.mfcBean.obs}" disabled="#{not MFCCPDBean.editable}" width="440" rows="5"/>
+		    	
+		    	<br />
+		    	<t:button id="btNovo" bean="#{MFCCPDBean}" action="novo" value="#{msg['edit.button.new']}" width="80" disabled="#{not MFCCPDBean.bt_Novo}" />
+                <t:button id="btAlterar" bean="#{MFCCPDBean}" action="alterar" value="#{msg['edit.button.alter']}" width="80" disabled="#{not MFCCPDBean.bt_Alterar}" />
+                <t:button id="btSalvar" bean="#{MFCCPDBean}" action="salvar" value="#{msg['edit.button.save']}" width="80" disabled="#{not MFCCPDBean.bt_Salvar}" />
+                <t:button id="btCancelar" bean="#{MFCCPDBean}" action="cancel" value="#{msg['edit.button.cancel']}" width="80" disabled="#{not MFCCPDBean.bt_Cancelar}" />
+		    	<t:button id="btXml" bean="#{ProjetoExportacaoBean}" action="exporta_movimentacao_financeira" value="#{msg['edit.button.xml']}" width="80" disabled="#{not MFCCPDBean.bt_Xml}" />
+		    </rich:panel>
+	    </h:form>
+	</ui:define> 
+</ui:composition>

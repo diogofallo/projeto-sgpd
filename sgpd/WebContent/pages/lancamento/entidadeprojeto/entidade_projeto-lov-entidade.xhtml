@@ -1,0 +1,34 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags" template="/layout/lovTemplate.xhtml">
+                
+                
+       	<ui:param name="id" value="lovEntidade" />
+       	<ui:param name="title" value="#{msg['lov.title']}" />
+       	<ui:param name="bean" value="#{entidadeProjeto}" />
+       	<ui:param name="actionListener" value="selectEntidade" />
+       	<ui:param name="compareId" value="#{entidadeProjetoSelected.entidade.id}" />
+       	
+       	<ui:param name="list" value="#{entidadeProjeto.entidadeLovList}" />
+       	<ui:param name="filterLov" value="find" />	
+       	
+       	<ui:define name="filtro">
+       		<t:text id="razao_social" label="entidade.razao_social" value="#{entidadeProjeto.hmLov['razao_social']}" width="300" />
+       		<t:text id="cnpj" label="entidade.cnpj" value="#{entidadeProjeto.hmLov['cnpj']}" width="150" /> 
+       	</ui:define>
+       	
+       	<ui:define name="headers">
+       		<t:column width="300" value="#{msg['entidade.razao_social']}" />
+       		<t:column width="100" value="#{msg['entidade.cnpj']}" />
+       	</ui:define>
+       	
+       	<ui:define name="columns">
+       		<t:column width="300" value="#{row.razaoSocial}" />
+       		<t:column width="100" value="#{row.cnpjFormat}" />
+       	</ui:define>
+</ui:composition>

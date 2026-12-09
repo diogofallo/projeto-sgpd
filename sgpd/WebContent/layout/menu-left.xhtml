@@ -1,0 +1,33 @@
+<rich:panelBar xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:rich="http://richfaces.org/rich"
+      xmlns:s="http://jboss.com/products/seam/taglib"
+      xmlns:a="http://richfaces.org/a4j"
+      xmlns:c="http://java.sun.com/jstl/core"
+      xmlns:t="http://www.mfap.com.br/tags"
+      styleClass="panel_menu" height="530"  style="width: 200px" selectedPanel="#{menuAction.parentSelected.nome}">
+    
+    <c:if test="#{login.loggedIn}">
+		<c:forEach items="#{completeMenu}" var="pai">
+			<rich:panelBarItem label="#{labelMenu[pai.nome]}" id="#{pai.nome}">
+				<rich:tree switchType="client" style="font-size: 12px" stateAdvisor="#{utilAction.menuTreeStateAdvisor}">
+   					<rich:recursiveTreeNodesAdaptor roots="#{pai.childrenList}" var="item" nodes="#{item.childrenList}">
+   						<rich:treeNode iconLeaf="/img/#{menu.nome eq item.nome ? 'ico_selected.gif' : 'ico_common.gif'}" icon="/img/ico_parent_menu.gif"
+   						nodeClass="#{menu.nome eq item.nome ? 'menu_active' : 'menu_normal'}" >
+   							
+   							<t:upload bean="#{item.materialApoio}" labelFile="#{item.materialApoio.descricao}" data="arquivo" fileName="arquivoNome" 
+   							editable="false" rendered="#{item.menuPai.nome eq 'INFORMACOES'}" customLabel="true" />
+   							
+  							<s:link action="#{menuAction.selectMenu()}" rendered="#{item.menuPai.nome ne 'INFORMACOES'}">
+								<h:outputText value="#{labelMenu[item.nome]}" />
+								<f:param name="p_menu_sel" value="#{item.nome}" />
+							</s:link>
+   						</rich:treeNode>
+   					</rich:recursiveTreeNodesAdaptor>
+   				</rich:tree>
+			</rich:panelBarItem>
+		</c:forEach>
+	</c:if>
+</rich:panelBar>

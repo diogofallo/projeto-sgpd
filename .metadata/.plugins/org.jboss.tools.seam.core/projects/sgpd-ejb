@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<seam-project>
+ <depends-on-projects/>
+ <used-by-projects>
+  <project name="sgpd"/>
+ </used-by-projects>
+ <source-paths>
+  <path value="C:/PROJETOS/SVN/MFAP/SGPD_JAVA/sgpd-ear/EarContent/jboss-seam-ioc.jar"/>
+  <path value="/sgpd-ejb/ejbModule/br/com/mfap/sgpd/cadastro/entidade/action/DadosFornecedorActionBean.java"/>
+  <path value="C:/PROJETOS/SVN/MFAP/SGPD_JAVA/sgpd-ear/EarContent/jboss-seam-pdf.jar"/>
+  <path value="C:/PROJETOS/SVN/MFAP/SGPD_JAVA/sgpd-ear/EarContent/jboss-seam-debug.jar"/>
+  <path value="C:/PROJETOS/SVN/MFAP/SGPD_JAVA/sgpd-ear/EarContent/jboss-seam-ui.jar"/>
+  <path value="C:/PROJETOS/SVN/MFAP/SGPD_JAVA/sgpd-ear/EarContent/jboss-seam.jar"/>
+  <path value="C:/PROJETOS/SVN/MFAP/SGPD_JAVA/sgpd-ear/EarContent/jboss-seam-remoting.jar"/>
+ </source-paths>
+ <validation>
+  <core/>
+  <el/>
+ </validation>
+</seam-project>

@@ -1,0 +1,63 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.cadastro.financeiro.movimentacaofinanc.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body">
+		<f:view beforePhaseListener="#{MFCCPDBean.inicializa}">
+			<h:form id="form1">
+	            <rich:panel header="#{msg['title']}">
+	            	
+	            	
+	            	
+	            	<t:editToolBar id="pan" bean="#{MFCCPDBean}" selected="#{MFCCPDBean.campos}"  
+					   actionNew="add" actionEdit="edit" actionView="view" actionDelete="delete"/>
+	            	
+	            	<t:table id="tabSelecao" value="#{MFCCPDBean.resultListMfccpd}"
+						compareId="#{MFCCPDBean.campos.id}" maxPages="5" rows="5">
+
+						<f:facet name="header">
+							<rich:columnGroup>
+								<rich:column width="120">
+									<h:outputText value="#{msg['table.label.ano_ref']}" />
+								</rich:column>
+								<rich:column  width="120">
+									<h:outputText value="#{msg['table.label.mes_ref']}" />
+								</rich:column>
+							</rich:columnGroup>
+						</f:facet>
+						
+						<t:column width="120" value="#{row.anoref}" styleClass="date_text"/>
+						<t:column width="120" value="#{row.mesref}" styleClass="date_text"/>
+						
+						<t:selectColumn bean="#{MFCCPDBean}" action="select" reRender="pan, btXml" />
+						<a:support id="support" event="onRowClick" reRender="form1">
+							<f:setPropertyActionListener target="#{MFCCPDBean.campos}" value="#{row}" />
+							<f:setPropertyActionListener target="#{MFCCPDBean.editable}" value="#{row ne null}"/>
+						</a:support>
+					</t:table>
+					<t:button id="btXml" bean="#{ProjetoExportacaoBean}" action="exporta_movimentacao_financeira" value="#{msg['edit.button.xml']}" width="80" disabled="#{MFCCPDBean.campos eq null}"/>	
+	            </rich:panel>
+		    </h:form>
+		    <h:form>
+            	<rich:modalPanel resizeable="false" id="janelaCarregar" width="172" height="60" style="text-align:center;font-weight:bold;">
+                	<rich:spacer height="24" />
+                	<h:outputText value="Carregando..."/>
+            	</rich:modalPanel>
+            	<a:status id="status1" onstart="Richfaces.showModalPanel('janelaCarregar')" onstop="Richfaces.hideModalPanel('janelaCarregar')"/>
+        	</h:form>
+	    </f:view>
+	</ui:define> 
+</ui:composition>

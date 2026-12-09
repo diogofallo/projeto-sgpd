@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:a="http://richfaces.org/a4j"
+	xmlns:t="http://www.mfap.com.br/tags" template="/layout/template.xhtml">
+	
+	<ui:param name="resourceBundle"
+		value="br.com.mfap.sgpd.xml.gestao.programa.programaped.resource.labels" />
+
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}" />
+	</ui:define>
+	
+	<ui:define name="body">
+		<h:form id="form1">
+			<f:view beforePhaseListener="#{ProgramaPedBean.inicializa}">
+		
+				<table cellspacing="5">
+					<tr>
+						<td colspan="2"><t:text id="txt_tema" label="label.txt_tema"
+							editable="false" required="true" width="150" /></td>
+					</tr>
+	
+					<tr>
+						<td colspan="2"><h:selectOneMenu id="listtemas"
+							value="#{ProgramaPedBean.strTema}" style=" width : 600px;">
+							<f:selectItems value="#{ProgramaPedBean.temaList}" />
+						</h:selectOneMenu></td>
+					</tr>
+	
+					<tr>
+						<td><t:text id="txt_datainicial" label="label.txt_datainicial"
+							editable="false" required="true" width="150" /></td>
+						<td><t:text id="txt_datafinal" label="label.txt_datafinal"
+							editable="false" required="true" width="150" /></td>
+	
+					</tr>
+	
+					<tr>
+						<td>
+						<rich:calendar id="dataIniciall" value="#{ProgramaPedBean.dataini}" datePattern="dd/MM/yyyy" />
+						
+						</td>
+						<td><rich:calendar id="datafinall" value="#{ProgramaPedBean.datafim}" datePattern="dd/MM/yyyy" />
+						</td>
+					</tr>
+				</table>
+	
+	
+				<br/><br/>
+				
+				<t:text id="proponente" label="label.txt_proponente" value="#{ProgramaPedBean.facade.proponente}" 
+									editable="false" required="true" />
+											
+				
+				<br/>
+				<rich:panel header="#{msg['panel.title.cooperadas']}">
+				<h:panelGrid id="cooperadas" columns="1">
+				
+					<t:text id="labelempaneel" label="label.empaneel" editable="false"
+											required="true" width="150" />
+					  						
+					<h:selectOneMenu id="cpEntidade" value="#{ProgramaPedBean.strEntidade}" style=" width : 600px;">
+	        	    	<f:selectItems value="#{ProgramaPedBean.entidadeList}"/>
+					</h:selectOneMenu>
+					
+					<br/>
+					<t:button id="inserir" bean="#{ProgramaPedBean}"
+						action="inserir" value="button.inserir" width="150" reRender="selecooperadas, cpEntidade" ajax="true"/><br/>
+						
+					<t:table  id="selecooperadas" value="#{ProgramaPedBean.progpedList}"
+						compareId="#{ProgramaPedBean.progpedSelected.id}" maxPages="5"
+						rows="5" >
+						<f:facet name="header">
+							<rich:columnGroup>								
+								<rich:column width="150"><h:outputText value="#{msg['tab.colum.cnpj']}" /></rich:column>
+		   						<rich:column width="450"><h:outputText value="#{msg['tab.colum.nome']}" /></rich:column>	    					
+							</rich:columnGroup>
+						</f:facet>
+										
+						<rich:column width="150"><h:outputText value="#{row.identidade}" /></rich:column>
+						<rich:column width="450"><h:outputText value="#{row.razaosocial}" /></rich:column>	  				
+		
+						<t:selectColumn bean="#{ProgramaPedBean}" action="select" reRender="btexcluir" />
+						
+						<a:support id="support" event="onRowClick" reRender="cooperadas">
+							<f:setPropertyActionListener target="#{ProgramaPedBean.progpedSelected}" value="#{row}" />						
+						</a:support>
+	
+		
+					</t:table>
+	
+					<br/>
+					
+					<t:button id="btexcluir" bean="#{ProgramaPedBean}"
+						action="exclue" value="button.excluir" width="150" 
+						ajax="true" reRender="cpEntidade, selecooperadas" />
+						
+					</h:panelGrid>
+				</rich:panel>
+				
+					<br/>
+					<t:textAreae9 id="justificativas" label="txtarea.justificativas" value="#{ProgramaPedBean.justtema}" width="600" rows="10" maxlength="2500"/><br/>
+					
+					<t:textAreae9 id="objetivos" label="txtarea.objetivos" value="#{ProgramaPedBean.objtema}" width="600" rows="10" maxlength="2000"/><br/><br/>
+					
+					<t:textAreae9 id="obs" label="txtarea.obscomplementar" value="#{ProgramaPedBean.facade.obscomplementar}" width="600" rows="10" maxlength="2000"/><br/><br/>
+					
+					
+				<t:button id="salvar" bean="#{ProgramaPedBean}"
+						action="grava" value="button.salvar" width="150" 
+						ajax="false" disabled="false"/>	
+						
+						
+
+			</f:view>
+		</h:form>
+		
+		<h:form>
+			<rich:modalPanel resizeable="false" id="janelaCarregar" width="172"
+				height="60" style="text-align:center;font-weight:bold;">
+				<rich:spacer height="24" />
+				<h:outputText value="Carregando..." />
+			</rich:modalPanel>
+
+			<a:status id="status1"
+				onstart="Richfaces.showModalPanel('janelaCarregar')"
+				onstop="Richfaces.hideModalPanel('janelaCarregar')" />
+		</h:form>
+
+
+	</ui:define>
+</ui:composition>

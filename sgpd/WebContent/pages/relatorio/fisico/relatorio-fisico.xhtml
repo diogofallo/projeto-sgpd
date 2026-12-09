@@ -1,0 +1,52 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.relatorio.fisico.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+    <ui:define name="body">
+		<h:form>
+        	<table border="0">
+        		<tr>
+					<td>            	
+						<h:outputLabel value="#{msg['relatorio.label.grupo']}" for="cpGrupos" />
+					</td><td>
+						<h:selectOneMenu id="cpGrupos" value="#{relatorioFisico.grupoSelected}" converter="#{utilAction.selectOneMenuConverter}" style=" width : 250px;">
+        	        		<c:forEach items="#{relatorioFisico.grupoList}" var="item">
+            	        		<f:selectItem itemLabel="#{item.titulo}" itemValue="#{item}" />
+                			</c:forEach>
+                			<a:support event="onchange" reRender="cpProjetos"/>                	
+						</h:selectOneMenu> 
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<h:outputLabel value="#{msg['relatorio.label.projetos']}" for="cpProjetos" />
+					</td>
+					<td>
+						<h:selectOneMenu id="cpProjetos" value="#{relatorioFisico.projetoSelected}" converter="#{utilAction.selectOneMenuConverter}" style=" width : 250px;">
+							<c:forEach items="#{relatorioFisico.projetoList}" var="item">
+								<f:selectItem itemLabel="#{item.nome}" itemValue="#{item}" />
+							</c:forEach>  	
+						</h:selectOneMenu> 
+					</td>
+				</tr>
+			</table>
+	        <br />	        
+	        <t:button id="btAbrirGeral" bean="#{relatorioFisico}" action="AbrirRelatorioGeral" value="#{msg['relatorio.label.relatorio']}" width="120" />
+	    </h:form>
+        
+    </ui:define> 
+</ui:composition>

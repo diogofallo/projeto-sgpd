@@ -1,0 +1,65 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template_prjAtivo.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.cadastro.cicloprojeto.resource.labels" />
+	<ui:param name="panelHeader" value="#{msg['search.title']}" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body_projeto">
+		<rich:panel header="#{msg['edit.title']}">		
+		    	<h:panelGrid columns="2">
+		    		
+		    		<t:combo id="ciclo" label="label.ciclo" value="#{prjCicloProjetoSelected.cicloProjeto.ciclo}" editable="#{cicloProjeto.editable}" required="true"
+		    		reRender="despachonumero" listItems="#{cicloProjeto.listCiclos}" itemLabel="sigla" >
+		    			<a:support  event="onchange" reRender="despachonumero_out, despachoData_out, dataBase_out, dataIniProg_out, dataFimProg_out" ajaxSingle="true"/>
+		    		</t:combo>
+	    			
+	    			<t:date id="data_inicio" label="label.cicloProjeto.dataInicio" value="#{prjCicloProjetoSelected.cicloProjeto.dataInicio}" required="true" editable="#{cicloProjeto.editable}" />
+	    			<t:date id="data_fim" label="label.cicloProjeto.dataFim" value="#{prjCicloProjetoSelected.cicloProjeto.dataFim}" required="true" editable="#{cicloProjeto.editable}" />
+	    			
+	    			<t:text id="numeroContrato" label="label.cicloProjeto.numeroContrato" value="#{prjCicloProjetoSelected.cicloProjeto.numeroContrato}" required="false" width="250" editable="#{cicloProjeto.editable}" />
+	    			
+	    			<t:text id="numero_aneel" label="label.cicloProjeto.numero_aneel" value="#{prjCicloProjetoSelected.cicloProjeto.numeroAneel}" required="false" width="250" editable="#{cicloProjeto.editable}" />
+	    			
+	    			<t:combo id="odi" label="label.odi" value="#{prjCicloProjetoSelected.cicloProjeto.odi}" editable="#{cicloProjeto.editable}"
+		    		required="true" listItems="#{cicloProjeto.odiList}" itemLabel="numerodescricao" />
+		    		
+		    		<t:combo id="ods" label="label.ods" value="#{prjCicloProjetoSelected.cicloProjeto.ods}" editable="#{cicloProjeto.editable}"
+		    		required="true" listItems="#{cicloProjeto.odsList}" itemLabel="numerodescricao" />
+		    		
+		    		<t:combo id="cci" label="label.cci" value="#{prjCicloProjetoSelected.cicloProjeto.cci}" editable="#{cicloProjeto.editable}"
+		    		required="true" listItems="#{cicloProjeto.cciList}" itemLabel="numerodescricao" />
+		    		
+		    		<t:combo id="ccd" label="label.ccd" value="#{prjCicloProjetoSelected.cicloProjeto.ccd}" editable="#{cicloProjeto.editable}"
+		    		required="true" listItems="#{cicloProjeto.ccdList}" itemLabel="numerodescricao" />
+	    			
+	    			<t:text id="despachonumero" label="label.despacho.numero" value="#{prjCicloProjetoSelected.cicloProjeto.ciclo.despachoCiclo.numero}" required="false" width="250" editable="false" />
+	    			<t:text id="despachoData" label="label.despacho.data" value="#{prjCicloProjetoSelected.cicloProjeto.ciclo.despachoCiclo.data}" required="false" width="250" editable="false" />
+	    			<t:text id="dataBase" label="label.database" value="#{prjCicloProjetoSelected.cicloProjeto.ciclo.dataBase}" required="false" width="250" editable="false">
+	    				<f:convertDateTime pattern="MM/yyyy" />
+	    			</t:text>
+					<t:text id="dataIniProg" label="label.data_ini_prog" value="#{prjCicloProjetoSelected.cicloProjeto.ciclo.dataInicioOficialPrograma}" required="false" width="250" editable="false">
+						<f:convertDateTime pattern="MM/yyyy" />
+	    			</t:text>
+					<t:text id="dataFimProg" label="label.data_fim_prog" value="#{prjCicloProjetoSelected.cicloProjeto.ciclo.dataFimOficialPrograma}" required="false" width="250" editable="false">
+						<f:convertDateTime pattern="MM/yyyy" />
+	    			</t:text>
+		    	</h:panelGrid>
+		    	
+		    	<br />
+		    	<t:button id="btSave" bean="#{cicloProjeto}" action="save" value="button.save" rendered="#{cicloProjeto.editable}" />
+		    	<t:button id="btCancel" bean="#{cicloProjeto}" action="cancel" value="button.cancel" immediate="true" />
+		</rich:panel>
+	</ui:define> 
+</ui:composition>

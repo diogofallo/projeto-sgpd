@@ -1,0 +1,112 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">              
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+				xmlns:s="http://jboss.com/products/seam/taglib"
+				xmlns:ui="http://java.sun.com/jsf/facelets"
+				xmlns:f="http://java.sun.com/jsf/core"
+				xmlns:h="http://java.sun.com/jsf/html"
+				xmlns:rich="http://richfaces.org/rich"
+				xmlns:a="http://richfaces.org/a4j"
+				xmlns:t="http://www.mfap.com.br/tags" 
+				template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle"
+		value="br.com.mfap.sgpd.xml.projeto.inic_execucaodeprojetos.resource.labels" />
+
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}" />
+	</ui:define>
+	<ui:define name="body">
+		<h:form id="form1">
+			<f:view beforePhaseListener="#{InicExecProjetoBean.inicializa}">
+				<rich:panel header="#{msg['search.title']}">
+					<table border="0">
+						<tr>
+							<td><h:outputLabel value="#{msg['search.label.projeto']}"/></td>
+							<td>
+								<h:inputText id="Projeto" size="15" value="#{InicExecProjetoBean.numProjeto}">
+								<f:validator validatorId="validaInteiro"/>
+								</h:inputText>
+							</td>
+							<td><h:outputLabel value="#{msg['search.label.nome']}"/></td>
+							<td><t:text id="searchNome" value="#{InicExecProjetoBean.nomeProjeto}" width="123" /></td>
+							<td></td>
+							<td><h:outputLabel value="#{msg['search.label.datainicial']}"/></td>
+							<td>
+								<rich:calendar id="cpDataInicio" value="#{InicExecProjetoBean.dataInicioInicial}"
+									datePattern="dd/MM/yyyy" />
+					    	</td>
+						</tr>
+						<tr>
+							<td><h:outputLabel value="#{msg['search.label.numaneel']}"/></td>
+							<td>
+								<t:text id="searchNumAneel" value="#{InicExecProjetoBean.numAneel}" width="100"/>
+							</td>
+							<td><h:outputLabel value="#{msg['search.label.tpcompart']}"/></td>
+							<td><h:selectOneMenu value="#{InicExecProjetoBean.tpCompart}"
+									style="width:350px" title="Tipo de Compartilhamento">
+									<f:selectItems value="#{InicExecProjetoBean.tpCompartilhamentosList}" />
+								</h:selectOneMenu>
+							</td>
+							<td></td>
+							<td><h:outputLabel value="#{msg['search.label.datafinal']}"/></td>
+							<td><rich:calendar id="cpDataFinal" value="#{InicExecProjetoBean.dataInicioFinal}" datePattern="dd/MM/yyyy" /></td>
+						</tr>
+					</table>
+					<br />
+					<t:button id="btPesquisa" bean="#{InicExecProjetoBean}" action="filtraProjeto" value="#{msg['search.button.open']}"
+						width="120" ajax="true" reRender="pan ,tabSelecao" />
+					<t:separator />
+								
+					<t:editToolBar id="pan" bean="#{InicExecProjetoBean}" selected="#{InicExecProjetoBean.campos}"  
+						actionEdit="edit" actionView="view" actionDelete="delete"/>
+
+					<t:table id="tabSelecao" value="#{InicExecProjetoBean.projetosList}"
+						compareId="#{InicExecProjetoBean.campos.id}" maxPages="5" rows="5">
+
+						<f:facet name="header">
+							<rich:columnGroup>
+								<rich:column width="100">
+									<h:outputText value="#{msg['search.table.column.projeto']}" />
+								</rich:column>
+								<rich:column width="150">
+									<h:outputText value="#{msg['search.table.column.numaneel']}" />
+								</rich:column>
+								<rich:column width="150">
+									<h:outputText value="#{msg['search.table.column.nomeprojeto']}" />
+								</rich:column>
+								<rich:column width="150">
+									<h:outputText value="#{msg['search.table.column.datainicio']}" />
+								</rich:column>
+								<rich:column width="180">
+									<h:outputText value="#{msg['search.table.column.tpcompart']}" />
+								</rich:column>
+							</rich:columnGroup>
+						</f:facet>
+
+						<t:column width="100" value="#{row.id}" />
+						<t:column width="150" value="#{row.numAneel}" />
+						<t:column width="150" value="#{row.nome}" />
+						<t:column width="150" value="#{row.dataInicio}" styleClass="date_text" />
+						<t:column width="180" value="#{row.tpCompartilhamento}" />
+
+						<t:selectColumn bean="#{InicExecProjetoBean}" action="select" reRender="pan, btXml" />
+						<a:support id="support" event="onRowClick" reRender="form1">
+							<f:setPropertyActionListener target="#{InicExecProjetoBean.campos}" value="#{row}" />
+							<f:setPropertyActionListener target="#{InicExecProjetoBean.editable}" value="#{row ne null}"/>
+						</a:support>
+					</t:table>
+					<t:button id="btXml" bean="#{ProjetoExportacaoBean}" action="exporta_projeto_inicioexecucao" value="#{msg['edit.button.xml']}" disabled="#{InicExecProjetoBean.campos.dataInicio eq null}" />	
+				</rich:panel>		
+				<br />			
+			</f:view>
+		</h:form>
+		<h:form>
+            <rich:modalPanel resizeable="false" id="janelaCarregar" width="172" height="60" style="text-align:center;font-weight:bold;">
+                <rich:spacer height="24" />
+                <h:outputText value="Carregando..."/>
+            </rich:modalPanel>
+            <a:status id="status1" onstart="Richfaces.showModalPanel('janelaCarregar')" onstop="Richfaces.hideModalPanel('janelaCarregar')"/>
+        </h:form>
+	</ui:define>
+</ui:composition>

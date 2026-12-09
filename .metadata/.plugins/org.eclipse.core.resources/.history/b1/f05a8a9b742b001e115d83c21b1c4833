@@ -1,0 +1,111 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.cadastro.financeiro.movimentacaofinanc.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body">
+		<f:view>
+			<h:form id="form">
+			    <rich:panel header="#{msg['edit.title']}">
+			    	<c:choose>
+			    		<c:when test="#{MFCCPDBean.editable}">	
+					    	<table border="0">
+					    		<tr>
+									<td><h:outputLabel value="#{msg['edit.label.cod_empresa']}"/></td>
+					    			<td><h:outputLabel value="#{MFCCPDBean.campos.cod_empresa}"/></td>
+					    			<td></td>
+					    			<td><h:outputLabel value="#{msg['edit.label.mes_ref']}"/></td>
+					    			<td>
+			                        	<h:selectOneMenu value="#{MFCCPDBean.campos.mesref}" style="width:40px" disabled="#{not MFCCPDBean.abilitaMesAno}">
+			                                <f:selectItems value="#{MFCCPDBean.mesRef}"/>
+			                            </h:selectOneMenu>
+			                        </td>
+			                        <td></td>
+			                        <td><h:outputLabel value="#{msg['edit.label.ano_ref']}"/></td>
+			                        <td>
+			                            <h:selectOneMenu value="#{MFCCPDBean.campos.anoref}" style="width:60px" disabled="#{not MFCCPDBean.abilitaMesAno}">
+			                                <f:selectItems value="#{MFCCPDBean.anoRef}"/>
+			                            </h:selectOneMenu>
+			                        </td>
+					    		</tr>
+					    		<tr>
+					    			<td><h:outputLabel value="#{msg['edit.label.vlr_rol_mesref']}"/></td>
+					    			<td><h:inputText  id="vlr_rol_mesref" value="#{MFCCPDBean.campos.vlr_rol_mesref}" style="width:90px; text-align: right" converter="#{utilAction.doubleConverter}" disabled="#{not MFCCPDBean.editable}"/></td>
+					    			<td></td>
+			                        <td><h:outputLabel value="#{msg['edit.label.vlr_fndct_mesref']}"/></td>
+			                        <td><h:inputText id="vlr_fndct_mesref" value="#{MFCCPDBean.campos.vlr_fndct_mesref}" style="width:90px; text-align: right" converter="#{utilAction.doubleConverter}" disabled="#{not MFCCPDBean.editable}"/></td>
+			                        <td></td>
+			                        <td><h:outputLabel value="#{msg['edit.label.vlr_mme_mesref']}"/></td>
+			                        <td><h:inputText id="vlr_mme_mesref" value="#{MFCCPDBean.campos.vlr_mme_mesref}" style="width:90px; text-align: right" converter="#{utilAction.doubleConverter}" disabled="#{not MFCCPDBean.editable}"/></td>
+					    		</tr>
+					    		<tr>
+			                        <td><h:outputLabel value="#{msg['edit.label.vlr_aneel_mesref']}"/></td>
+			                        <td><h:inputText id="vlr_aneel_mesref" value="#{MFCCPDBean.campos.vlr_aneel_mesref}" style="width:90px; text-align: right" converter="#{utilAction.doubleConverter}" disabled="#{not MFCCPDBean.editable}"/></td>
+			                        <td></td>
+			                        <td><h:outputLabel value="#{msg['edit.label.sld_mesant_mesref']}"/></td>
+			                        <td><h:inputText id="sld_mesant_mesref" value="#{MFCCPDBean.campos.sld_mesant_mesref}" style="width:90px; text-align: right" converter="#{utilAction.doubleConverter}" disabled="#{not MFCCPDBean.editable}"/></td>
+			                        <td></td>
+			                        <td><h:outputLabel value="#{msg['edit.label.lanc_aneel_mesref219']}"/></td>
+			                        <td><h:inputText id="lanc_aneel_mesref219" value="#{MFCCPDBean.campos.lanc_aneel_mesref219}" style="width:90px; text-align: right" converter="#{utilAction.doubleConverter}" disabled="#{not MFCCPDBean.editable}"/></td>
+			                    </tr>
+					    		 <tr>
+			                        <td><h:outputLabel value="#{msg['edit.label.lanc_aneel_mesref316']}"/></td>
+			                        <td><h:inputText id="lanc_aneel_mesref316" value="#{MFCCPDBean.campos.lanc_aneel_mesref316}" style="width:90px; text-align: right" converter="#{utilAction.doubleConverter}" disabled="#{not MFCCPDBean.editable}"/></td>
+			                        <td></td>
+			                        <td><h:outputLabel value="#{msg['edit.label.vlr_selic_mesref']}"/></td>
+			                        <td><h:inputText id="vlr_selic_mesref" value="#{MFCCPDBean.campos.vlr_selic_mesref}" style="width:90px; text-align: right" converter="#{utilAction.doubleConverter}" disabled="#{not MFCCPDBean.editable}"/></td>
+			                        <td></td>
+			                        <td><h:outputLabel value="#{msg['edit.label.vlr_totped_mesref']}"/></td>
+			                        <td><h:inputText id="vlr_totped_mesref" value="#{MFCCPDBean.campos.vlr_totped_mesref}" style="width:90px; text-align: right" converter="#{utilAction.doubleConverter}" disabled="#{not MFCCPDBean.editable}"/></td>
+			                    </tr>
+					    	</table>
+					    </c:when>
+					    <c:otherwise>
+					    	<h:panelGrid columns="6" columnClasses=",,space,">
+					    		<t:text id="codempresa" label="edit.label.cod_empresa" value="#{MFCCPDBean.campos.cod_empresa}" editable="false" />
+					    		
+					    		<t:text id="mes_ref" label="edit.label.mes_ref" value="#{MFCCPDBean.campos.mesref}" editable="false" />
+					    		<t:text id="ano_ref" label="edit.label.ano_ref" value="#{MFCCPDBean.campos.anoref}" editable="false" />
+					    		
+					    		<t:text id="ano_ref" label="edit.label.vlr_rol_mesref" value="#{MFCCPDBean.campos.vlr_rol_mesref}" editable="false" />
+					    	</h:panelGrid>
+					    </c:otherwise>
+			    	</c:choose>	
+			    	<br />
+			    	<h:outputLabel value="#{msg['edit.label.obs']}"/>
+					<t:textAreae9 id="obs" value="#{MFCCPDBean.campos.obs}" disabled="#{not MFCCPDBean.editable}" width="440" rows="5" maxlength="500"/>
+			    	<br />
+			    	<t:button id="btSalvar" bean="#{MFCCPDBean}" action="save" value="#{msg['edit.button.save']}" width="80" ajax="true" disabled="#{not MFCCPDBean.editable}"/>
+	                <t:button id="btCancelar" bean="#{MFCCPDBean}" action="cancel" value="#{msg['edit.button.cancel']}" width="80" ajax="true" immediate="true" />
+			    </rich:panel>
+		    </h:form>
+	    </f:view>
+	   
+		<script>new NumberMaskField('form:vlr_rol_mesref', 'wwwwwwwwwww', '^(\\wwwwwwwwwww)$');</script>
+		<script>new NumberMaskField('form:vlr_fndct_mesref', 'wwwwwwwwwww', '^(\\wwwwwwwwwww)$');</script>
+		<script>new NumberMaskField('form:vlr_mme_mesref', 'wwwwwwwwwww', '^(\\wwwwwwwwwww)$');</script>
+		
+		<script>new NumberMaskField('form:vlr_aneel_mesref', 'wwwwwwwwwww', '^(\\wwwwwwwwwww)$');</script>
+		<script>new NumberMaskField('form:sld_mesant_mesref', 'wwwwwwwwwww', '^((\\wwwwwwwwwww)$');</script>
+		<script>new NumberMaskField('form:lanc_aneel_mesref219', 'wwwwwwwwwww', '^(\\wwwwwwwwwww)$');</script>
+		
+		<script>new NumberMaskField('form:lanc_aneel_mesref316', 'wwwwwwwwwww', '^(\\wwwwwwwwwww)$');</script>
+		<script>new NumberMaskField('form:vlr_selic_mesref', 'wwwwwwwwwww', '^(\\wwwwwwwwwww)$');</script>
+		<script>new NumberMaskField('form:vlr_totped_mesref', 'wwwwwwwwwww', '^(\\wwwwwwwwwww)$');</script>
+		
+		<script>new NumberMaskField('form:ex', 'www.www.www,ww', '^(\\w\\w\\w).(\\w\\w\\w).(\\w\\w\\w),(\\w\\w\)$');</script>								
+	</ui:define> 
+</ui:composition>

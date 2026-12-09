@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:c="http://java.sun.com/jstl/core"
+	xmlns:t="http://www.mfap.com.br/tags" template="/layout/template.xhtml">
+	
+	<ui:param name="resourceBundle"
+		value="br.com.mfap.sgpd.xml.projeto.cadastro.participante.resource.labels" />
+
+	<ui:define name="label">
+		#{prj.ativo.nome} - #{msg['title']}
+	</ui:define>
+	
+	<ui:define name="body">
+	<f:loadBundle basename="br.com.mfap.sgpd.prj.ativo.resource.labels" var="labels" />
+	<h:form id="frm1" >
+	<c:if test="#{prj.ativo.id ne null}">
+	<f:view beforePhaseListener="#{ProjetoParticipanteBean.inicializa}">
+			<rich:panel header="Participantes">
+				<table border="0" cellspacing="10">
+					<tr>
+						<td>
+						    <h:outputText value="Entidade" /><br />
+							<h:selectOneMenu id="cpEntidade" value="#{ProjetoParticipanteBean.strEntidade}" style=" width : 600px;">
+        	        			<f:selectItems value="#{ProjetoParticipanteBean.entidadeList}"/>
+							</h:selectOneMenu>
+						</td>
+					</tr>
+					<tr>
+						<td>
+						    <h:outputText value="Participante" /><br />
+							<h:selectOneMenu id="cpParticipante" value="#{ProjetoParticipanteBean.strParticipante}" style=" width : 600px;">
+        	        			<f:selectItems value="#{ProjetoParticipanteBean.participanteList}"/>
+							</h:selectOneMenu>
+						</td>
+					</tr>
+				</table>
+				<table border="0" cellspacing="10">
+					<tr>
+						<td>
+						    <h:outputText value="Fun��o" /><br />
+							<h:selectOneMenu id="cpFuncao" value="#{ProjetoParticipanteBean.strFuncao}" style=" width : 200px;">
+        	        			<f:selectItems value="#{ProjetoParticipanteBean.funcaoList}"/>
+							</h:selectOneMenu>
+						</td>
+						<td>
+						    <h:outputText value="T�tulo" /><br />
+							<h:selectOneMenu id="cpTitulo" value="#{ProjetoParticipanteBean.strTitulo}" style=" width : 200px;">
+        	        			<f:selectItems value="#{ProjetoParticipanteBean.tituloList}"/>
+							</h:selectOneMenu>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<t:button id="btninserir" value="#{msg['edit.button.new']}"
+								bean="#{ProjetoParticipanteBean}" action="insere" width="120" ajax="true"
+                          reRender="cpTitulo, cpFuncao, tablerelacao"/>
+					   </td>
+					</tr>
+				</table>
+				<rich:panel id="panel1" header="Participantes do Projeto" style="margin-top: 5px">
+				<h:panelGrid id="teste" columns="1">
+					<t:table id="tablerelacao" value="#{ProjetoParticipanteBean.projpartList}"
+						compareId="#{ProjetoParticipanteBean.projpartSelected.id}" maxPages="5" rows="5">
+						<f:facet name="header">
+							<rich:columnGroup>
+								<rich:column width="300">
+									<h:outputText value="Entidade" />
+								</rich:column>
+								<rich:column width="300">
+									<h:outputText value="Participante" />
+								</rich:column>
+								<rich:column width="100">
+									<h:outputText value="Fun��o" />
+								</rich:column>
+								<rich:column width="100">
+									<h:outputText value="T�tulo" />
+								</rich:column>
+							</rich:columnGroup>
+						</f:facet>
+						<rich:column width="300">
+							<h:outputText value="#{row.razaosocial}" />
+						</rich:column>
+						<rich:column width="300">
+							<h:outputText value="#{row.nome}" />
+						</rich:column>
+						<rich:column width="100">
+							<h:outputText value="#{row.funcao}" />
+						</rich:column>
+						<rich:column width="100">
+							<h:outputText value="#{row.titulo}" />
+						</rich:column>
+						
+						<t:selectColumn bean="#{ProjetoParticipanteBean}" action="select" reRender="btnexcluir" />
+						
+						<a4j:support id="support1" event="onRowClick" reRender="teste">
+                        	<f:setPropertyActionListener target="#{ProjetoParticipanteBean.projpartSelected}" value="#{row}"/>
+                    	</a4j:support>
+						
+					</t:table>
+					<t:button id="btnexcluir" value="#{msg['edit.button.delete']}" bean="#{ProjetoParticipanteBean}" action="exclue" width="120" ajax="true"
+                          reRender="cpTitulo, cpFuncao, tablerelacao"/>
+				</h:panelGrid>
+				</rich:panel>
+			</rich:panel>
+			<table border="0" cellspacing="10">
+				<tr>
+			    	<td>
+			    		<t:button id="btnSalvar" value="#{msg['edit.button.save']}" bean="#{ProjetoParticipanteBean}" action="grava" width="120" />
+					</td>
+					<td>
+			    		<t:button id="btnCancelar" value="#{msg['edit.button.cancel']}" bean="#{ProjetoParticipanteBean}" action="cancela" width="120" />
+					</td>
+			    </tr>
+			</table>
+			</f:view>
+			</c:if>
+			<c:if test="#{prj.ativo.id eq null}">
+				<h:panelGrid columns="1">
+					<h:outputText value="#{labels['projeto.naoselecionado']}" style="font-size: 18px" />
+		    	</h:panelGrid>
+				<t:separator />
+				<t:button id="selecionaProjeto" bean="#{prj.ativoAction}" action="menuPage" value="#{labels['projeto.selecionar']}" width="200"
+		    			ajax="true" />
+			</c:if>		
+		</h:form>
+	</ui:define>
+</ui:composition>

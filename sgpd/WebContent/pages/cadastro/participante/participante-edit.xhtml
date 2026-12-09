@@ -1,0 +1,135 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.cadastro.participante.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body">
+		<h:form id="form"> 
+		    <rich:panel header="#{msg['edit.title']}">
+		    	<rich:tabPanel >
+		    		<rich:tab label="#{msg['edit.label.tab.prj']}">
+		    			<h:panelGrid columns="2">
+				    		<t:text id="nome" label="edit.label.nome" editable="#{participante.editableParticipante}"
+				    		value="#{participanteSelected.prjPessoa.nome}" required="true" width="250" />
+				    		
+				    		<t:text id="cpf" label="edit.label.cpf" editable="#{participante.editableParticipante}"
+				    		value="#{participanteSelected.prjPessoa.cpfFormated}" required="true" />
+				    		
+				    		<t:date id="nascimento" label="edit.label.nascimento" value="#{participanteSelected.prjPessoa.dataNascimento}" 
+				    		editable="#{participante.editableParticipante}" required="true"  />
+				    		
+				    		<t:combo id="nacionalidade" label="edit.label.nacionalidade" editable="#{participante.editableParticipante}" required="true"
+				    		value="#{participanteSelected.prjPessoa.pais}" listItems="#{prj.municipioAction.paisList}" itemLabel="nome" />
+				    		
+				    		<h:outputLabel styleClass="#{participante.editableBrasileiro ? 'labelEditable' : 'labelNonEditable'}" value="#{msg['edit.label.brasil']}" for="brasil" />
+				    		<h:selectBooleanCheckbox id="brasil" value="#{participanteSelected.prjPessoa.BIndNacBrasileira}" disabled="#{not participante.editableBrasileiro}" />
+				    		
+				    		<t:text id="passaporte" label="edit.label.passaporte" editable="#{participante.editableBrasileiro}"
+				    		value="#{participanteSelected.prjPessoa.passaporte}" />
+				    	</h:panelGrid>
+		    		</rich:tab>
+		    		<rich:tab label="#{msg['edit.label.tab.complementar']}" >
+	    				<h:panelGrid columns="2">
+	    					<t:text id="email" label="edit.label.email" value="#{participanteSelected.email}" editable="#{participante.editable}" width="300" />
+	    					
+	    					<t:text id="depto" label="edit.label.departamento" value="#{participanteSelected.departamento}" editable="#{participante.editable}" width="200"/>
+	    					<t:text id="espec" label="edit.label.especialidade" value="#{participanteSelected.especialidade}" editable="#{participante.editable}" width="200"/>
+	    					<t:text id="tipo" label="edit.label.area" value="#{participanteSelected.tipoAreaAtuacao}" editable="#{participante.editable}" width="200"/>
+	    					
+	    				</h:panelGrid>
+	    				<br />
+	    				<rich:tabPanel selectedTab="#{utilAction.hmAux['tabEnderecoContato']}">
+	    					<rich:tab label="#{msg['edit.tab.comp.endereco']}">
+		    					<t:editToolBar id="pan" bean="#{enderecoParticipante}" selected="#{enderecoParticipante.endereco}"
+							    actionNew="add" actionDelete="delete" actionView="view" actionEdit="edit" editable="#{participante.editable}" />
+							    	
+					        	<t:table id="tableEndereco" value="#{participanteSelected.enderecoParticipanteList}" compareId="#{enderecoParticipante.endereco.hashCode}"  maxPages="5" rows="5" width="700">
+					        		<f:facet name="header">
+					        			<rich:columnGroup>
+					        				<t:column width="300" value="#{msg['edit.label.uf']}" />
+						        			<t:column width="300" value="#{msg['edit.table.endereco.rua']}" />
+						        			<t:column width="100" value="#{msg['edit.table.endereco.numero']}" />
+						        			<t:column width="100" value="#{msg['edit.table.endereco.bairro']}" />
+						        			<t:column width="200" value="#{msg['edit.table.endereco.municipio']}" />
+						        		</rich:columnGroup>
+					        		</f:facet>
+					        		
+					        		<t:column width="100" value="#{row.uf.nome}" />
+					        		<t:column width="300" value="#{row.logradouro}" />
+					       			<t:column width="100" value="#{row.numero}" />
+					       			<t:column width="100" value="#{row.bairro}" />
+					       			<t:column width="200" value="#{row.municipio}" />
+					        		
+					        		<t:selectColumnListener bean="#{enderecoParticipante}" rowId="hashCode" actionListener="selectListener" reRender="pan">
+					        			<a:actionparam name="p_e" value="#{row.hashCode}" />
+					        		</t:selectColumnListener>
+					        	</t:table>
+		    				</rich:tab>
+		    				<rich:tab label="#{msg['edit.tab.comp.contato']}">
+		    					<t:editToolBar id="panContato" bean="#{contatoParticipante}" selected="#{contatoParticipante.contato}"
+							    	actionNew="add" actionDelete="delete" actionView="view" actionEdit="edit" editable="#{participante.editable}"/>
+							    	
+					        	<t:table id="tableContato" value="#{participanteSelected.contatoParticipanteList}" compareId="#{contatoParticipante.contato.hashCode}"  maxPages="5" rows="5" width="450">
+					        		<f:facet name="header">
+					        			<rich:columnGroup>
+						        			<t:column width="150" value="#{msg['edit.table.contato.telefone']}" />
+						        			<t:column width="100" value="#{msg['edit.table.contato.ramal']}" />
+						        			<t:column width="200" value="#{msg['edit.table.contato.tipo']}" />
+						        		</rich:columnGroup>
+					        		</f:facet>
+					        		
+					        		<t:column width="150" value="#{row.telefone}" />
+					       			<t:column width="100" value="#{row.ramal}" />
+					       			<t:column width="200" value="#{row.tipo}" />
+					        		
+					        		<t:selectColumnListener bean="#{contatoParticipante}" rowId="hashCode" actionListener="selectListener" reRender="panContato">
+					        			<a:actionparam name="p_c" value="#{row.hashCode}" />
+					        		</t:selectColumnListener>
+					        	</t:table>
+		    				</rich:tab>
+		    				<rich:tab label="#{msg['edit.tab.comp.entidade']}">
+		    					<t:editToolBar id="panEntidade" bean="#{participanteEntidade}" selected="#{participanteEntidade.participanteEntidade}"
+							    	actionNew="add" actionDelete="delete" editable="#{participante.editable}"/>
+							    	
+					        	<t:table id="tableEntidade" value="#{participanteSelected.participanteSgpdEntidadeList}" compareId="#{participanteEntidade.participanteEntidade.hashCode}"  maxPages="5" rows="5" width="450">
+					        		<f:facet name="header">
+					        			<rich:columnGroup>
+						        			<t:column width="350" value="#{msg['edit.table.entidade.entidade']}" />
+						        			<t:column width="100" value="#{msg['edit.table.entidade.ativo']}" />
+						        		</rich:columnGroup>
+					        		</f:facet>
+					        		
+					        		<t:column width="350" value="#{row.prjEntidade.razaoSocial}" />
+						        	<rich:column width="100" styleClass="date_text">
+						        		<h:selectBooleanCheckbox value="#{row.BAtivo}" disabled="#{not participante.editable}"/>
+					        		</rich:column>
+					        		
+					        		<t:selectColumnListener bean="#{participanteEntidade}" rowId="hashCode" actionListener="selectParticipanteEntidadeListener" reRender="panEntidade">
+					        			<a:actionparam name="p_part_ent" value="#{row.hashCode}" />
+					        		</t:selectColumnListener>
+					        	</t:table>
+		    				</rich:tab>
+	    				</rich:tabPanel>
+		    		</rich:tab>
+		    	</rich:tabPanel>
+		    	<br />
+		    	<t:button id="btSave" bean="#{participante}" action="save" value="edit.button.save" rendered="#{participante.editable and fromCoordenadorCiclo ne 'true'}" />
+		    	<t:button id="btSave2" bean="#{participante}" action="save2" value="edit.button.save" rendered="#{participante.editable and fromCoordenadorCiclo eq 'true'}" />
+		    	<t:button id="btCancel" bean="#{participante}" action="cancel" value="edit.button.cancel" immediate="true" />
+		    </rich:panel>
+	    </h:form>
+	    <script>new CpfField("form:cpf");</script>
+	</ui:define> 
+</ui:composition>

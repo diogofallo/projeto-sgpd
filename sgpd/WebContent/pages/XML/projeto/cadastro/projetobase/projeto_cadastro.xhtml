@@ -1,0 +1,306 @@
+<?xml version='1.0' encoding='ISO-8859-1' ?>
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:c="http://java.sun.com/jstl/core"
+	xmlns:t="http://www.mfap.com.br/tags" template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.xml.projeto.cadastro.projetobase.resourse.labels" />
+	<ui:define name="label">
+		#{prj.ativo.nome} - #{msg['title']}
+	</ui:define>
+	<ui:define name="body">
+		<f:loadBundle basename="br.com.mfap.sgpd.prj.ativo.resource.labels" var="labels" />
+		<h:form id="frm1">
+		<c:if test="#{(prj.ativo.id ne null) or (ProjetoBaseBean.boolNovo)}">
+		<f:view beforePhaseListener="#{ProjetoBaseBean.inicializa}">
+		<table><tr><td>
+			<rich:tabPanel switchType="ajax">
+			<rich:tab label="Geral">
+   				<table border="0" cellspacing="10">
+					<tr>
+						<td>
+						    <h:outputText value="Avalia��o Inicial" /><br />
+							<h:selectOneMenu id="cpAvalia" value="#{ProjetoBaseBean.projeto.avalia}" style=" width : 200px">
+        	        			<f:selectItems value="#{ProjetoBaseBean.avaliaList}"/>
+							</h:selectOneMenu>
+						</td>
+						<td>
+							<h:outputText value="Nome no SGPD" /><br />
+							<h:inputText id="cpNome" value="#{ProjetoBaseBean.projeto.nome}" style="width:200px"/>
+						</td>
+						<td>
+							<h:outputText value="C�digo do Projeto" rendered="#{not ProjetoBaseBean.boolNovo}"/><br />
+							<h:inputText id="cpCodigo" value="#{ProjetoBaseBean.projeto.codigo}" style="width:200px" rendered="#{not ProjetoBaseBean.boolNovo}"/>
+						</td>
+					</tr>
+					
+					<tr>
+						<td colspan="3">
+							<t:textAreae9 id="cptituloteste" label="T�tulo" value="#{ProjetoBaseBean.projeto.titulo}" 
+									      width= "630" rows="5" 
+										  required="false" readonly="false" rendered="true"
+										  maxlength="200" />
+						</td>
+						
+					</tr>
+
+					<tr>
+						<td>
+						    <h:outputText value="Dura��o(M�x 60 meses)" /><br />
+							<h:inputText id="cpDuracao" value="#{ProjetoBaseBean.projeto.duracao}" converter="#{utilAction.intConverter}"
+							 style="width:200px"/>
+						</td>
+						<td>
+						    <h:outputText value="Segmento" /><br />
+							<h:selectOneMenu id="cpSegmento" value="#{ProjetoBaseBean.projeto.idSegmento}" style=" width : 200px;">
+        	        			<f:selectItems value="#{ProjetoBaseBean.segmentoList}"/>
+							</h:selectOneMenu>
+						</td>
+						<td>
+						    <h:outputText value="Fase da cadeia de Inova��o" /><br />
+							<h:selectOneMenu id="cpInovacao" value="#{ProjetoBaseBean.projeto.idCategoriaPesquisa}" style=" width : 200px;">
+        	        			<f:selectItems value="#{ProjetoBaseBean.inovacaoList}"/>
+							</h:selectOneMenu>
+						</td>
+					</tr>
+					<tr>
+						<td colspan="3">
+							<rich:panel header="Produto" >
+								<table border="0" cellspacing="10">
+									<tr>
+										<td valign="top">
+						    				<h:outputText value="Tipo de Produto" /><br />
+											<h:selectOneMenu id="cpProduto" value="#{ProjetoBaseBean.projeto.idTipoProduto}" style=" width : 200px;">
+        	        							<f:selectItems value="#{ProjetoBaseBean.produtoList}"/>
+											</h:selectOneMenu>
+										</td>
+										<td valign="top">
+										
+											<t:textAreae9 id="cpDescrProduto" label="Descri��o do Produto" value="#{ProjetoBaseBean.projeto.produto}" 
+									      				  width= "370" rows="6" 
+										  				  required="false" readonly="false" rendered="true"
+										  				  maxlength="300" />
+										
+										</td>
+									</tr>
+								</table>
+							</rich:panel>
+						</td>
+					</tr>
+				</table>
+				
+   			</rich:tab>
+   			
+   			<rich:tab label="Tema">
+   				<table border="0" cellspacing="10"><tr><td>
+
+   			    <table border="0" cellspacing="0">
+   			        <tr>
+   			            <td valign="top" align="center">
+   			            	<table border="0" cellpadding="0" cellspacing="0">
+   			        			<tr>
+   			        				<td align="left">
+   			                			<h:outputText value="Tema" /><br/>
+   			                		</td>
+   			        			</tr>
+   			        			<tr>
+   			        				<td align="left">
+   			                			<h:selectOneMenu id="cpTema" value="#{ProjetoBaseBean.strTema}" style="width : 635px">
+   			                				<f:selectItems value="#{ProjetoBaseBean.temaList}"/>
+   			                				<a4j:support event="onchange" reRender="gpOutrostemas, gpOutrossubtemas"/>
+   			                			</h:selectOneMenu>
+   			                		</td>
+   			        			</tr>
+   			        		</table>
+   			            </td>
+   			        </tr>
+   			    </table>
+   			    <h:panelGrid id="gpOutrostemas" border="0" cellpadding="0" cellspacing="0" >
+   			    <h:panelGroup>
+   			    <table border="0" cellspacing="0">  
+   			        <tr>
+   			            <td valign="top" align="center">
+   			                <br/><t:textAreae9 id="cpOutroTema" label="Outro Tema" value="#{ProjetoBaseBean.projeto.outroTema}" 
+							  			  width= "630" rows="4" 
+							   			  required="false" readonly="false"
+							  			  maxlength="200" />
+   			            </td>
+   			        </tr>
+   			        <tr>
+   			        	<td valign="top" align="left" >
+   			        		<br/><h:outputText value="Subtema" style="white-space: nowrap;" />
+   			        	</td>
+   			        </tr>
+   			        <tr>
+   			        	<td align="left">
+   			        		<h:selectOneMenu id="cpSubtema" value="#{ProjetoBaseBean.strSubtema}" 
+   			        			 style="width :635px"> 
+   			        			<f:selectItems value="#{ProjetoBaseBean.subtemaList}"/>
+   			        			<a4j:support event="onchange" />
+   			        		</h:selectOneMenu>
+   			        	</td>
+   			        </tr>
+   			     </table>
+   			    </h:panelGroup>
+   			    </h:panelGrid>   			     
+   			    <h:panelGrid id="gpOutrossubtemas" border="0" cellpadding="0" cellspacing="0" >
+   			    <h:panelGroup>
+   			     <table border="0" cellspacing="0">
+   			        <tr>
+   			        	<td align="left">
+   			        	
+   			        		<br/><t:textAreae9 id="cpOutroSubtema" label="Outro Sub-Tema" value="#{ProjetoBaseBean.projeto.outroSubTema}" 
+							  			  width= "630" rows="4" 
+							   			  required="false" readonly="false" 
+							  			  maxlength="200" />
+   			        	</td>
+   			        </tr>
+   			        <tr>
+   			            <td>
+   			                <t:button id="cpBtnGravar" value="descripition.button.gravar" bean="#{ProjetoBaseBean}" 
+   			                          action="insereSubtema" width="120" ajax="true" reRender="cpSubtema, tabela"
+   			                          
+   			                          />
+   			            </td>
+   			        </tr>
+   			        <tr>
+   			        	<td colspan="2">
+   				        	<rich:panel header="Sub-Temas do Projetos" style="margin-top: 5px" >
+								<h:panelGrid id="tabela" columns="1">
+									<t:table id="tablerelacao" value="#{ProjetoBaseBean.projeto.subtema}"
+										compareId="#{ProjetoBaseBean.stsel.id}" maxPages="5" rows="5">
+										<f:facet name="header">
+											<rich:columnGroup>
+												<rich:column width="600">
+													<h:outputText value="Sub Tema" />
+												</rich:column>
+											</rich:columnGroup>
+										</f:facet>
+										<rich:column width="600">
+											<h:outputText value="#{row.descricao}" />
+										</rich:column>
+							
+										<t:selectColumn bean="#{ProjetoBaseBean}" action="select" reRender="btnexcluir" />
+							
+										<a4j:support id="support1" event="onRowClick" reRender="tabela">
+                        					<f:setPropertyActionListener target="#{ProjetoBaseBean.stsel.id}" value="#{row.id}"/>
+                        					<f:setPropertyActionListener target="#{ProjetoBaseBean.stsel.descricao}" value="#{row.descricao}"/>
+	                    				</a4j:support>				
+									</t:table>
+			    					<t:button id="btnexcluir" value="#{msg['edit.button.delete']}" bean="#{ProjetoBaseBean}" action="exclueSubtema" 
+				    				          width="120" ajax="true" reRender="cpSubtema, tabela"/>
+								</h:panelGrid>
+							</rich:panel>
+   				        </td>
+   			        </tr>   			        
+   			    </table>   			    
+   			    </h:panelGroup>
+   			    </h:panelGrid>
+			</td></tr></table>
+   			</rich:tab>
+   			
+   			<rich:tab label="Motiva��o">
+   			<table border="0" cellspacing="10">
+   			<tr><td>
+   				<t:textAreae9 id="motivacao" label="Motiva��o" value="#{ProjetoBaseBean.projeto.motivacao}" 
+							  width= "650" rows="10" 
+							  required="false" readonly="false" rendered="true"
+							  maxlength="1000" />
+   			</td></tr>
+   			</table>
+   			</rich:tab>
+   			
+   			<rich:tab label="Originalidade">
+   			<table border="0" cellspacing="10">
+   			<tr><td>
+   				<t:textAreae9 id="originalidade" label="Originalidade" value="#{ProjetoBaseBean.projeto.originalidade}" 
+							  width= "650" rows="10" 
+							  required="false" readonly="false" rendered="true"
+							  maxlength="1000" />
+   			</td></tr>
+   			</table>
+   			</rich:tab>
+   			
+   			<rich:tab label="Aplicabilidade">
+   			<table border="0" cellspacing="10">
+   			<tr><td>
+   				<t:textAreae9 id="aplicabilidade" label="Aplicabilidade" value="#{ProjetoBaseBean.projeto.aplicabilidade}" 
+							  width= "650" rows="10" 
+							  required="false" readonly="false" rendered="true"
+							  maxlength="1000" />
+   			
+			</td></tr>
+   			</table>
+   			</rich:tab>
+   			
+   			<rich:tab label="Relev�ncia">
+   			<table border="0" cellspacing="10">
+   			<tr><td>
+   				<t:textAreae9 id="relevancia" label="Relev�ncia" value="#{ProjetoBaseBean.projeto.relevancia}" 
+							  width= "650" rows="10" 
+							  required="false" readonly="false" rendered="true"
+							  maxlength="1000" />
+   			</td></tr>
+			</table>
+   			</rich:tab>
+   			
+   			<rich:tab label="Razoab. dos Custos">
+   			<table border="0" cellspacing="10">
+   			<tr><td>
+   				<t:textAreae9 id="razaocusto" label="Razoabilidade dos Custos" value="#{ProjetoBaseBean.projeto.razaocustos}" 
+							  width= "650" rows="10" 
+							  required="false" readonly="false" rendered="true"
+							  maxlength="1000" />
+   			</td></tr>
+			</table>
+   			</rich:tab>
+
+   			<rich:tab label="Pesquisas Correlatas">
+   			<table border="0" cellspacing="10">
+   			<tr><td>
+   				<t:textAreae9 id="pesquisa" label="Pesquisas Correlatas" value="#{ProjetoBaseBean.projeto.pesquisascorrelatas}" 
+							  width= "650" rows="10" 
+							  required="false" readonly="false" rendered="true"
+							  maxlength="1000" />
+   			</td></tr>
+			</table>
+   			</rich:tab>
+   			</rich:tabPanel>
+   			
+
+   			<table border="0" cellspacing="10">
+				<tr>
+			    	<td>
+			    		<t:button id="btnSalvar" value="#{msg['edit.button.save']}"
+								bean="#{ProjetoBaseBean}" action="grava" width="120" />
+					</td>
+					<td>
+			    		<t:button id="btnCancelar" value="#{msg['edit.button.cancel']}"
+								bean="#{ProjetoBaseBean}" action="cancela" width="120" ajax="true" reRender="cpDuracao"/>
+					</td>
+			    </tr>
+			</table>
+			</td></tr></table>
+			</f:view>
+
+			</c:if>
+			<c:if test="#{(prj.ativo.id eq null) and (not ProjetoBaseBean.boolNovo)}">
+				<h:panelGrid columns="1">
+					<h:outputText value="#{labels['projeto.naoselecionado']}" style="font-size: 18px" />
+		    	</h:panelGrid>
+				<t:separator />
+				<t:button id="selecionaProjeto" bean="#{prj.ativoAction}" action="menuPage" value="#{labels['projeto.selecionar']}" width="200"
+		    			ajax="true" />
+		    	<t:separator />
+				<t:button id="CadastrarProjeto" bean="#{ProjetoBaseBean}" action="novoCadastro" value="#{labels['projeto.cadastrar']}" width="200" />
+			</c:if>		
+		</h:form>
+		<script>new NumberMaskField('frm1:cpDuracao', 'wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww', '^(\\wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww)$');</script>
+	</ui:define>
+</ui:composition>

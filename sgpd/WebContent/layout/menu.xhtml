@@ -1,0 +1,40 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:rich="http://richfaces.org/rich"
+      xmlns:c="http://java.sun.com/jstl/core"
+      xmlns:s="http://jboss.com/products/seam/taglib">
+      
+    <f:loadBundle basename="br.com.mfap.sgpd.menu.resource.menu_labels" var="msgMenu" />  
+	<rich:toolBar height="50px">
+	     <rich:toolBarGroup>
+	         <h:graphicImage value="/img/logo_sgpd_2.gif" height="50" />
+	         <h:outputText value="v2.0.0.1" />
+	     </rich:toolBarGroup>
+	     <rich:toolBarGroup location="right">
+
+	    <c:if test= "#{GestaoProjetoBean.facade.selected != null and GestaoProjetoBean.facade.selected.id != 0}">
+	       <h:outputText value="#{msgMenu['menu.top_message']}: #{GestaoProjetoBean.gestaoAtivo.nome}" rendered="#{login.loggedIn}" />
+	    </c:if>
+	    <c:if test= "#{prj.ativo != null and prj.ativo.id != 0}">
+	       <h:outputText value="#{msgMenu['menu.top_message']}:  #{prj.ativo.nome}" rendered="#{login.loggedIn}" />
+	    </c:if>
+	    <c:if test= "#{(prj.ativo == null or prj.ativo.id == 0) and 
+	                                     (GestaoProjetoBean.facade.selected == null or GestaoProjetoBean.facade.selected.id == 0)}">
+           <h:outputText value="#{msgMenu['menu.top_message']}: }" rendered="#{login.loggedIn}" />
+        </c:if>
+	    <s:link view="/home.xhtml" value="#{msgMenu['menu.link.home']}" action="#{menuAction.actionDeselectMenu}" />
+	    <s:link view="/pages/profile/profile.xhtml" action="#{menuAction.actionDeselectMenu}" value="#{msgMenu['menu.link.profile']}" rendered="#{login.loggedIn}"  />
+	    <s:link view="/login.xhtml" value="#{msgMenu['menu.link.logout']}" action="#{login.logout}" />
+	    </rich:toolBarGroup>
+	</rich:toolBar>
+	
+	
+	<f:verbatim>
+		<div align="left" style="font-size: 0px;">
+			<div class="menuSeparator" style="width: ; height: 3px;">
+			</div>
+		</div>
+	</f:verbatim>
+</html>

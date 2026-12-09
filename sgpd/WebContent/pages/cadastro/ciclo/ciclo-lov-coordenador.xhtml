@@ -1,0 +1,35 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags" template="/layout/lovTemplate.xhtml">
+                
+                
+       	<ui:param name="id" value="lovPessoa" />
+       	<ui:param name="title" value="#{msg['lov_coordenador.title']}" />
+       	<ui:param name="bean" value="#{ciclo}" />
+       	<ui:param name="actionListener" value="selectCoordenador" />
+       	<ui:param name="compareId" value="#{ciclo.pessoaLov.id}" />
+       	
+       	<ui:param name="list" value="#{lov.filterList}" />
+      	<ui:param name="beanLov" value="#{lov}" />
+      	<ui:param name="filterLov" value="filter" />
+       	
+       	<ui:define name="filtro">
+       		<t:text id="lov_nome" label="edit.coord.nome" value="#{lov.hmFilter['nome']}" width="300" />
+       		<t:text id="lov_cpf" label="edit.coord.cpf" value="#{lov.hmFilter['cpf:formatCpf']}" width="150" /> 
+       	</ui:define>
+       	
+       	<ui:define name="headers">
+       		<t:column width="300" value="#{msg['edit.coord.nome']}" />
+       		<t:column width="100" value="#{msg['edit.coord.cpf']}" />
+       	</ui:define>
+       	
+       	<ui:define name="columns">
+       		<t:column width="300" value="#{row.nome}" />
+       		<t:column width="100" value="#{row.cpfFormated}" />
+       	</ui:define>
+</ui:composition>

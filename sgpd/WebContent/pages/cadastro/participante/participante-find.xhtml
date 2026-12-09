@@ -1,0 +1,52 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.cadastro.participante.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body">
+		<h:form>
+		    <rich:panel header="#{msg['search.title']}">
+		    	
+		    	<h:panelGrid columns="2">
+		    		<t:text id="nome" label="search.label.nome" value="#{participante.hmFilter['nome']}" width="350" />
+		    		<t:text id="cpf" label="edit.label.cpf" value="#{participante.hmFilter['cpf']}" width="150" />
+		    	</h:panelGrid>
+		    	<br />
+		    	<t:button id="find" bean="#{participante}" action="find" value="search.button.search" width="150"
+		    		ajax="true" reRender="tabSelecao, pan" />
+		    	
+		    	<t:separator />
+		    	
+		    	<t:editToolBar id="pan" bean="#{participante}" selected="#{pessoaSelected}"
+		    	actionNew="add" actionDelete="delete" actionView="view" actionEdit="edit" />
+		    	
+	    		<t:table id="tabSelecao" value="#{pessoaResultList}" compareId="#{pessoaSelected.id}" maxPages="5" rows="5">
+	    			<f:facet name="header">
+		    			<rich:columnGroup>
+		    				<t:column width="350" value="#{msg['search.table.column.nome']}" />
+		    				<t:column width="200" value="#{msg['search.table.column.cpf']}" />
+		    				<t:column width="150" value="#{msg['search.table.column.nascimento']}" />
+	    				</rich:columnGroup>
+		    		</f:facet>
+		    		
+		    		<t:column width="350" value="#{row.nome}" />
+		    		<t:column width="200" value="#{row.cpfFormated}" />
+		    		<t:column width="150" value="#{row.dataNascimento}" styleClass="date_text" />
+    				<t:selectColumn bean="#{participante}" action="select" reRender="pan" />
+		    	</t:table>
+		    </rich:panel>
+	    </h:form>
+	</ui:define> 
+</ui:composition>

@@ -1,0 +1,84 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template_prjAtivo.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.acompanhamento.etapaprevista.resource.labels" />
+	<ui:param name="panelHeader" value="#{msg['edit.title']}" />
+	
+	<ui:define name="label">
+		#{prj.ativo.nome} - #{msg['title']}
+	</ui:define>
+	<ui:define name="body_projeto">
+		<h:panelGrid columns="2">
+			<t:text id="t_ciclo" label="label.ciclo" value="#{etapaPrevista.cicloProjeto.ciclo.sigla}" editable="false" />
+		</h:panelGrid>
+		<t:separator />
+		<h:panelGrid columns="1">
+			<t:text id="desc_recurso" label="etapa.label.descricao" editable="false" />
+			<t:table id="tabRecurso" value="#{etapaPrevista.cicloProjeto.prjCicloProjeto.etapaList}" compareId="#{etapaPrevista.prjEtapaProjetoSelected.id}" width="750" maxPages="5" rows="20">
+				<f:facet name="header">
+					<rich:columnGroup>
+						<rich:column width=""><h:outputText value="#{msg['etapa.table.numero']}" /></rich:column>
+						<c:forEach begin="1" end="12" var="mes">
+							<rich:column width="50">
+								<h:outputText value="#{etapaPrevista.hmLabelMes[mes]}"></h:outputText>
+							</rich:column>
+						</c:forEach>
+						<rich:column width=""><h:outputText value="#{msg['etapa.table.total']}" /></rich:column>
+					</rich:columnGroup>
+				</f:facet>
+	   			<rich:column width="" style="text-align: center"><h:outputLabel value="#{rowKey + 1}" /></rich:column>
+	   			<c:forEach items="#{etapaPrevista.hmCronogramaFisicoList}" var="cron">
+	   				<rich:column width="50">
+	   					<h:inputText value="#{cron[row].valorPrevisto}" style="width: 55px" rendered="#{cron[row].flag eq 'PRJ'}" converter="#{utilAction.doubleConverter}">
+	   						<a:support event="onblur" reRender="txt_total" />
+	   					</h:inputText>
+	   				</rich:column>
+	   			</c:forEach>
+	   			<rich:column width=""><h:outputText id="txt_total" value="#{etapaPrevista.hmTotais[row]}" /></rich:column>
+	   			<t:selectColumnListener bean="#{etapaPrevista}" actionListener="selectEtapa">
+	   				<f:param name="p_id_etapa" value="#{row.id}" />
+	   			</t:selectColumnListener>
+	   		</t:table>
+		</h:panelGrid>
+		<br />
+		
+		<a:outputPanel ajaxRendered="true">
+			<t:toogle initial="last" showLabel="Exibir detalhes da etapa" hideLabel="Ocultar detalhes da etapa">
+				<rich:tabPanel switchType="ajax">
+		   			<rich:tab label="#{msg['etapa.nome']}">
+		   				<h:panelGrid columns="1">
+		   					<t:textArea id="nome" label="etapa.nome" value="#{etapaPrevista.prjEtapaProjetoSelected.nome}" 
+		   					editable="false" width="400" rows="10" />
+		   				</h:panelGrid>
+		   			</rich:tab>
+		   			<rich:tab label="#{msg['etapa.produto']}">
+		   				<h:panelGrid columns="1">
+		   					<t:textArea id="produto" label="etapa.produto" value="#{etapaPrevista.prjEtapaProjetoSelected.textoProduto}" 
+		   					editable="false" width="400" rows="10" />
+		   				</h:panelGrid>
+		   			</rich:tab>
+		   			<rich:tab label="#{msg['etapa.complemento']}">
+		   				<h:panelGrid columns="1">
+		   					<t:textArea id="complemento" label="etapa.complemento" value="#{etapaPrevista.prjEtapaProjetoSelected.descricao}" 
+		   					editable="false" width="400" rows="10" />
+		   				</h:panelGrid>
+		   			</rich:tab>
+		   		</rich:tabPanel>
+			</t:toogle>
+		</a:outputPanel>
+		
+		<br />
+		<t:button id="btSave" bean="#{etapaPrevista}" action="save" value="button.save" width="150" />
+		<t:button id="btCancel" bean="#{etapaPrevista}" action="cancel" value="button.cancel" width="150" immediate="true" />
+	</ui:define> 
+</ui:composition>

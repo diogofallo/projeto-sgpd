@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<!-- 
+*****************************************************************************************
+*		QSD - Quality Software Developement												*
+* 		Build da aplicacao Sgpd															*
+*																						*
+*=======================================================================================*
+*	Criado por: Fabio Mattavelli														*
+*	Data: 06/04/2008																	*
+*																						*
+*	Alterado por:																		*
+*	Data:																				*
+*																						*
+*****************************************************************************************
+-->
+
+<project name="SgpdApplication" default="Deploy" basedir=".">
+
+	<!-- prepara para acessar as variáveis de ambiente -->
+	<property environment="env"/>
+	<property name="jboss.deploy" value="${env.JBOSS_HOME}/server/default/deploy" />
+	<property name="jboss.deploy.lib" value="${jboss.deploy}/lib" />
+	<property name="jboss.deploy.sgpd" value="${jboss.deploy}/sgpd-ear.ear" />
+	
+	<property name="sgpd.dir" value="."/>
+	<property name="sgpd.dir.ejb" value="${sgpd.dir}/../sgpd-ejb"/>
+	<property name="sgpd.dir.war" value="${sgpd.dir}/../sgpd"/>
+	
+	<property name="seam.home" value="${env.SEAM_HOME}" />
+	<property name="seam.home.lib" value="${env.SEAM_HOME}/lib" />
+
+	<!--Set the classpath-->
+	<path id="classpath">
+		<!-- libs do Sgpd --> 
+		<fileset dir="${sgpd.dir}/EarContent/">
+			<include name="**/*.jar"/>
+			<exclude name="**/.svn/**" />
+		</fileset>
+		
+		<!-- libs SEAM -->
+		<fileset dir="${seam.home.lib}">
+			<include name="**/*.jar"/>
+		</fileset>
+
+		<!-- libs J2EE
+		<fileset dir="${jboss.deploy.lib}">
+			<include name="**/*.jar"/>
+		</fileset>-->
+		   
+	</path>	
+
+   	<target name="ValidaVarAmbiente">
+   		<fail unless="env.JBOSS_HOME" message="Variavel de ambiente [JBOSS_HOME] nao setado!"/>
+   		<fail unless="env.SEAM_HOME" message="Variavel de ambiente [SEAM_HOME] nao setado!"/>
+   	</target>
+	
+	<target name="Clean" depends="ValidaVarAmbiente">
+	    <!--Delete output directories-->
+		<delete dir="${jboss.deploy.sgpd}" verbose="false"/>
+	</target>
+	
+	<target name="CleanLocalCompiled" depends="ValidaVarAmbiente">
+	    <!--Delete output directories-->
+		<delete dir="${sgpd.dir.ejb}/build" verbose="false"/>
+	</target>
+	
+	<target name="CleanJBossCompiled" depends="ValidaVarAmbiente">
+	    <!--Delete output directories-->
+		<delete dir="${sgpd.dir.ejb}/build/classes" verbose="false"/>
+	</target>
+
+	<target name="CopyApplicationXML" depends="ValidaVarAmbiente">
+		<!--Copia as jsps para o diretorio public_html do eSoftcomex-->
+	    <copy todir="${jboss.deploy.sgpd}/META-INF" overwrite="yes">
+	    	<fileset file="${sgpd.dir}/EarContent/META-INF/application.xml" />
+		</copy>
+	</target>
+	
+	<target name="Compile" depends="ValidaVarAmbiente">
+		<mkdir dir="${sgpd.dir.ejb}/build/classes" />
+			
+		<!--Compile Java source files-->
+		<javac destdir="${sgpd.dir.ejb}/build/classes" 
+			debug="on" 
+			srcdir="${sgpd.dir.ejb}/ejbModule/"
+			fork="true"
+			deprecation="off"
+			memorymaximumsize="256m">
+						
+			<exclude name="**/.svn/**"/>
+		    
+			<classpath refid="classpath"/>
+		
+		</javac>
+
+	</target>
+	
+	<target name="ReCompile" depends="CleanLocalCompiled,CleanJBossCompiled,Deploy">
+	</target>
+	
+	<target name="Deploy" depends="Compile">
+		<!--Copy files to output directory-->
+		
+		<mkdir dir="${jboss.deploy.sgpd}" />
+		
+		<copy todir="${jboss.deploy.sgpd}">
+			<fileset dir="${sgpd.dir}/EarContent">
+				<exclude name="**/.svn/**"/>
+			</fileset>
+		</copy>		
+		
+		<mkdir dir="${jboss.deploy.sgpd}/sgpd-ejb.jar" />
+		
+		<copy todir="${jboss.deploy.sgpd}/sgpd-ejb.jar">
+			<fileset dir="${sgpd.dir.ejb}/build/classes">
+				<exclude name="**/.svn/**"/>
+			</fileset>
+		</copy>
+		<copy todir="${jboss.deploy.sgpd}/sgpd-ejb.jar/">
+			<fileset dir="${sgpd.dir.ejb}/ejbModule/">
+				<exclude name="**/.svn/**"/>
+				<exclude name="br/**"/>
+			</fileset>
+		</copy>
+		
+		<antcall target="DeployWeb" />
+		
+	</target>
+
+	<target name="DeployWeb">
+		<mkdir dir="${jboss.deploy.sgpd}/sgpd.war" />
+		
+		<copy todir="${jboss.deploy.sgpd}/sgpd.war">
+			<fileset dir="${sgpd.dir.war}/WebContent">
+				<exclude name="**/.svn/**"/>
+				<exclude name="**/.settings/**"/>
+			</fileset>
+		</copy>
+		<copy todir="${jboss.deploy.sgpd}/sgpd.war/WEB-INF/classes">
+			<fileset dir="${sgpd.dir.war}/src">
+				<exclude name="**/.svn/**"/>
+				<exclude name="**/.settings/**"/>
+			</fileset>
+		</copy>
+	</target>
+	
+	<target name="ReDeploy" depends="Deploy,CopyApplicationXML">	
+	</target>
+	
+	<target name="DataSource">
+		<copy todir="${jboss.deploy}">
+			<fileset file="${sgpd.dir}/resources/sgpd-ds.xml" />
+		</copy>
+	</target>
+
+	<target name="FullDeploy" depends="Clean,CleanLocalCompiled,Deploy">
+	</target>
+</project>

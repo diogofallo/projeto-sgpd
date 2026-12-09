@@ -1,0 +1,35 @@
+title=Movimentação Financeira das Contas Contábeis P&D
+
+search.title=Busca Movimentação Financeira das Contas Contábeis P&D
+
+
+table.label.mes_ref=Mês/Rêf
+table.label.ano_ref=Ano/Rêf 
+
+search.button.open=Visualizar
+
+edit.title=Cadastro da Movimentação Financeira das Contas Contábeis P&D
+edit.label.cod_empresa=Código Empresa :
+edit.label.mes_ref=Mês/Rêf :
+edit.label.ano_ref=Ano/Rêf :
+
+edit.label.vlr_rol_mesref=Valor Rol Mês/Ref:
+edit.label.vlr_fndct_mesref=Valor FNDCT Mês/Ref:
+edit.label.vlr_mme_mesref=Valor MME Mês/Ref:
+
+edit.label.vlr_aneel_mesref=Valor ANEEL Mês/Ref:
+edit.label.sld_mesant_mesref=Saldo Mês/Ant ao Mês/Ref:
+edit.label.lanc_aneel_mesref219=Lanç.ANEEL Mês/Ref219:
+
+edit.label.lanc_aneel_mesref316=Lanç.ANEEL Mês/Ref316:
+edit.label.vlr_selic_mesref=Valor SELIC Mês/Ref:
+edit.label.vlr_totped_mesref=Saldo PED Mês/Ref:
+
+edit.label.obs=Obs. Complementar:
+
+edit.button.new=Novo
+edit.button.alter=Editar
+edit.button.save=Salvar
+edit.button.cancel=Cancelar
+edit.button.xml=XML
+

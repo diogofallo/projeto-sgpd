@@ -1,0 +1,39 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.cadastro.ciclo.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body">
+		<h:form enctype="multipart/form-data">
+		    <rich:panel header="#{msg['memoria.title']} #{memoria.tipoMemoria.descricao}">
+		    	
+		    	<h:panelGrid columns="2">
+		    		<t:text id="titulo" label="memoria.label.titulo" value="#{memoria.memoria.titulo}" required="true" editable="#{memoria.editable}" />
+		    		
+		    		<t:combo id="categoria" label="memoria.label.categoria" value="#{memoria.memoria.categoriaMemoria}" editable="#{memoria.editable}" required="true"
+		    		listItems="#{memoria.categoriaMemoriaList}" itemLabel="descricao" />
+		    		
+		    		<t:date id="data" label="memoria.label.data" value="#{memoria.memoria.data}" required="true" editable="#{memoria.editable}" />
+		    		
+					<t:upload label="memoria.label.arquivo" bean="#{memoria.memoria}" data="arquivo" fileName="arquivoTitulo" required="true" 
+					editable="#{memoria.editable and memoria.memoria.id eq null}" renderDownload="#{memoria.memoria.id ne null}" />
+		    	</h:panelGrid>
+		    	<br />
+		    	<t:button id="btSave" bean="#{memoria}" action="save" value="button.save" rendered="#{memoria.editable}" />
+		    	<t:button id="btCancel" bean="#{memoria}" action="cancel" value="button.cancel" immediate="true" />
+		    </rich:panel>
+	    </h:form>
+	</ui:define> 
+</ui:composition>

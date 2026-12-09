@@ -1,0 +1,104 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:rich="http://richfaces.org/rich"
+      xmlns:s="http://jboss.com/products/seam/taglib"
+      xmlns:c="http://java.sun.com/jstl/core"
+      xmlns:a="http://richfaces.org/a4j">
+      
+	<head>    
+	    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	    <title>..:: SGPD ::..</title>
+	    <a:loadScript src="resource:///js/table.js" />
+	    <a:loadScript src="resource:///js/TextField.js" />
+	    <a:loadScript src="resource:///js/NumberMaskField.js" />
+	    <a:loadScript src="resource:///js/CpfField.js" />
+	    <a:loadScript src="resource:///js/CnpjField.js" />
+	    <a:loadScript src="resource:///js/e9.js" />
+	    <a:loadStyle src="resource:///stylesheet/theme.xcss"/>
+	    
+	    <ui:insert name="header"/>
+	</head>
+
+	<body>
+		<f:view locale="#{login.loggedLocale}">
+			<f:loadBundle basename="br.com.mfap.sgpd.menu.resource.menu_labels" var="labelMenu" />
+			<a:loadBundle basename="#{resourceBundle}" var="msg" />
+			<c:if test="#{login.loggedIn}">
+			    <ui:include src="menu.xhtml">
+			        <ui:param name="projectName" value="teste" />
+			    </ui:include>
+			
+				<table border="0" cellpadding="0" cellspacing="2" style="height: 100%; width: 100%;">
+					<tr>
+						<td valign="top" style="width: 200px">
+							<h:form>
+							<ui:include src="menu-left.xhtml" />
+							</h:form>
+						</td>
+						<td style="vertical-align: top; padding-left: 10px">
+							<span class="titulo_sombra3" style=""><ui:insert name="label"/></span>
+							<span class="titulo_sombra2" style="position: absolute; left: 216px"><ui:insert name="label"/></span>
+							<span class="titulo_sombra1" style="position: absolute; left: 218px"><ui:insert name="label"/></span>
+							
+							<rich:separator height="3"></rich:separator>
+							<br/>
+							<div>
+								<a:outputPanel ajaxRendered="true">
+									<rich:messages globalOnly="true" styleClass="message" errorClass="error_message" warnClass="warn_message">
+										<f:facet name="infoMarker">
+											<h:graphicImage value="/img/info.png" />
+										</f:facet>
+										<f:facet name="errorMarker">
+											<h:graphicImage value="/img/error.gif" />
+										</f:facet>
+									</rich:messages>
+								</a:outputPanel>
+								<ui:insert name="body"/>
+							</div>
+						</td>
+					</tr>
+				</table>
+			
+				<div class="footer">
+					<table style="float: right" border="0">
+						<tr>
+							<td style="text-align: right">
+								Powered by MFAP - Consultoria em Engenharia e TI<br/>
+								Todos os direitos reservados - 2007©<br/>
+								Site: <a href="http://www.mfap.com.br">http://www.mfap.com.br</a><br/>
+								Email: <a href="mailto:informatica@mfap.com.br">informatica@mfap.com.br</a>
+							</td>
+							<td style="text-align: right">
+								<h:graphicImage value="/img/logo_mfap.gif"></h:graphicImage>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</c:if>
+			<c:if test="#{not login.loggedIn}">
+				<rich:modalPanel id="modalPanNoSession">
+					<f:facet name="header"><h:outputText value="Sessao Expirada" /></f:facet>
+					<h:panelGrid columns="1">
+						<h:outputText value="Atencao: Sua sessao expirou"></h:outputText>
+						<h:outputText value="E preciso efetuar o login novamente"></h:outputText>
+					</h:panelGrid>
+					
+					<br /><br />
+					<h:form>
+						<h:commandButton value="Login" action="login" style="width: 200px;" 
+						styleClass="button_normal" onmouseover="this.className='button_over'" 
+						onmouseout="this.className='button_normal'"/>
+					</h:form>
+				</rich:modalPanel>
+				
+				<script>
+					Richfaces.showModalPanel('modalPanNoSession', {top: '100px', left: '200px', height: '130px', width: '240px'});
+				</script>
+			</c:if>
+		</f:view>
+	</body>
+</html>

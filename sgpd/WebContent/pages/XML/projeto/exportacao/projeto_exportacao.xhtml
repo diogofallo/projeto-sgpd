@@ -1,0 +1,70 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.prj.download.resource.labels" />
+	
+	<ui:define name="label">
+		#{prj.ativo.nome} - #{msg['title']}
+	</ui:define>
+	<ui:define name="body">
+	    <f:loadBundle basename="br.com.mfap.sgpd.prj.ativo.resource.labels" var="labels" />
+		<h:form id="formexportacao" enctype="multipart/form-data">
+			<c:if test="#{prj.ativo.id ne null}">
+				<rich:panel header="#{msg['download.title']}"> 				
+
+                    <t:button id="btProjetoGeral" 
+                              bean="#{ProjetoExportacaoBean}" 
+                              action="exporta_projeto_geral" 
+                              value="#{msg['exportacao.geral']}" width="200" />
+                    <br/>
+                    <t:button id="btProjetoInicioExecucao" 
+                              bean="#{ProjetoExportacaoBean}" 
+                              action="exporta_projeto_inicioexecucao" 
+                              value="#{msg['exportacao.inicioexecucao']}" width="200"  />
+                    <br/>
+                    <t:button id="btProjetoInteresse" 
+                              bean="#{ProjetoExportacaoBean}" 
+                              action="exporta_projeto_interesse" 
+                              value="#{msg['exportacao.interesse']}" width="200"  />
+                    <br/>
+                    <t:button id="btProjetoPrazoProrrogacao" 
+                              bean="#{ProjetoExportacaoBean}" 
+                              action="exporta_projeto_prazoprorrogacao" width="200"  
+                              value="#{msg['exportacao.prorrogacao']}" />
+                    <br/>
+                    <t:button id="btMovimentacaoFinanceira" 
+                              bean="#{ProjetoExportacaoBean}" 
+                              action="exporta_movimentacao_financeira" width="200"  
+                              value="#{msg['exportacao.movfinanceira']}" />
+                    <br/>
+                    <br/>   
+					<t:button id="selecionaProjeto" 
+					          bean="#{prj.ativoAction}" 
+					          action="menuPage" 
+					          value="#{labels['projeto.selecionar']}" width="200" 
+					          ajax="true" />
+		    		<br/>
+
+		    	</rich:panel>
+		    </c:if>
+			<c:if test="#{prj.ativo.id eq null}">
+				<h:panelGrid columns="1">
+					<h:outputText value="#{labels['projeto.naoselecionado']}" style="font-size: 18px" />
+		    	</h:panelGrid>
+				<t:separator />
+				<t:button id="selecionaProjeto" bean="#{prj.ativoAction}" action="menuPage" value="#{labels['projeto.selecionar']}" width="200"
+		    			ajax="true" />
+			</c:if>		    
+		</h:form>
+	</ui:define> 
+</ui:composition>

@@ -1,0 +1,41 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+                
+	<ui:define name="body">
+		<f:loadBundle basename="br.com.mfap.sgpd.prj.ativo.resource.labels" var="labels" />
+		<h:form id="formprojetoativo" enctype="multipart/form-data">	
+			
+			<c:if test="#{prj.ativo.id ne null}">
+				<rich:panel header="#{panelHeader}" style="margin-top: 5px">
+				    <!--
+				    <h:panelGrid columns="2">
+				    	<t:text id="projetoAtivo" label="#{labels['search.label.nome']}" value="#{prj.ativo.nome}" width="250" editable="false"/>
+				    	<t:text id="projetoAtivoNome" label="#{labels['search.label.titulo']}" value="#{prj.ativo.titulo}" width="250" editable="false"/>
+				    </h:panelGrid>				    
+				    <t:separator /> -->
+				    
+				    <ui:insert name="body_projeto"/>
+				    				    
+				</rich:panel>
+			</c:if>
+			<c:if test="#{prj.ativo.id eq null}">
+				<h:panelGrid columns="1">
+					<h:outputText value="#{labels['projeto.naoselecionado']}" style="font-size: 18px" />
+		    	</h:panelGrid>
+				<t:separator />
+				<t:button id="selecionaProjeto" bean="#{prj.ativoAction}" action="menuPage" value="#{labels['projeto.selecionar']}" width="200"
+		    			ajax="true" />
+			</c:if>
+		</h:form>
+	</ui:define>
+</ui:composition>	            

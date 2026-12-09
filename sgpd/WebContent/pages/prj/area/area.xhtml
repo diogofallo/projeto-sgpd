@@ -1,0 +1,45 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template_prjAtivo.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.prj.area.resource.labels" />
+	<ui:param name="panelHeader" value="#{msg['area.title']}" />
+	
+	<ui:define name="label">
+		#{prj.ativo.nome} - #{msg['title']}
+	</ui:define>
+	<ui:define name="body_projeto">
+   			<t:text id="desc" label="area.descricao.label" editable="false" />
+   			
+   			<h:panelGrid columns="2" width="100%">	
+   				<rich:tree switchType="ajax" stateAdvisor="#{utilAction.openedTreeStateAdvisor}">
+   					<rich:recursiveTreeNodesAdaptor roots="#{prj.areaAction.roots}" var="item" nodes="#{item.areaFilhosList}"
+   					includedNode="#{prj.areaAction.hmExiste[item.id]}" includedRoot="#{prj.areaAction.hmExiste[item.id]}">
+   						<rich:treeNode iconLeaf="/img/led_#{(prj.areaAction.hmPredominante[item.id] eq true ? 'green' : 'blue')}_16.png">
+   							<h:outputText value="#{item.descricao}"  />
+   						</rich:treeNode>
+   					</rich:recursiveTreeNodesAdaptor>
+   				</rich:tree>
+   				
+   				<rich:panel style="float: right;">
+	    			<f:facet name="header">#{msg['area.legenda.title']}</f:facet>
+	    			<h:panelGrid columns="2">
+	    				<h:graphicImage value="/img/led_blue_16.png" />
+	    				<h:outputText style="margin-left: 5px" value="#{msg['area.legenda.nao_predominante']}" />
+	    				
+	    				<h:graphicImage value="/img/led_green_16.png" />
+	    				<h:outputText style="margin-left: 5px" value="#{msg['area.legenda.predominante']}" />
+	    			</h:panelGrid>
+	    		</rich:panel>
+   			</h:panelGrid>
+	</ui:define> 
+</ui:composition>

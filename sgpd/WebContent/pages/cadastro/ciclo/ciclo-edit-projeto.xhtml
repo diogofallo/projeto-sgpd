@@ -1,0 +1,150 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags">
+        
+        <rich:tabPanel>
+        	<rich:tab label="#{msg['edit.tab.proj.proposta']}">
+        		<table cellpadding="2">
+        			<tr>
+        				<td></td>
+        				<td style="text-align: center"><h:outputText styleClass="desc_head" value="Internas" /></td>
+        				<td style="text-align: center"><h:outputText styleClass="desc_head" value="Externas" /></td>
+        				<td style="text-align: center"><h:outputText styleClass="desc_head" value="Total" /></td>
+        			</tr>
+        			<tr>
+        				<td><h:outputLabel value="Recebidas" /></td>
+        				<td><h:inputText id="txt_1_1" style="width: 50px" value="#{cicloSelected.cicloSubmissao.propostaRecebidaInterna}"/></td>
+        				<td><h:inputText id="txt_1_2" style="width: 50px" value="#{cicloSelected.cicloSubmissao.propostaRecebidaExterna}"/></td>
+        				<td><h:inputText id="txt_1_3" style="width: 50px" readonly="true" /></td>
+        			</tr>
+        			<tr>
+        				<td><h:outputLabel value="Aprovadas pela Empresa" /></td>
+        				<td><h:inputText id="txt_2_1" style="width: 50px" value="#{cicloSelected.cicloSubmissao.propostaAprovadaInterna}"/></td>
+        				<td><h:inputText id="txt_2_2" style="width: 50px" value="#{cicloSelected.cicloSubmissao.propostaAprovadaExterna}"/></td>
+        				<td><h:inputText id="txt_2_3" style="width: 50px" readonly="true" /></td>
+        			</tr>
+        		</table>
+        	</rich:tab>
+        	<rich:tab label="#{msg['edit.tab.proj.submissao_1']}">
+        		<table cellpadding="2">
+        			<tr>
+        				<td></td>
+        				<td style="text-align: center"><h:outputText styleClass="desc_head" value="Novos" /></td>
+        				<td style="text-align: center"><h:outputText styleClass="desc_head" value="Em Andamento" /></td>
+        				<td style="text-align: center"><h:outputText styleClass="desc_head" value="Total" /></td>
+        			</tr>
+        			<tr>
+        				<td><h:outputLabel value="Enviados" /></td>
+        				<td style="text-align: center"><h:inputText id="txt_3_1" style="width: 50px" value="#{cicloSelected.cicloSubmissao.submissao1EnviadosNovos}" /></td>
+        				<td style="text-align: center"><h:inputText id="txt_3_2" style="width: 50px" value="#{cicloSelected.cicloSubmissao.submissao1EnviadosAnda}" /></td>
+        				<td style="text-align: center"><h:inputText id="txt_3_3" style="width: 50px" readonly="true" /></td>
+        			</tr>
+        			<tr>
+        				<td><h:outputLabel value="Aprovados" /></td>
+        				<td style="text-align: center"><h:inputText id="txt_4_1" style="width: 50px" value="#{cicloSelected.cicloSubmissao.submissao1AprovadosNovos}" /></td>
+        				<td style="text-align: center"><h:inputText id="txt_4_2" style="width: 50px" value="#{cicloSelected.cicloSubmissao.submissao1AprovadosAnda}" /></td>
+        				<td style="text-align: center"><h:inputText id="txt_4_3" style="width: 50px" readonly="true" /></td>
+        			</tr>
+        			<tr>
+        				<td><h:outputLabel value="Reprovados" /></td>
+        				<td style="text-align: center"><h:inputText id="txt_5_1" style="width: 50px" value="#{cicloSelected.cicloSubmissao.submissao1ReprovadosNovos}" /></td>
+        				<td style="text-align: center"><h:inputText id="txt_5_2" style="width: 50px" value="#{cicloSelected.cicloSubmissao.submissao1ReprovadosAnda}" /></td>
+        				<td style="text-align: center"><h:inputText id="txt_5_3" style="width: 50px" readonly="true" /></td>
+        			</tr>
+        			<tr>
+        				<td><h:outputLabel value="Revisao Solicitada" /></td>
+        				<td style="text-align: center"><h:inputText id="txt_6_1" style="width: 50px" value="#{cicloSelected.cicloSubmissao.submissao1RevisaoNovos}" /></td>
+        				<td style="text-align: center"><h:inputText id="txt_6_2" style="width: 50px" value="#{cicloSelected.cicloSubmissao.submissao1RevisaoAnda}" /></td>
+        				<td style="text-align: center"><h:inputText id="txt_6_3" style="width: 50px" readonly="true" /></td>
+        			</tr>
+        		</table>
+        	</rich:tab>
+        	<rich:tab label="#{msg['edit.tab.proj.submissao_2']}">
+        		<table cellpadding="2">
+        			<tr>
+        				<td></td>
+        				<td style="text-align: center"><h:outputText styleClass="desc_head" value="Novos" /></td>
+        				<td style="text-align: center"><h:outputText styleClass="desc_head" value="Em Andamento" /></td>
+        				<td style="text-align: center"><h:outputText styleClass="desc_head" value="Total" /></td>
+        			</tr>
+        			<tr>
+        				<td><h:outputLabel value="Enviados" /></td>
+        				<td style="text-align: center"><h:inputText id="txt_7_1" style="width: 50px" value="#{cicloSelected.cicloSubmissao.submissao2EnviadosNovos}" /></td>
+        				<td style="text-align: center"><h:inputText id="txt_7_2" style="width: 50px" value="#{cicloSelected.cicloSubmissao.submissao2EnviadosAnda}" /></td>
+        				<td style="text-align: center"><h:inputText id="txt_7_3" style="width: 50px" readonly="true" /></td>
+        			</tr>
+        			<tr>
+        				<td><h:outputLabel value="Aprovados" /></td>
+        				<td style="text-align: center"><h:inputText id="txt_8_1" style="width: 50px" value="#{cicloSelected.cicloSubmissao.submissao2AprovadosNovos}" /></td>
+        				<td style="text-align: center"><h:inputText id="txt_8_2" style="width: 50px" value="#{cicloSelected.cicloSubmissao.submissao2AprovadosAnda}" /></td>
+        				<td style="text-align: center"><h:inputText id="txt_8_3" style="width: 50px" readonly="true" /></td>
+        			</tr>
+        			<tr>
+        				<td><h:outputLabel value="Reprovados" /></td>
+        				<td style="text-align: center"><h:inputText id="txt_9_1" style="width: 50px" value="#{cicloSelected.cicloSubmissao.submissao2ReprovadosNovos}" /></td>
+        				<td style="text-align: center"><h:inputText id="txt_9_2" style="width: 50px" value="#{cicloSelected.cicloSubmissao.submissao2ReprovadosAnda}" /></td>
+        				<td style="text-align: center"><h:inputText id="txt_9_3" style="width: 50px" readonly="true" /></td>
+        			</tr>
+        		</table>
+        	</rich:tab>
+        	<rich:tab label="#{msg['edit.tab.proj.execucao']}">
+        		<table cellpadding="2">
+        			<tr>
+        				<td></td>
+        				<td style="text-align: center"><h:outputText styleClass="desc_head" value="Novos" /></td>
+        				<td style="text-align: center"><h:outputText styleClass="desc_head" value="Em Andamento" /></td>
+        				<td style="text-align: center"><h:outputText styleClass="desc_head" value="Total" /></td>
+        			</tr>
+        			<tr>
+        				<td><h:outputLabel value="Projetos" /></td>
+        				<td style="text-align: center"><h:inputText id="txt_10_1" style="width: 50px" value="#{cicloSelected.cicloSubmissao.execucaoProjetosNovos}" /></td>
+        				<td style="text-align: center"><h:inputText id="txt_10_2" style="width: 50px" value="#{cicloSelected.cicloSubmissao.execucaoProjetosAnda}" /></td>
+        				<td style="text-align: center"><h:inputText id="txt_10_3" style="width: 50px" readonly="true" /></td>
+        			</tr>
+        		</table>
+        	</rich:tab>
+        </rich:tabPanel>
+        
+        <script type="text/javascript">
+//<![CDATA[
+			var x = 10;
+        	for(var i=1; i<=x; i++) {
+        		for(var j=1; j<=3; j++) {
+        			var obj = document.getElementById("form:txt_" + i + "_" + j);
+        			if(obj) {
+        				new NumberMaskField("form:txt_" + i + "_" + j, 'wwww', '^(\\w\\w\\w\\w)$');
+        				obj.onblur = function() { somaProjeto(); }
+        			}
+        		}
+        	}
+        	
+    		function somaProjeto() {
+    			for(var i=1; i<=x; i++) {
+    				var total = 0;
+	        		for(var j=1; j<=2; j++) {
+	        			var obj = document.getElementById("form:txt_" + i + "_" + j);
+	        			if(obj) {
+		        			var n = parseInt(obj.value, 10);
+		        			if(isNaN(n)) {
+		        				obj.value = 0;
+		        				n = 0;
+		        			}
+		        			total += n;
+		        		}
+	        		}
+	        		var objTotal = document.getElementById("form:txt_" + i + "_3");
+	        		if(objTotal) {
+	        			objTotal.value = total;
+	        		}
+	        	}
+    		}
+    		
+    		somaProjeto();
+//]]>
+     	</script>
+</ui:composition>

@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:a="http://richfaces.org/a4j"
+	xmlns:c="http://java.sun.com/jstl/core"
+	xmlns:t="http://www.mfap.com.br/tags" template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle"
+		value="br.com.mfap.sgpd.xml.projeto.prorrogacao.resource.labels" />
+
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}" />
+	</ui:define>
+	<ui:define name="body">
+		<h:form id="frm1"> 
+			<f:view beforePhaseListener="#{PdProjetoProrrogacaoBean.inicializa}">
+				<rich:panel id="tabela" header="#{msg['search.title0']}">
+					<h:panelGrid columns="2">
+						<h:outputLabel value="#{msg['search.label.projeto']}"/>
+						<h:selectOneMenu value="#{PdProjetoProrrogacaoBean.idProjeto}" style="width:200px">
+							<f:selectItems value="#{PdProjetoProrrogacaoBean.resultListProjetos}" />
+						</h:selectOneMenu>
+		    		</h:panelGrid>
+		    		<br />
+		    		<t:button id="btPesquisa" bean="#{PdProjetoProrrogacaoBean}" action="findDuracao" value="search.button.search" width="120"
+		    			ajax="true" reRender="tabSelecao, pan"/>
+		    		<t:separator />
+		    		
+		    		<t:editToolBar id="pan" bean="#{PdProjetoProrrogacaoBean}" selected="#{PdProjetoProrrogacaoBean.camposList}"  
+					   actionNew="add" actionEdit="edit" actionView="view" actionDelete="delete"/>
+					
+						<t:table id="tabSelecao" value="#{PdProjetoProrrogacaoBean.resultListDuracao}" compareId="#{PdProjetoProrrogacaoBean.camposList.id}" maxPages="4" rows="4" width="500">
+							<f:facet name="header">
+								<rich:columnGroup>
+									<rich:column width="120"><h:outputText value="#{msg['table.column.data']}" /></rich:column>
+									<rich:column width="120"><h:outputText value="#{msg['table.column.duracao']}" /></rich:column>
+								</rich:columnGroup>
+							</f:facet>
+						
+							<rich:column width="120" style="text-align: center">
+    							<h:outputText value="#{row.dataCad}" styleClass="date_text">
+    								<f:convertDateTime pattern="dd/MM/yyyy"/>
+    							</h:outputText>
+    						</rich:column>
+							<rich:column width="120"><h:outputText styleClass="date_text" value="#{row.duracao}" /></rich:column>
+													
+							<t:selectColumn bean="#{PdProjetoProrrogacaoBean}" action="select" reRender="pan" />
+							<a:support id="support" event="onRowClick" reRender="frm1">
+								<f:setPropertyActionListener target="#{PdProjetoProrrogacaoBean.camposList}" value="#{row}" />
+								<f:setPropertyActionListener target="#{PdProjetoProrrogacaoBean.editable}" value="#{row ne null}"/>
+							</a:support>
+						
+						</t:table>	
+		    	</rich:panel>
+		    </f:view>
+	    </h:form>
+	    			
+	</ui:define>
+</ui:composition>
+

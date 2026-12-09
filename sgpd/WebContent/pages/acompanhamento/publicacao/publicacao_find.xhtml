@@ -1,0 +1,58 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"                
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template_prjAtivo.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.acompanhamento.publicacao.resource.labels" />
+	<ui:param name="panelHeader" value="#{msg['edit.title']}" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body_projeto">
+		<h:panelGrid columns="2">
+			<t:text id="t_ano" label="label.ano" value="#{publicacao.cicloProjeto.ciclo.sigla}" editable="false" />
+			<t:text id="t_mes" label="label.mes" value="#{publicacao.mesSelected.label}" editable="false" />
+		</h:panelGrid>
+		<t:separator />
+
+		<t:editToolBar id="pan" bean="#{publicacao}" selected="#{publicacaoSelected}"
+		actionNew="add" actionDelete="delete" actionView="view" actionEdit="edit" />
+		 	  
+		<t:table id="tabSelecao" value="#{publicacaoResultList}" compareId="#{publicacaoSelected.id}" maxPages="5" rows="5">
+			<f:facet name="header">
+				<rich:columnGroup>
+					<t:column width="20" value="" />
+					<rich:column width="100"><h:outputText value="#{msg['label.origem']}" /></rich:column>
+					<rich:column width="150"><h:outputText value="#{msg['label.evento']}" /></rich:column>
+					<rich:column width="100"><h:outputText value="#{msg['label.local']}" /></rich:column>
+					<rich:column width="150"><h:outputText value="#{msg['label.artigo']}" /></rich:column>
+					<rich:column width="100"><h:outputText value="#{msg['label.autor']}" /></rich:column>
+				</rich:columnGroup>
+			</f:facet>
+			<rich:column width="20">
+				<h:commandLink action="acomp-arquivos-find" actionListener="#{arquivo.actionSelect}" style="border: 0px" rendered="#{row.id ne null}">
+					<h:graphicImage value="/img/files.png" style="border: 0px" />
+					<f:param name="p_origem" value="PUBLICACAO" />
+					<f:param name="p_id_origem" value="#{row.id}" />
+					<f:param name="p_view_id" value="acomp-publicacao-find" />
+				</h:commandLink>
+			</rich:column>
+			<rich:column width="100"><h:outputText value="#{row.origem}" /></rich:column>
+			<rich:column width="150"><h:outputText value="#{row.evento}" /></rich:column>
+			<rich:column width="100"><h:outputText value="#{row.local}" /></rich:column>
+			<rich:column width="150"><h:outputText value="#{row.artigo}" /></rich:column>
+			<rich:column width="100"><h:outputText value="#{row.autor}" /></rich:column>
+			
+			<t:selectColumn bean="#{publicacao}" action="select" reRender="pan" />
+		</t:table>
+	</ui:define>
+</ui:composition>

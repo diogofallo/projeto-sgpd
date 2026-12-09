@@ -1,0 +1,140 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags">		
+		
+		<t:toogle>
+			<t:table id="tabEntidades" value="#{recursoFisico.custeadoraList}" width="740" maxPages="5" rows="20" selectable="false">
+				<f:facet name="header">
+					<rich:columnGroup>
+						<t:column width="100" value="#{msg['tab_entidade.sigla']}" />
+						<t:column width="100" value="#{msg['tab_entidade.custeadora']}" />
+						<t:column width="100" value="#{msg['tab_entidade.distribuicao']}" />
+						<c:forEach begin="1" end="12" var="mes">
+							<rich:column width="50">
+								<h:outputText value="#{recursoFisico.hmLabelMes[mes]}"></h:outputText>
+							</rich:column>
+						</c:forEach>
+					</rich:columnGroup>
+				</f:facet>
+				<rich:column width="100">
+					<h:outputText value="#{row.projetoEntidade.entidade.sigla}" />
+					<f:facet name="footer"><h:outputText value="" /></f:facet>
+				</rich:column>
+				<rich:column width="100">
+					<h:selectBooleanCheckbox value="#{row.BCusteadora}" disabled="#{not recursoFisico.editable}">
+						<a:support event="onchange" reRender="txtValorCust, txtTotalCust" />
+					</h:selectBooleanCheckbox>
+					<f:facet name="footer"><h:outputText value="" /></f:facet>
+				</rich:column>
+				<rich:column width="100">
+					<h:panelGrid id="txtValorCust" columns="1" cellpadding="0" cellspacing="0">
+						<h:inputText value="#{row.valor}" rendered="#{row.BCusteadora and recursoFisico.editable}" converter="#{utilAction.doubleConverter}">
+							<a:support event="onchange" reRender="txtValorCust, txtTotalCust" />
+						</h:inputText>
+						<h:outputText value="#{row.valor}" rendered="#{row.BCusteadora and not recursoFisico.editable}" converter="#{utilAction.doubleConverter}">
+							<f:convertNumber type="currency" />
+						</h:outputText>
+					</h:panelGrid>
+					<f:facet name="footer">
+						<h:outputText id="txtTotalCust" style="white-space: nowrap;" value="#{recursoFisico.totalSelectedByCiclo}">
+							<f:convertNumber type="currency"/>
+						</h:outputText>
+					</f:facet>
+				</rich:column>
+				<c:forEach items="#{recursoFisico.hmValorEntidadeMesList}" var="hm" varStatus="k">
+					<rich:column width="50">
+						<a:outputPanel ajaxRendered="true">
+							<h:outputText id="txtTotalMesCust#{k.index}" style="white-space: nowrap" value="#{hm[row.projetoEntidade]}" rendered="#{hm[row.projetoEntidade] > 0}">
+								<f:convertNumber type="currency" />
+							</h:outputText>
+						</a:outputPanel>
+						<f:facet name="footer">
+							<a:outputPanel ajaxRendered="true">
+								<h:outputText style="white-space: nowrap" value="#{recursoFisico.hmTotalMesCusteadora[k.index]}">
+									<f:convertNumber type="currency" />
+								</h:outputText>
+							</a:outputPanel>
+						</f:facet>
+					</rich:column>
+				</c:forEach>
+			</t:table>
+		</t:toogle>
+		
+		<br /><br />
+		<t:toogle showLabel="#{msg['tab_entidade_dist.title.show']}" hideLabel="#{msg['tab_entidade_dist.title.hide']}" ignoreTestLabel="true">
+			<t:table id="tabEntidadesDist" value="#{recursoFisico.distribuicaoList}" width="740" maxPages="5" rows="20" selectable="false">
+				<f:facet name="header">
+					<rich:columnGroup>
+						<t:column width="100" value="#{msg['tab_entidade.sigla']}" />
+						<t:column width="100" value="#{msg['tab_entidade.adiquirinte']}" />
+						<t:column width="100" value="#{msg['tab_entidade.distribuido']}" />
+						<t:column width="100" value="#{msg['tab_entidade.classe_contabil']}" />
+						<c:forEach begin="1" end="12" var="mes">
+							<rich:column width="50">
+								<h:outputText value="#{recursoFisico.hmLabelMes[mes]}"></h:outputText>
+							</rich:column>
+						</c:forEach>
+					</rich:columnGroup>
+				</f:facet>
+				<rich:column width="100">
+					<h:outputText value="#{row.projetoEntidade.entidade.sigla}" />
+					<f:facet name="footer"><h:outputText value="" /></f:facet>
+				</rich:column>
+				<rich:column width="100">
+					<h:selectBooleanCheckbox value="#{row.BAdquirinte}" disabled="#{not recursoFisico.editable}">
+						<a:support event="onchange" reRender="txt_valor, txt_valor_total, pan_combo" />
+					</h:selectBooleanCheckbox>
+					<f:facet name="footer"><h:outputText value="" /></f:facet>
+				</rich:column>
+				<rich:column width="100">
+					<h:panelGrid id="txt_valor" columns="1" cellpadding="0" cellspacing="0">
+						<h:inputText value="#{row.valor}" rendered="#{row.BAdquirinte and recursoFisico.editable}" converter="#{utilAction.doubleConverter}">
+							<a:support event="onchange" reRender="txt_valor, txt_valor_total, pan_combo" />
+						</h:inputText>
+						<h:outputText value="#{row.valor}" rendered="#{row.BAdquirinte and not recursoFisico.editable}" converter="#{utilAction.doubleConverter}">
+							<f:convertNumber type="currency" />
+						</h:outputText>
+					</h:panelGrid>
+					<f:facet name="footer">
+						<h:outputText style="white-space: nowrap;" id="txt_valor_total" value="#{recursoFisico.totalDistribuido}">
+							<f:convertNumber type="currency" />
+						</h:outputText>
+					</f:facet>
+				</rich:column>
+				<rich:column width="100">
+					<h:panelGrid id="pan_combo" columns="1" cellpadding="0" cellspacing="0">
+						<h:panelGrid columns="1" cellpadding="0" cellspacing="0" rendered="#{row.BAdquirinte}" style="width: 100%">
+							<t:combo id="cpClasseContabil" renderLabel="false" value="#{row.classeContabil}"  
+							         itemLabel="numero" width="100" renderBlankItem="false" editable="#{recursoFisico.editable}">
+								<f:selectItem itemLabel="" itemValue="#{null}" />
+								<f:selectItems value="#{recursoFisico.classeContabilAplicacaoList[row.projetoEntidade.proponente]}" />
+							</t:combo>
+						</h:panelGrid>
+					</h:panelGrid>					
+					<f:facet name="footer"><h:outputText value="" /></f:facet>
+				</rich:column>
+				<c:forEach items="#{recursoFisico.hmValorDistribuidoMesList}" var="hm" varStatus="k">
+					<rich:column width="50">
+						<a:outputPanel ajaxRendered="true">
+							<h:outputText style="white-space: nowrap" value="#{hm[row.projetoEntidade]}" rendered="#{hm[row.projetoEntidade] > 0}">
+								<f:convertNumber type="currency" />
+							</h:outputText>
+						</a:outputPanel>
+						<f:facet name="footer">
+							<a:outputPanel ajaxRendered="true">
+								<h:outputText style="white-space: nowrap" value="#{recursoFisico.hmTotalMesAdquirinte[k.index]}">
+									<f:convertNumber type="currency" />
+								</h:outputText>
+							</a:outputPanel>
+						</f:facet>
+					</rich:column>
+				</c:forEach>
+			</t:table>
+		</t:toogle>
+</ui:composition>

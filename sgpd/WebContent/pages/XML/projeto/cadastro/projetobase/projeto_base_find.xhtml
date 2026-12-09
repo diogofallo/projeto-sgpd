@@ -1,0 +1,101 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:s="http://jboss.com/products/seam/taglib"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:a="http://richfaces.org/a4j"
+	xmlns:t="http://www.mfap.com.br/tags" template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle"
+		value="br.com.mfap.sgpd.prj.ativo.resource.labels" />
+
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}" />
+	</ui:define>
+	<ui:define name="body">
+		<f:loadBundle basename="messages" var="toolLabel" />
+		<h:form>
+			<rich:panel header="#{msg['search.title']}">
+
+				<h:panelGrid columns="2">
+					<t:text id="searchNome" label="search.label.nome"
+						value="#{prj.ativoAction.hmFilter['nome']}" />
+					<t:text id="searchTitulo" label="search.label.titulo"
+						value="#{prj.ativoAction.hmFilter['titulo']}" width="500" />
+				</h:panelGrid>
+				<br />
+				<t:button id="find" bean="#{prj.ativoAction}" action="find"
+					value="search.button.search" width="150" ajax="true"
+					reRender="tabSelecao, btSet" />
+
+				<t:separator />
+				<t:editToolBar id="pan" actionNew="add" actionDelete="delete"
+					actionView="view" actionEdit="edit" bean="#{prj}"/>
+					
+				<t:table id="tabSelecao" value="#{prj.ativoAction_projetoList}"
+					compareId="#{prj.ativoAction_projetoSelected.id}" maxPages="5"
+					rows="5">
+					<f:facet name="header">
+						<rich:columnGroup>
+							<rich:column width="150">
+								<h:outputText value="#{msg['search.table.column.nome']}" />
+							</rich:column>
+							<rich:column width="550">
+								<h:outputText value="#{msg['search.table.column.titulo']}" />
+							</rich:column>
+						</rich:columnGroup>
+					</f:facet>
+					<rich:column width="150">
+						<h:outputText value="#{row.nome}" />
+					</rich:column>
+					<rich:column width="550">
+						<h:outputText value="#{row.titulo}" />
+					</rich:column>
+					<t:selectColumn bean="#{prj.ativoAction}" action="select"
+						reRender="btSet, btRem, btEdit" />
+				</t:table>
+
+				<br />
+
+				<t:button id="btSet" bean="#{prj.ativoAction}" action="active"
+					value="search.button.set_active" width="200"
+					disabled="#{prj.ativoAction_projetoSelected == null or prj.ativoAction_projetoSelected.id == null}" />
+
+				<script>var deletar=false;</script>
+
+				<t:button id="btRem" bean="#{prj.ativoAction}" action="remove"
+					value="search.button.remove" width="200"
+					onclick="if(! deletar) { showModalPanel('panDelete'); } return deletar;"
+					disabled="#{prj.ativoAction_projetoSelected == null or prj.ativoAction_projetoSelected.id == null}" />
+
+				<t:button id="btEdit" bean="#{prj.ativoAction}" action="editName"
+					value="search.button.edit_name" width="200"
+					disabled="#{prj.ativoAction_projetoSelected == null or prj.ativoAction_projetoSelected.id == null}" />
+
+				<rich:modalPanel id="panDelete">
+					<f:facet name="header">
+						<h:outputText
+							value="#{toolLabel['mfap.toolBar.delete_message_header']}" />
+					</f:facet>
+					<f:facet name="controls">
+						<h:graphicImage value="/img/close_16.png" style="cursor:pointer"
+							onclick="hideModalPanel('panDelete')" />
+					</f:facet>
+					<h:outputText value="#{toolLabel['mfap.toolBar.delete_message']}" />
+
+					<br />
+					<br />
+					<h:panelGrid columns="2">
+						<t:button id="btD1" value="Confirmar"
+							onclick="deletar = true; findObject('btRem').click(); return false;" />
+						<t:button id="btD2" value="Cancelar"
+							onclick="hideModalPanel('panDelete'); return false;" />
+					</h:panelGrid>
+				</rich:modalPanel>
+			</rich:panel>
+		</h:form>
+	</ui:define>
+</ui:composition>

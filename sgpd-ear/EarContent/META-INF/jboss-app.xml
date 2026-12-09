@@ -1,0 +1,5 @@
+<jboss-app>
+   <loader-repository> 
+      seam.jboss.org:loader=sgpd-ear.ear
+   </loader-repository> 
+</jboss-app> 

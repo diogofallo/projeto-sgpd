@@ -1,0 +1,13 @@
+#Mon Apr 20 17:52:22 GMT-03:00 2009
+DEBUG.consoleOpenOnErr=false
+org.eclipse.debug.ui.PREF_LAUNCH_PERSPECTIVES=<?xml version\="1.0" encoding\="UTF-8" standalone\="no"?>\r\n<launchPerspectives/>\r\n
+DEBUG.consoleOpenOnOut=false
+pref_state_memento.org.eclipse.debug.ui.VariableView=<?xml version\="1.0" encoding\="UTF-8"?>\r\n<VariablesViewMemento org.eclipse.debug.ui.SASH_DETAILS_PART\="314" org.eclipse.debug.ui.SASH_VIEW_PART\="681">\r\n<COLUMN_SIZES IMemento.internal.id\="org.eclipse.debug.ui.VARIALBE_COLUMN_PRESENTATION.COL_VAR_NAME" SIZE\="150"/>\r\n<COLUMN_SIZES IMemento.internal.id\="org.eclipse.debug.ui.VARIALBE_COLUMN_PRESENTATION.COL_VAR_VALUE" SIZE\="713"/>\r\n</VariablesViewMemento>
+Console.highWaterMark=208000
+Console.lowWaterMark=200000
+pref_state_memento.org.eclipse.debug.ui.ExpressionView=<?xml version\="1.0" encoding\="UTF-8"?>\r\n<VariablesViewMemento org.eclipse.debug.ui.SASH_DETAILS_PART\="323" org.eclipse.debug.ui.SASH_VIEW_PART\="676"/>
+preferredDetailPanes=DefaultDetailPane\:DefaultDetailPane|
+org.eclipse.debug.ui.switch_perspective_on_suspend=never
+eclipse.preferences.version=1
+org.eclipse.debug.uiinspectPopupSashWeights=540\:459
+org.eclipse.debug.ui.user_view_bindings=<?xml version\="1.0" encoding\="UTF-8" standalone\="no"?>\r\n<viewBindings>\r\n<view id\="org.eclipse.debug.ui.VariableView">\r\n<perspective id\="org.eclipse.debug.ui.DebugPerspective" userAction\="opened"/>\r\n</view>\r\n<view id\="org.eclipse.debug.ui.DebugView">\r\n<perspective id\="org.jboss.ide.eclipse.as.ui.ASPerspective" userAction\="closed"/>\r\n<perspective id\="org.eclipse.debug.ui.DebugPerspective" userAction\="closed"/>\r\n</view>\r\n<view id\="org.eclipse.debug.ui.ExpressionView">\r\n<perspective id\="org.jboss.ide.eclipse.as.ui.ASPerspective" userAction\="opened"/>\r\n</view>\r\n<view id\="org.eclipse.debug.ui.BreakpointView">\r\n<perspective id\="org.eclipse.debug.ui.DebugPerspective" userAction\="opened"/>\r\n</view>\r\n<view id\="org.eclipse.ui.console.ConsoleView">\r\n<perspective id\="org.jboss.tools.seam.ui.SeamPerspective" userAction\="opened"/>\r\n<perspective id\="org.jboss.ide.eclipse.as.ui.ASPerspective" userAction\="opened"/>\r\n<perspective id\="org.eclipse.debug.ui.DebugPerspective" userAction\="opened"/>\r\n<perspective id\="org.eclipse.ui.resourcePerspective" userAction\="opened"/>\r\n<perspective id\="org.jboss.tools.jst.web.ui.WebDevelopmentPerspective" userAction\="opened"/>\r\n</view>\r\n</viewBindings>\r\n

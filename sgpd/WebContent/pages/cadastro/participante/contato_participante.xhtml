@@ -1,0 +1,36 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.cadastro.participante.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body">
+		<h:form id="form">
+		    <rich:panel header="#{msg['contato.title']}">
+		    	<h:panelGrid columns="2">
+		    		<t:text id="telefone" label="contato.label.telefone" value="#{contatoParticipante.contato.telefone}" editable="#{contatoParticipante.editable}" required="true" width="150" />
+			    	<t:text id="ramal" label="contato.label.ramal" value="#{contatoParticipante.contato.ramal}" editable="#{contatoParticipante.editable}" />
+			    	<t:text id="tipo" label="contato.label.tipo" value="#{contatoParticipante.contato.tipo}" editable="#{contatoParticipante.editable}" required="false" width="200" />
+		    	</h:panelGrid>
+		    </rich:panel>
+		    
+		    <br />
+		    
+		    <t:button id="btSave" bean="#{contatoParticipante}" action="save" value="edit.button.save" rendered="#{contatoParticipante.editable}" />
+		    <t:button id="btCancel" bean="#{contatoParticipante}" action="cancel" value="edit.button.cancel" immediate="true" />
+		</h:form>
+		<script>new NumberMaskField('form:telefone', 'ww wwww-wwww', '^(\\w\\w) (\\w\\w\\w\\w)-(\\w\\w\\w\\w)$');</script>
+	</ui:define>
+</ui:composition>
+

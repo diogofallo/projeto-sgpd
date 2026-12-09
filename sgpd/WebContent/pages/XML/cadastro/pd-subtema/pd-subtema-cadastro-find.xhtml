@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- <?xml version='1.0' encoding='UTF-8' ?> -->
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:t="http://www.mfap.com.br/tags" template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle"
+		value="br.com.mfap.sgpd.xml.cadastro.pd-subtema.resource.labels" />
+		
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}" />
+	</ui:define>		
+	<ui:define name="body">
+		<h:form id="frm1">
+			<rich:panel header="#{msg['find.panel.title']}">
+				<table border="0" cellspacing="10">
+					<tr>
+						<td><h:outputLabel value="#{msg['find.label.txt_tema']}"/>
+						<h:selectOneMenu id="cpEntidade"
+							value="#{PdSubtemaBean.facade.txtBuscaDescricao}"
+							style=" width : 200px;">
+							<f:selectItems value="#{PdSubtemaBean.resultListTemas}" />
+						</h:selectOneMenu></td>
+					</tr>
+					<tr>
+						<td><t:button id="btnpesquisar" value="find.button.pesquisar"
+							bean="#{PdSubtemaBean}" action="find" width="120" /></td>
+					</tr>
+					<tr>
+						<td>
+						<table border="0">
+							<tr>
+								<td><t:editToolBar id="pan" bean="#{PdSubtemaBean}"
+								disableEdit="#{PdSubtemaBean.facade.selected == null or PdSubtemaBean.facade.selected.id == 0}"
+									disableDelete="#{PdSubtemaBean.facade.selected == null or PdSubtemaBean.facade.selected.id == 0}"
+									selected="#{PdSubtemaBean.facade.selected}" actionNew="add"
+									actionEdit="edit" actionDelete="delete"/> <t:table
+									id="tablesegmento" label="Segmentos" maxPages="5" rows="5"
+									value="#{PdSubtemaBean.resultList}"
+									compareId="#{PdSubtemaBean.facade.selected.id}">
+									<f:facet name="header">
+										<rich:columnGroup>
+											<rich:column width="50">
+												<h:outputText value="#{msg['find.tab.colum.codigo']}" />
+											</rich:column>
+											<rich:column width="750">
+												<h:outputText value="#{msg['find.tab.colum.descricao']}" />
+											</rich:column>
+										</rich:columnGroup>
+									</f:facet>
+									<rich:column width="50">
+										<h:outputText value="#{row.codigo}" />
+									</rich:column>
+									<rich:column width="750">
+										<h:outputText value="#{row.descricao}" />
+									</rich:column>
+									<t:selectColumn bean="#{PdSubtemaBean}" action="select"
+										reRender="tablesegmento" />
+									<a4j:support id="support" event="onRowClick" reRender="frm1">
+										<f:setPropertyActionListener
+											target="#{PdSubtemaBean.facade.selected}" value="#{row}" />
+									</a4j:support>
+								</t:table></td>
+							</tr>
+						</table>
+						</td>
+					</tr>
+				</table>
+			</rich:panel>
+		</h:form>
+	</ui:define>
+</ui:composition>
+

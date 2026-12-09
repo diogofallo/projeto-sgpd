@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+				xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:rich="http://richfaces.org/rich">
+
+	<c:if test="#{rendered == null}"><c:set var="rendered" value="true"></c:set></c:if>
+	<c:if test="#{required == null}"><c:set var="required" value="false"></c:set></c:if>
+	<c:if test="#{editable == null}"><c:set var="editable" value="true"></c:set></c:if>
+	<c:if test="#{disabled == null}"><c:set var="disabled" value="false"></c:set></c:if>
+	<c:if test="#{maxlength == null}"><c:set var="maxlength" value="0"></c:set></c:if>
+	
+	<table border="0" cellpadding="0" cellspacing="0">
+		<tr>
+			<td align="left">
+				<h:outputLabel value="#{(required and editable ? '* ' : '')}#{msg[label]}#{(not editable ? ': ' : '')}" style="white-space: nowrap;" 
+							   styleClass="#{(required and editable ? 'labelRequired' : '')}#{(not editable ? 'labelNonEditable' : '')}" for="#{id}" 
+							   rendered="#{rendered}" />
+			</td>
+			<td align="right">
+				<h:outputLabel value="Caracteres restantes: " style="white-space: nowrap;" rendered="#{(maxlength > 0) and rendered}" />
+				<h:outputLabel id="len_#{id}" value="" style="white-space: nowrap; color: red;" rendered="#{(maxlength > 0) and rendered}" />
+			</td>
+		</tr>
+		<tr><td colspan="2">
+			<h:panelGrid columns="2" cellpadding="0" cellspacing="0" rendered="#{rendered}">
+				<h:inputTextarea id="#{id}" value="#{value}" style="width: #{width}px; #{style}" rows="#{rows}" 
+								 required="#{required}" readonly="#{not editable or disabled}" rendered="#{rendered}"  
+								 onkeydown="maxLength('#{id}', #{maxlength});"
+								 onkeyup="maxLength('#{id}', #{maxlength});" />
+				<script language="javascript" type="text/javascript" defer="defer" >
+					maxLength('#{id}', #{maxlength});
+				</script>
+				
+				<h:message for="#{id}" styleClass="localMessage" style="margin-left: 10px;"></h:message>
+			</h:panelGrid>
+		</td></tr>
+	</table>
+</ui:composition>

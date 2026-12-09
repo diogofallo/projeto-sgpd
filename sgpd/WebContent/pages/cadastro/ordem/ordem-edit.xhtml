@@ -1,0 +1,47 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.cadastro.ordem.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body">
+		<h:form>
+		    <rich:panel header="#{msg['edit.title']}">
+		    	
+		    	<h:panelGrid columns="2">
+		    		<t:text id="numero" label="edit.label.numero" value="#{ordemSelected.numero}" required="true" editable="#{ordem.editable}" />
+			    	
+		    		<t:combo id="tipo" label="edit.label.tipo" value="#{ordemSelected.tipoCentroCusto}" editable="#{ordem.editable}" required="true"
+		    		listItems="#{centroCusto.allTipoCentroCusto}" itemLabel="descricao">
+		    			<a:support event="onchange" ajaxSingle="true" />
+		    		</t:combo>
+		    		
+		    		<t:text id="descricao" label="edit.label.descricao" value="#{ordemSelected.descricao}" width="350" editable="#{ordem.editable}" required="true"/>
+		    		
+		    		<t:date id="data_abertura" label="edit.label.data_abertura" value="#{ordemSelected.dataAbertura}" required="true" editable="#{ordem.editable}" />
+		    		
+		    		<t:date id="data_encerramento" label="edit.label.data_encerramento" value="#{ordemSelected.dataEncerramento}" editable="#{ordem.editable}" />
+		    		
+		    		<t:combo id="responsavel" label="edit.label.responsavel" value="#{ordemSelected.responsavel}" required="true" editable="#{ordem.editable}"
+		    		listItems="#{responsavel.all}" itemLabel="nome" />
+		    		
+		    		
+		    	</h:panelGrid>
+		    	<br />
+		    	<t:button id="btSave" bean="#{ordem}" action="save" value="edit.button.save" rendered="#{ordem.editable}" />
+		    	<t:button id="btCancel" bean="#{ordem}" action="cancel" value="edit.button.cancel" immediate="true" />
+		    </rich:panel>
+	    </h:form>
+	</ui:define> 
+</ui:composition>

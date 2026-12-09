@@ -1,0 +1,46 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.lancamento.entidadeprojeto.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body">
+		<h:form>
+		    <rich:panel header="#{msg['edit.title']}">
+		    	<a:outputPanel ajaxRendered="true">
+			    	<h:panelGrid columns="2">
+			    		<t:lov idLov="lovEntidade" value="#{entidadeProjetoSelected.entidade.razaoSocial}" label="entidade.razao_social"
+			    		bean="#{entidadeProjeto}" reset="resetLov" editable="#{entidadeProjeto.editable and entidadeProjetoSelected.flag eq 'SGPD'}" />
+			    		
+			    		<t:text id="lov_cnpj" label="entidade.cnpj" value="#{entidadeProjetoSelected.entidade.cnpjFormat}" editable="false" />
+			    		
+			    		<t:combo id="funcao" label="entidade.funcao" value="#{entidadeProjetoSelected.funcaoEntidade}" required="true"
+			    		listItems="#{entidadeProjeto.allFuncaoEntidade}" itemLabel="descricao" editable="#{entidadeProjeto.editable and entidadeProjetoSelected.flag eq 'SGPD'}" />
+			    		
+			    		<t:combo id="uf" label="entidade.estado" value="#{entidadeProjetoSelected.uf}" required="true"
+			    		listItems="#{prj.municipioAction.ufList}" itemLabel="nome" editable="#{entidadeProjeto.editable}" />
+			    		
+			    		<t:textArea id="descricao" label="entidade.descricao" value="#{entidadeProjetoSelected.descricao}" 
+			    		width="400" rows="5" editable="#{entidadeProjeto.editable and entidadeProjetoSelected.flag eq 'SGPD'}" />
+			    	</h:panelGrid>
+		    	</a:outputPanel>
+		    	
+		    	<br />
+		    	<t:button id="btSave" bean="#{entidadeProjeto}" action="save" value="button.save" width="150" rendered="#{entidadeProjeto.editable}" />
+		    	<t:button id="btCancel" bean="#{entidadeProjeto}" action="cancel" value="button.cancel" width="150" immediate="true" />
+		    </rich:panel>
+	    </h:form>
+	    <ui:include src="entidade_projeto-lov-entidade.xhtml" />
+	</ui:define> 
+</ui:composition>

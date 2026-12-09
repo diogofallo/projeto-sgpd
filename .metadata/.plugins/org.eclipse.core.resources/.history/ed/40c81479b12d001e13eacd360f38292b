@@ -1,0 +1,227 @@
+package br.com.mfap.sgpd.XML.projeto.prorrogacao.facade;
+
+
+
+import java.math.BigDecimal;
+import java.text.Format;
+import java.text.SimpleDateFormat;
+
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+import javax.faces.model.SelectItem;
+import javax.persistence.EntityManager;
+import javax.persistence.Query;
+
+import org.jboss.seam.Component;
+
+import br.com.mfap.sgpd.XML.projeto.prorrogacao.model.PdProjetoProrrogacaoModel;
+import br.com.mfap.sgpd.XML.projeto.prorrogacao.model.ProjetosDuracaoModel;
+import br.com.mfap.sgpd.usuario.model.Usuario;
+
+public class PdProjetoProrrogacaoDAO {
+	
+	private PdProjetoProrrogacaoModel campos;
+	
+	private String status = "";
+	private String idProjeto;
+	
+	private Format formatoData;
+	private boolean existeProrrogacao;
+	private boolean novaProrrogacao, editaProrrogacao;
+	
+    public String getIdProjeto() {
+		return idProjeto;
+	}
+
+	public void setIdProjeto(String idProjeto) {
+		this.idProjeto = idProjeto;
+	}
+
+	public PdProjetoProrrogacaoDAO(PdProjetoProrrogacaoModel campos) {
+		this.campos = campos;
+		formatoData = new SimpleDateFormat("dd/MM/yyyy");
+		status = "";
+	}
+    
+    protected EntityManager getEM() {
+		return (EntityManager) Component.getInstance("em");
+	}
+    
+ 
+    public boolean getNovaProrrogacao() { return novaProrrogacao; }
+	public void setNovaProrrogacao(boolean novaProrrogacao) {
+		this.novaProrrogacao = novaProrrogacao;
+	}
+	
+	public boolean getEditaProrrogacao() { return editaProrrogacao; }
+	public void setEditaProrrogacao(boolean editaProrrogacao) {
+		this.editaProrrogacao = editaProrrogacao;
+	}
+	
+	public boolean getExisteProrrogacao() { return existeProrrogacao; }
+	public void setExisteProrrogacao(boolean existeProrrogacao) {
+		this.existeProrrogacao = existeProrrogacao;
+	}
+    
+  //===========================================================================================================================
+    
+	public List<SelectItem> listaProjetos(){
+		List<SelectItem> projetoList = new ArrayList<SelectItem>();
+
+		try {
+			String sSQL;	
+			EntityManager em = getEM();
+			
+			sSQL = "Select a.id, a.id || ' - ' || a.nome as projeto " +
+				   "From prj_projeto a, 							" +
+				   "projeto_inicioexecucao b 						" +
+				   "Where a.id = b.fkprojeto 						" +
+				   "Order By a.id									";
+			
+			Query q = em.createNativeQuery(sSQL);
+			List<Object[]> l = q.getResultList();
+			try {
+				for (int x = 0; x < l.size(); x++) {
+					SelectItem seg = new SelectItem("", "");
+					if (l.get(x)[0] != null) seg.setValue(((BigDecimal)l.get(x)[0]).intValue()); else seg.setValue(null);
+					if (l.get(x)[1] != null) seg.setLabel((String)l.get(x)[1]); else seg.setLabel("");
+					
+					projetoList.add(seg);
+				}
+			} catch (Exception e) {
+				System.out.println(e.toString());
+				return new ArrayList<SelectItem>();
+			} finally {
+				l.clear();
+				l = null;
+			}
+		}catch (Exception e) {
+			status += "Erro: Falha ao abrir o Banco de Dados!";
+			return new ArrayList<SelectItem>();
+		}
+		if(status != "") {enove.Util.addMessage(status); }
+    	return projetoList;
+    }
+  //===========================================================================================================================
+    public List<PdProjetoProrrogacaoModel> listaDuracaoProjeto() {
+    	
+    	List<PdProjetoProrrogacaoModel> duracaoProjetoList = new ArrayList<PdProjetoProrrogacaoModel>(); 
+    	int cont = 0;
+    	try {
+    		String sSQL;
+    		EntityManager em = getEM();
+    		
+    		int id_projeto = Integer.parseInt(idProjeto);
+    		
+    		sSQL = "Select datalt, novaduracao 		          " +
+		   	   	   "From pd_projeto_prorrogacao 	   	      " +
+		   	   	   "Where idcodprojeto = " + id_projeto +
+		   	   	   "Order By datalt 				          ";
+    		
+    		Query q = em.createNativeQuery(sSQL);
+			List<Object[]> l = q.getResultList();
+			try {
+				for (int x = 0; x < l.size(); x++) {
+					PdProjetoProrrogacaoModel tabela = new PdProjetoProrrogacaoModel();
+					tabela.setId(cont);
+					if(l.get(x)[0] != null) tabela.setDataCad((Date)l.get(x)[0]); 
+					else tabela.setDataCad(null);
+					if(l.get(x)[1] != null) tabela.setDuracao(((BigDecimal)l.get(x)[1]).intValue()); 
+					else tabela.setDuracao(0);
+					
+					duracaoProjetoList.add(tabela);
+					cont ++;
+				}
+			} catch (Exception e) {
+				status += "Erro: Falha ao abrir o banco de dados!";
+				return new ArrayList<PdProjetoProrrogacaoModel>();
+			} finally {
+				l.clear();
+				l = null;
+			}
+    	}catch (Exception e) {
+    		status += "Erro: Falha ao abrir o banco de dados!";
+    		return new ArrayList<PdProjetoProrrogacaoModel>();
+		}
+    	if(status != "") {enove.Util.addMessage(status); }
+    	return duracaoProjetoList;
+    }
+    
+    
+  //===========================================================================================================================  
+  //Método que obtém uma nova prorrogação !!!  
+    public void mtObtemNovaProrrogacao(){
+    	
+    }
+    
+  //===========================================================================================================================    
+  //Método que altera uma prorrogação já existente!!!    
+    public void mtObtemProrrogacao(){
+    	
+    	try {
+    		String sSQL = "";
+        	EntityManager em = getEM();
+        	int id_projeto = Integer.parseInt(idProjeto);
+        	
+        	 sSQL="Select a.id, a.nome 							 " +
+        	 	  "From prj_projeto a  Where a.id = " + id_projeto +
+		   		  " Order By b.fkprojeto						  ";
+        	 
+        	 
+         	Query q = em.createNativeQuery(sSQL);
+			List<Object[]> l = q.getResultList();
+
+			if(l.size() != 0) { 
+				try {
+					for (int x = 0; x < l.size(); x++) {
+						if(l.get(x)[0] != null) campos.setId(((BigDecimal)l.get(x)[0]).intValue()); 
+						else campos.setId(0);
+						if(l.get(x)[1]!=null) campos.setNomeProjeto((String)l.get(x)[1]); 
+						else campos.setNomeProjeto(null);
+					}
+				} catch (Exception e) {
+					status += "Erro: Falha ao abrir o Banco de Dados!";
+				} finally {
+					l.clear();
+					l = null;
+				}
+			}
+			
+    	}catch (Exception e) {
+    		status += "Erro: Falha ao abrir o Banco de Dados!";
+		}
+    }
+  //===========================================================================================================================     
+    
+    public void mtIncluiProjtProrrogacao() {
+    	String sSQL;
+		status = "";
+		
+		Usuario usuario = (Usuario)Component.getInstance("usuario");
+		campos.setDataAlt(new Date());
+		
+		sSQL = "Insert into pd_projeto_prorrogacao(idcodprojeto, fkid_usuario, novaduracao, datalt) " +
+        	   "Values(" + campos.getId() + "," +
+        	   "" + usuario.getId() + "," +
+        	   "" + campos.getNovaDuracao() + "," + 
+        	   "" + enove.Util.QuotedStr(formatoData.format(campos.getDataAlt())) + ")";
+		
+		try {
+			EntityManager em = getEM();
+			Query q = em.createNativeQuery(sSQL);
+			q.executeUpdate();
+		} catch (Exception e) {
+			status += "Erro: Falha ao abrir o Banco de Dados!";
+		}
+		if (status != "") { enove.Util.addMessage(status);}		
+    }    
+  //===========================================================================================================================
+    
+    public void mtAlteraProjtProrrogacao() {
+    	
+    }
+    
+}
+

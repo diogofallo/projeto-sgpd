@@ -1,0 +1,44 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags">
+        
+        <rich:tabPanel selectedTab="#{utilAction.hmAux['tab_memoria']}">
+	        <c:forEach items="#{ciclo.tipoMemoriaAll}" var="tipo">
+	        	<rich:tab label="#{msg['edit.tab.memoria']} #{tipo.descricao}">
+		        	<t:editToolBar id="pan_#{tipo.id}" bean="#{memoria}" selected="#{memoria.memoria}"
+				    actionNew="add" actionDelete="delete" actionView="view" actionEdit="edit">
+				    	<a:actionparam name="p_a_tipo_memoria" value="#{tipo.id}" assignTo="#{memoria.idTipoMemoria}" />
+				    </t:editToolBar>
+				    
+		        	<t:table id="tableMemoria#{tipo.id}" value="#{ciclo.memoriaByTipo[tipo.id]}" compareId="#{memoria.memoria.hashCode}" rowId="#{row.hashCode}" rows="5" maxRows="5">
+		        		<f:facet name="header">
+		        			<rich:columnGroup>
+			        			<t:column width="300" value="#{msg['edit.table.memoria.titulo']}" />
+			        			<t:column width="100" value="#{msg['edit.table.memoria.categoria']}" />
+			        			<t:column width="100" value="#{msg['edit.table.memoria.data']}" />
+			        			<t:column width="200" value="#{msg['edit.table.memoria.arquivo']}" />
+			        		</rich:columnGroup>
+		        		</f:facet>
+		        		
+		        		<t:column width="300" value="#{row.titulo}" />
+		       			<t:column width="100" value="#{row.categoriaMemoria.descricao}" />
+		       			<t:column width="100" value="#{row.data}" />
+		       			<rich:column width="200">
+		       				<t:upload bean="#{row}" data="arquivo" fileName="arquivoTitulo" idEntity="id"
+							editable="false" renderDownload="#{row.id ne null}" />
+		       			</rich:column>
+		        		
+		        		<t:selectColumnListener bean="#{memoria}" rowId="hashCode" actionListener="selectListener" reRender="pan_#{tipo.id}">
+		        			<f:param name="param_memoria" value="#{row.hashCode}" />
+		        		</t:selectColumnListener>
+		        	</t:table>
+		        </rich:tab>
+			</c:forEach>
+		</rich:tabPanel>
+</ui:composition>

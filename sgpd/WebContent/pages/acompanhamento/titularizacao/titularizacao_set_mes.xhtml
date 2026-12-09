@@ -1,0 +1,41 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template_prjAtivo.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.acompanhamento.titularizacao.resource.labels" />
+	<ui:param name="panelHeader" value="#{msg['search.title']}" />
+	
+	<ui:define name="label">
+		#{prj.ativo.nome} - #{msg['title']}
+	</ui:define>
+	<ui:define name="body_projeto">
+		<h:panelGrid columns="2">
+			<h:outputLabel value="#{msg['search.label.ano']}" for="c_ano" />
+			<h:selectOneMenu id="c_ano" value="#{titularizacao.cicloProjeto}" converter="#{utilAction.selectOneMenuConverter}">
+				<c:forEach items="#{titularizacao.cicloProjetoList}" var="item">
+					<f:selectItem itemLabel="#{item.ciclo.sigla}" itemValue="#{item}" />
+				</c:forEach>
+				<a:support event="onchange" reRender="c_mes" />
+			</h:selectOneMenu>
+			
+			<h:outputLabel value="#{msg['search.label.mes']}" for="c_mes" />
+			<h:selectOneMenu id="c_mes" value="#{titularizacao.mesSelected}" converter="#{utilAction.selectOneMenuConverter}">
+				<c:forEach items="#{titularizacao.mesList}" var="item">
+					<f:selectItem itemLabel="#{item.label}" itemValue="#{item}" />
+				</c:forEach>
+			</h:selectOneMenu>
+		</h:panelGrid>
+		
+		<br />
+		<t:button id="btSave" bean="#{titularizacao}" action="lancar" value="button.lancamentos" width="150" />
+	</ui:define> 
+</ui:composition>

@@ -1,0 +1,49 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template_prjAtivo.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.acompanhamento.memorias.resource.labels" />
+	<ui:param name="panelHeader" value="#{msg['search.title']}" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body_projeto">
+		<rich:panel header="#{msg['edit.title']}">		
+		    	<h:panelGrid columns="2">
+					
+					<t:text id="titulo" label="label.memoria.titulo" value="#{projetoMemoriaSelected.titulo}" width="250" required="true"
+					        editable="#{projetoMemoria.editable}"/>
+					
+					<t:text id="lbl_cc" for="tipoMemoria" label="label.memoria.tipo" renderText="false" required="true" editable="#{projetoMemoria.editable}"/>
+					<a:region>
+						<t:combo id="tipoMemoria" value="#{projetoMemoria.hmFilter['tipoMemoria']}" 
+					    		required="true" listItems="#{projetoMemoria.allTipoMemoria}" itemLabel="descricao" renderLabel="false" editable="#{projetoMemoria.editable}">
+							<a:support event="onchange" reRender="categoriaMemoria"/>
+						</t:combo>
+					</a:region>
+					
+					<t:combo id="categoriaMemoria" label="label.memoria.categoria" value="#{projetoMemoriaSelected.categoriaMemoria}" 
+				    		required="true" listItems="#{projetoMemoria.categoriaMemoria}" itemLabel="descricao" editable="#{projetoMemoria.editable}"/>
+		    	
+		    		<t:date id="data" label="label.memoria.data" value="#{projetoMemoriaSelected.data}" required="true" editable="false" />
+		    	
+					<t:upload label="label.memoria.titulo.arquivo" bean="#{projetoMemoriaSelected}" data="arquivo" fileName="arquivoTitulo" required="true" 
+					editable="#{projetoMemoria.editable and projetoMemoriaSelected.id eq null}" renderDownload="#{projetoMemoriaSelected.id ne null}" />
+	
+		    	</h:panelGrid>
+		    	
+		    	<br />
+		    	<t:button id="btSave" bean="#{projetoMemoria}" action="save" value="button.save" rendered="#{projetoMemoria.editable}" />
+		    	<t:button id="btCancel" bean="#{projetoMemoria}" action="cancel" value="button.cancel" immediate="true" />
+		</rich:panel>
+	</ui:define> 
+</ui:composition>

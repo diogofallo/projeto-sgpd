@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:c="http://java.sun.com/jstl/core"
+	xmlns:t="http://www.mfap.com.br/tags" template="/layout/template.xhtml">
+	
+	
+	<ui:param name="resourceBundle"
+		value="br.com.mfap.sgpd.xml.projeto.cadastro.recursos.resource.labels" />
+
+	<ui:define name="label">
+		#{prj.ativo.nome} - #{msg['title']}
+	</ui:define>
+	
+	<ui:define name="body">
+	<f:loadBundle basename="br.com.mfap.sgpd.prj.ativo.resource.labels" var="labels" />
+		<h:form id="frm1">
+		<c:if test="#{prj.ativo.id ne null}">
+		<f:view beforePhaseListener="#{ProjetoRecursosBean.inicializa}">
+			<rich:panel header="Distribui��o dos Recursos">
+				<table border="0" cellspacing="10">
+					<tr>
+						<td>
+						    <h:outputText value="Entidade pagadora do recurso" /><br />
+							<h:selectOneMenu id="cpEntidade" value="#{ProjetoRecursosBean.strEntidade}" style=" width : 500px;">
+        	        			<f:selectItems value="#{ProjetoRecursosBean.entidadeList}"/>
+        	        			<a4j:support event="onchange" reRender="cpExecutora"/>
+							</h:selectOneMenu>
+						</td>
+						<td>
+						    <h:outputText value="Classe Cont�bil" /><br />
+							<h:selectOneMenu id="cpCont" value="#{ProjetoRecursosBean.strCc}" style=" width : 250px;">
+        	        			<f:selectItems value="#{ProjetoRecursosBean.ccList}"/>
+							</h:selectOneMenu>
+						</td>
+					</tr>
+				</table>
+				<table border="0" cellspacing="10">
+					<tr>
+						<td>
+						    <h:outputText value="Entidade recebedora do recurso" /><br />
+							<h:selectOneMenu id="cpExecutora" value="#{ProjetoRecursosBean.strExecutora}" style=" width : 500px;">
+        	        			<f:selectItems value="#{ProjetoRecursosBean.executoraList}"/>
+							</h:selectOneMenu>
+						</td>
+						<td>
+						    <h:outputText value="Valor" /><br />
+							<h:inputText id="cpValor" value="#{ProjetoRecursosBean.valor}" style="width:100px" 
+							                                               converter="#{utilAction.doubleConverter}">
+							</h:inputText>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<t:button id="btninserir" value="#{msg['edit.button.new']}"
+								bean="#{ProjetoRecursosBean}" action="insere" width="120" ajax="true"
+                          reRender="cpEntidade, cpCont, cpExecutora, cpValor, tablerelacao"/>
+					   </td>
+					   <td></td>
+					</tr>
+				</table>
+				<rich:panel id="panel1" header="Origem e Aplica��o dos Recursos" style="margin-top: 5px">
+				<h:panelGrid id="tabela" columns="1">
+
+					<t:table id="tablerelacao" value="#{ProjetoRecursosBean.projrecList}"
+						compareId="#{ProjetoRecursosBean.projrecSelected.id}" maxPages="5" rows="5">
+						<f:facet name="header">
+							<rich:columnGroup>
+								<rich:column width="275">
+									<h:outputText value="Entidade de Energia El�trica" />
+								</rich:column>
+								<rich:column width="200">
+									<h:outputText value="Classe Cont�bil" />
+								</rich:column>
+								<rich:column width="275">
+									<h:outputText value="Entidade recebedora do recurso" />
+								</rich:column>
+								<rich:column width="100">
+									<h:outputText value="Valor" />
+								</rich:column>
+							</rich:columnGroup>
+						</f:facet>
+						
+						<rich:column width="275">
+							<h:outputText value="#{row.razaosocial}" />
+						</rich:column>
+						<rich:column width="200">
+							<h:outputText value="#{row.cc}" />
+						</rich:column>
+						<rich:column width="275">
+							<h:outputText value="#{row.executora}" />
+						</rich:column>
+						<rich:column width="100">
+							<h:outputText value="#{row.valor}">
+								<f:convertNumber type="currency" />
+							</h:outputText>
+						</rich:column>
+						
+						<t:selectColumn bean="#{ProjetoRecursosBean}" action="select" reRender="btnexcluir"/>
+						
+						<a4j:support id="support1" event="onRowClick" reRender="tabela">
+                        	<f:setPropertyActionListener target="#{ProjetoRecursosBean.projrecSelected}" value="#{row}"/>
+                    	</a4j:support>
+					</t:table>
+                    <t:button id="btnexcluir" value="#{msg['edit.button.delete']}" bean="#{ProjetoRecursosBean}" action="exclue" width="120" ajax="true"
+                          reRender="cpEntidade, cpCont, cpExecutora, cpValor, tablerelacao"/>
+				</h:panelGrid>
+				</rich:panel>
+			</rich:panel>
+			<table border="0" cellspacing="10">
+				<tr>
+			    	<td>
+			    		<t:button id="btnSalvar" value="#{msg['edit.button.save']}" bean="#{ProjetoRecursosBean}" action="grava" width="120" />
+					</td>
+					<td>
+			    		<t:button id="btnCancelar" value="#{msg['edit.button.cancel']}" bean="#{ProjetoRecursosBean}" action="cancela" width="120" />
+					</td>
+			    </tr>
+			</table>
+			</f:view>
+			</c:if>
+			<c:if test="#{prj.ativo.id eq null}">
+				<h:panelGrid columns="1">
+					<h:outputText value="#{labels['projeto.naoselecionado']}" style="font-size: 18px" />
+		    	</h:panelGrid>
+				<t:separator />
+				<t:button id="selecionaProjeto" bean="#{prj.ativoAction}" action="menuPage" value="#{labels['projeto.selecionar']}" width="200"
+		    			ajax="true" />
+			</c:if>		
+		</h:form>
+	</ui:define>
+</ui:composition>
+

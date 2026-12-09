@@ -1,0 +1,19 @@
+<ui:composition 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:a="http://richfaces.org/a4j"
+	xmlns:c="http://java.sun.com/jstl/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:rich="http://richfaces.org/rich">
+
+		<c:if test="#{rendered == null}"><c:set var="rendered" value="true"></c:set></c:if>
+
+		<rich:orderingList value="#{value}" var="item" listWidth="#{width}" listHeight="#{height}" 
+							orderControlsVisible="false" 
+							fastOrderControlsVisible="false"
+							rendered="#{rendered}"
+							captionLabel="#{captionLabel}" 
+							selection="#{selection}" 
+							converter="#{utilAction.listConverter}">
+	    	<ui:insert />
+	    </rich:orderingList>
+</ui:composition>

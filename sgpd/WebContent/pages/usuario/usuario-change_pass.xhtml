@@ -1,0 +1,37 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+                
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.usuario.resource.labels" />
+
+	<ui:define name="label">
+		#{msg.title}
+	</ui:define>
+	<ui:define name="body">
+		<h:form>
+			<rich:panel>
+		    	<f:facet name="header">#{msg.title}</f:facet>
+		    
+		    	<h:panelGrid columns="2">
+		    		<t:password id="old_pass" label="edit.change_pass.old_pass" value="#{usuarioAction.oldPass}" required="true" />
+		    		<t:password id="new_pass" label="edit.change_pass.new_pass" value="#{usuarioAction.newPass}" required="true" />
+		    		<t:password id="repeat_pass" label="edit.change_pass.repeat_pass" value="#{usuarioAction.repeatPass}" required="true" />
+		    	</h:panelGrid>
+		    	<br />
+		    	<h:panelGrid columns="2">
+		    		<t:button id="btSavePass" bean="#{usuarioAction}" action="savePass" value="edit.button.save" />
+		    		<t:button id="btCancelPass" bean="#{usuarioAction}" action="cancelPass" value="edit.button.cancel" immediate="true" />
+		    	</h:panelGrid>
+		    </rich:panel>
+		</h:form>
+	</ui:define> 
+</ui:composition>

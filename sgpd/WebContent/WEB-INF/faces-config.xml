@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<faces-config version="1.2" xmlns="http://java.sun.com/xml/ns/javaee"
+	xmlns:xi="http://www.w3.org/2001/XInclude"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-facesconfig_1_2.xsd">
+	<!--
+		No Seam transaction management <lifecycle>
+		<phase-listener>org.jboss.seam.jsf.SeamPhaseListener</phase-listener>
+		</lifecycle>
+	-->
+	
+	<!-- Validações -->
+		
+		<validator>
+        	<validator-id>validaInteiro</validator-id>
+        	<validator-class>br.com.mfap.sgpd.validacoes.ValidaInteiro</validator-class>
+    	</validator>
+		
+	<!-- Fim Validações -->	
+	
+	<managed-bean>
+        <managed-bean-name>ExportarBean</managed-bean-name>
+        <managed-bean-class>
+            br.com.mfap.sgpd.XML.gestao.projeto.exportacao.action.ExportarBean
+        </managed-bean-class>
+        <managed-bean-scope>none</managed-bean-scope>
+    </managed-bean>
+	<managed-bean>
+		<managed-bean-name>ProjetoExportacaoBean</managed-bean-name>
+		<managed-bean-class>
+			br.com.mfap.sgpd.XML.projeto.exportacao.action.ProjetoExportacaoBean
+		</managed-bean-class>
+		<managed-bean-scope>none</managed-bean-scope>
+	</managed-bean>
+	<managed-bean>
+		<managed-bean-name>GestaoEntidadeAtividadeBean</managed-bean-name>
+		<managed-bean-class>
+			br.com.mfap.sgpd.XML.gestao.cadastro.atividades.action.GestaoEntidadeAtividadeBean
+		</managed-bean-class>
+		<managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+	<managed-bean>
+		<managed-bean-name>PdTipoProdutoBean</managed-bean-name>
+		<managed-bean-class>
+			br.com.mfap.sgpd.XML.cadastro.tipoproduto.action.PdTipoProdutoBean
+		</managed-bean-class>
+		<managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+
+
+	<managed-bean>
+		<managed-bean-name>PdCategoriaContabilBean</managed-bean-name>
+		<managed-bean-class>
+			br.com.mfap.sgpd.XML.cadastro.categoriacontabil.action.PdCategoriaContabilBean
+		</managed-bean-class>
+		<managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+
+
+	<managed-bean>
+		<managed-bean-name>CadTpEmpresaBean</managed-bean-name>
+		<managed-bean-class>
+			br.com.mfap.sgpd.XML.action.CadTipoEmpresaBean
+		</managed-bean-class>
+		<managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+
+
+	<managed-bean>
+		<managed-bean-name>ClasseContabilBean</managed-bean-name>
+		<managed-bean-class>
+			br.com.mfap.sgpd.XML.gestao.projeto.cadastro.classecontabil.action.ClasseContabilBean
+		</managed-bean-class>
+		<managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+
+
+	<managed-bean>
+		<managed-bean-name>PdFaseInovacaoBean</managed-bean-name>
+		<managed-bean-class>
+			br.com.mfap.sgpd.XML.cadastro.faseinovacao.action.PdFaseInovacaoBean
+		</managed-bean-class>
+		<managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+
+
+	<managed-bean>
+		<managed-bean-name>PdFuncaoBean</managed-bean-name>
+		<managed-bean-class>
+			br.com.mfap.sgpd.XML.cadastro.funcao.action.PdFuncaoBean
+		</managed-bean-class>
+		<managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+
+
+	<managed-bean>
+		<managed-bean-name>PdSegmentoBean</managed-bean-name>
+		<managed-bean-class>
+			br.com.mfap.sgpd.XML.cadastro.segmento.action.PdSegmentoBean
+		</managed-bean-class>
+		<managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+
+
+	<managed-bean>
+		<managed-bean-name>PdSubtemaBean</managed-bean-name>
+		<managed-bean-class>
+			br.com.mfap.sgpd.XML.cadastro.subtema.action.PdSubtemaBean
+		</managed-bean-class>
+		<managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+
+
+	<managed-bean>
+		<managed-bean-name>PdTemaBean</managed-bean-name>
+		<managed-bean-class>
+			br.com.mfap.sgpd.XML.cadastro.tema.action.PdTemaBean
+		</managed-bean-class>
+		<managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+
+
+	<managed-bean>
+		<managed-bean-name>PdTitulacaoBean</managed-bean-name>
+		<managed-bean-class>
+			br.com.mfap.sgpd.XML.cadastro.titulacao.action.PdTitulacaoBean
+		</managed-bean-class>
+		<managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+
+	<managed-bean>
+		<managed-bean-name>GestaoCustoEntidadeBean</managed-bean-name>
+		<managed-bean-class>
+			br.com.mfap.sgpd.XML.gestao.projeto.cadastro.custoentidade.action.GestaoCustoEntidadeBean
+		</managed-bean-class>
+		<managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+		<managed-bean-name>GestaoTipoAtividade</managed-bean-name>
+		<managed-bean-class>
+			br.com.mfap.sgpd.XML.gestao.tipoatividade.action.GestaoTipoAtividadeBean
+		</managed-bean-class>
+		<managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+		<managed-bean-name>GestaoParticipanteBean</managed-bean-name>
+		<managed-bean-class>
+			br.com.mfap.sgpd.XML.gestao.projeto.cadastro.participante.action.GestaoParticipanteBean
+		</managed-bean-class>
+		<managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+		<managed-bean-name>GestaoEntidadeBean</managed-bean-name>
+		<managed-bean-class>
+			br.com.mfap.sgpd.XML.gestao.projeto.cadastro.entidade.action.GestaoEntidadeBean
+		</managed-bean-class>
+		<managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+		<managed-bean-name>GestaoProjetoBean</managed-bean-name>
+		<managed-bean-class>
+			br.com.mfap.sgpd.XML.gestao.projeto.cadastro.projetobase.action.GestaoProjetoBean
+		</managed-bean-class>
+		<managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+	
+	<managed-bean>
+		<managed-bean-name>GestaoProjetoAtivoBean</managed-bean-name>
+		<managed-bean-class>
+			br.com.mfap.sgpd.XML.gestao.projeto.cadastro.projetobase.action.GestaoProjetoAtivoBean
+		</managed-bean-class>
+		<managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+
+
+	<managed-bean>
+		<managed-bean-name>ProjetoInteresseBean</managed-bean-name>
+		<managed-bean-class>
+			br.com.mfap.sgpd.XML.projeto.interesse.action.ProjetoInteresseBean
+		</managed-bean-class>
+		<managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+
+
+	<managed-bean>
+		<managed-bean-name>ProgramaPedBean</managed-bean-name>
+		<managed-bean-class>
+			br.com.mfap.sgpd.XML.gestao.programa.programaped.action.ProgramaPedBean
+		</managed-bean-class>
+		<managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+
+
+	<managed-bean>
+		<managed-bean-name>MFCCPDBean</managed-bean-name>
+		<managed-bean-class>
+			br.com.mfap.sgpd.XML.gestao.mov_financeira.action.MovFinancCcpdBean
+		</managed-bean-class>
+		<managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+
+
+	<managed-bean>
+		<managed-bean-name>ProjetoEntidadeBean</managed-bean-name>
+		<managed-bean-class>
+			br.com.mfap.sgpd.XML.projeto.cadastro.entidade.action.ProjetoEntidadeBean
+		</managed-bean-class>
+		<managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+	<managed-bean>
+		<managed-bean-name>ProjetoParticipanteBean</managed-bean-name>
+		<managed-bean-class>
+			br.com.mfap.sgpd.XML.projeto.cadastro.participante.action.ProjetoParticipanteBean
+		</managed-bean-class>
+		<managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+	<managed-bean>
+		<managed-bean-name>ProjetoRecursosBean</managed-bean-name>
+		<managed-bean-class>
+			br.com.mfap.sgpd.XML.projeto.cadastro.recursos.action.ProjetoRecursosBean
+		</managed-bean-class>
+		<managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+	<managed-bean>
+		<managed-bean-name>ProjetoBaseBean</managed-bean-name>
+		<managed-bean-class>
+			br.com.mfap.sgpd.XML.projeto.cadastro.projetobase.action.ProjetoBaseBean
+		</managed-bean-class>
+		<managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+
+
+	<managed-bean>
+		<managed-bean-name>InicExecProjetoBean</managed-bean-name>
+		<managed-bean-class>
+			br.com.mfap.sgpd.XML.projeto.inic_execucao.action.InicExecProjetoBean
+		</managed-bean-class>
+		<managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+
+
+	<managed-bean>
+		<managed-bean-name>PdProjetoProrrogacaoBean</managed-bean-name>
+		<managed-bean-class>
+			br.com.mfap.sgpd.XML.projeto.prorrogacao.action.PdProjetoProrrogacaoBean
+		</managed-bean-class>
+		<managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+
+
+	<application>
+		<!-- Disabled when using Ajax4JSF -->
+		<view-handler>
+			org.jboss.seam.ui.facelet.SeamFaceletViewHandler
+		</view-handler>
+		<message-bundle>messages</message-bundle>
+		<!-- <message-bundle>messages</message-bundle> -->
+	</application>
+	<!-- Seam transaction management -->
+	<lifecycle>
+		<phase-listener>
+			org.jboss.seam.jsf.TransactionalSeamPhaseListener
+		</phase-listener>
+	</lifecycle>
+
+</faces-config>

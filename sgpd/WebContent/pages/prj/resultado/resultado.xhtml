@@ -1,0 +1,70 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template_prjAtivo.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.prj.resultado.resource.labels" />
+	<ui:param name="panelHeader" value="#{msg['resultado.title']}" />
+	
+	<ui:define name="label">
+		#{prj.ativo.nome} - #{msg['title']}
+	</ui:define>
+	<ui:define name="body_projeto">
+	    		
+   		<rich:tabPanel switchType="ajax" immediate="true">
+   			<rich:tab label="#{msg['resultado.tab.producao']}">
+   				<h:panelGrid columns="1">
+   					<h:outputLabel style="font-weight: bold" value="#{msg['resultado.tab.producao.produto']}" />
+   					<t:list value="#{prj.producaoAction.projetoProducaoByCategoria}" width="700" height="120">
+   						<rich:column width="10">
+   							<f:facet name="header"></f:facet>
+		    				<h:selectBooleanCheckbox value="#{prj.producaoAction.hmPertence[item.id]}" disabled="true" />
+   						</rich:column>
+   						<rich:column width="690">
+   							<f:facet name="header">#{msg['resultado.tab.producao.produto.descricao']}</f:facet>
+		    				<h:outputLabel value="#{item.descricao}" />
+   						</rich:column>
+   					</t:list>
+   					
+  						<t:textArea id="producao_outros" label="resultado.tab.producao.outros" value="#{prj.ativo.especificacaoProducao.descricao}" 
+  						editable="false" width="700" rows="10" />
+   				</h:panelGrid>
+   			</rich:tab>
+   			<c:forEach items="#{prj.beneficioAction.tipoBeneficioList}" var="beneficio">
+   				<c:set var="tmp_name" value="resultado.tab.beneficio_#{beneficio.id}" />
+   				<rich:tab label="#{msg[tmp_name]}">
+    				<h:panelGrid columns="1">
+    					<c:set var="tmp_name" value="resultado.tab.beneficio_#{beneficio.id}.label" />
+    					<h:outputLabel style="font-weight: bold" value="#{msg[tmp_name]}" />
+    					<t:list value="#{prj.beneficioAction.hmBeneficio[beneficio.id]}" width="700" height="120">
+    						<rich:column width="10">
+    							<f:facet name="header"></f:facet>
+			    				<h:selectBooleanCheckbox value="#{prj.beneficioAction.hmPertence[item.id]}" disabled="true" />
+    						</rich:column>
+    						<rich:column width="580">
+    							<f:facet name="header">#{msg['resultado.tab.producao.produto.descricao']}</f:facet>
+			    				<h:outputLabel value="#{item.descricao}" />
+    						</rich:column>
+    						<rich:column width="90" rendered="#{beneficio.id eq 1}" style="">
+    							<f:facet name="header">#{msg['resultado.tab.beneficio_1.quantidade']}</f:facet>
+    							<h:outputLabel styleClass="number_text" value="#{prj.beneficioAction.hmQuantidade[item.id]}" />
+    						</rich:column>
+    					</t:list>
+    					
+   						<t:textArea id="text_benef_#{beneficio.id}" label="resultado.tab.beneficio_#{beneficio.id}.outros" 
+   						value="#{prj.beneficioAction.hmComplemento[beneficio.id]}" editable="false" width="700" rows="10" />
+    				</h:panelGrid>
+    			</rich:tab>
+   			</c:forEach>
+   		</rich:tabPanel>
+
+	</ui:define> 
+</ui:composition>

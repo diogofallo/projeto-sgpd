@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+				xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:rich="http://richfaces.org/rich">
+
+	<c:if test="#{rendered == null}"><c:set var="rendered" value="true"></c:set></c:if>
+	<c:if test="#{renderLabel == null}"><c:set var="renderLabel" value="true"></c:set></c:if>
+	<c:if test="#{renderText == null}"><c:set var="renderText" value="true"></c:set></c:if>
+	<c:if test="#{required == null}"><c:set var="required" value="false"></c:set></c:if>
+	<c:if test="#{editable == null}"><c:set var="editable" value="true"></c:set></c:if>
+	<c:if test="#{for == null}"><c:set var="for" value="#{id}"></c:set></c:if>
+	
+	<c:if test="#{labelRequired}">
+		<c:set var="required" value="true" />
+	</c:if>
+	
+	<h:outputLabel value="#{(required and editable ? '* ' : '')}#{msg[label]}#{(not editable ? ': ' : '')}" style="white-space: nowrap;"
+	styleClass="#{(required and editable ? 'labelRequired' : '')}#{(not editable ? 'labelNonEditable' : '')}" for="#{for}" rendered="#{rendered and renderLabel}" />
+	
+	<c:if test="#{labelRequired}">
+		<c:set var="required" value="false" />
+	</c:if>
+	
+	<h:panelGrid id="#{id}_pan" columns="2" cellpadding="0" cellspacing="0" rendered="#{rendered and renderText}">
+		<h:inputText id="#{id}" value="#{value}" style="width: #{width}px; #{style}"  required="#{required}" disabled="#{disabled == null ? false : disabled}" 
+		rendered="#{editable == null ? true : editable}" immediate="#{immediate}" maxlength="#{(maxlength==null) ? 10000 : maxlength}" converter="#{converter}">
+			<ui:insert />
+		</h:inputText>
+		<h:outputText id="#{id}_out" value="#{value}" rendered="#{editable == null ? false : not editable}" styleClass="textNonEditable" style="#{style}">
+			<ui:insert />
+		</h:outputText>
+		<h:message id="#{id}_msg" for="#{id}" styleClass="localMessage" style="margin-left: 10px;"></h:message>
+	</h:panelGrid>
+</ui:composition>

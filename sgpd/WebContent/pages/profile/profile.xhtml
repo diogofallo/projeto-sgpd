@@ -1,0 +1,40 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+                
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.profile.resource.labels" />
+
+	<ui:define name="label">
+		#{msg.title}
+	</ui:define>
+	<ui:define name="body">
+		<h:form>
+			<rich:panel>
+		    	<f:facet name="header">#{msg.title}</f:facet>
+		    
+		    	<h:panelGrid columns="2">
+		    		<t:text id="login" label="edit.login" value="#{usuario.username}" required="true" disabled="true" />
+		    		<t:text id="nome" label="edit.nome" value="#{usuario.nome}" required="true" width="250" />
+		    		<t:combo id="idioma" label="edit.idioma" value="#{usuario.idioma}" 
+		    		listItems="#{idiomaAction.all}" itemLabel="descricao" required="true" />
+		    		
+		    		<br />
+		    	</h:panelGrid>
+		    	<h:panelGrid columns="3">
+		    		<t:button id="btSave" bean="#{profile}" action="save" value="edit.button.save" />
+		    		<t:button id="btCancel" bean="#{profile}" action="cancel" value="edit.button.cancel" immediate="true" />
+		    		<t:button id="btChangePass" bean="#{profile}" action="changePass" value="edit.button.change_pass" />
+		    	</h:panelGrid>
+		    </rich:panel>
+		</h:form>
+	</ui:define> 
+</ui:composition>

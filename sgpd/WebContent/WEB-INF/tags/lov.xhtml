@@ -1,0 +1,44 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags">
+
+	<c:if test="#{editable eq null}"><c:set var="editable" value="true" /></c:if>
+
+	<h:outputLabel styleClass="labelNonEditable" value="#{msg[label]}:" />
+	
+	<h:panelGrid columns="2">
+		<h:outputText id="#{idLov}_out" value="#{value}" styleClass="textNonEditable" style="#{editable ? 'text-decoration: underline;' : ''}" />
+		
+		<a:region rendered="#{editable}">
+			<table border="0"><tr>
+			  <td>
+				<a:commandLink actionListener="#{bean[reset]}" oncomplete="Richfaces.showModalPanel('#{idLov}', { top: '50px'})" styleClass="toolBarLink" reRender="#{idLov}tabSelecao">
+					<f:param id="#{idLov}_bean_class" name="#{idLov}_bean_class" value="#{beanClass}" />
+					<f:param id="#{idLov}_orderBy" name="#{idLov}_orderBy" value="#{orderBy}" />				
+					<h:graphicImage style="margin-left: 10px;" value="/img/find_16.png"></h:graphicImage>
+				</a:commandLink>
+			  </td>
+			  <td>
+				<t:button 
+				  id="#{idLov}_RecursoHumano" 
+				  value="#{RHlabel eq null ? '' : msg[RHlabel]}"
+				  bean="#{bean}"
+				  action="#{RHaction}"
+				  ajax="#{RHajax}"
+				  immediate="true"
+				  rendered="#{RHrendered eq null ? false : RHrendered}" 
+				/>
+			  </td>
+			</tr>
+			</table>
+		</a:region>
+	</h:panelGrid>
+	
+	<ui:insert />
+</ui:composition>

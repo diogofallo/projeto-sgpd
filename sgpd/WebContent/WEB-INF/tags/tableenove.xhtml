@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+				xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:rich="http://richfaces.org/rich">
+                
+	<c:if test="#{rowId == null}"><c:set var="rowId" value="#{row.id}" /></c:if>
+	<c:if test="#{selectable == null}"><c:set var="selectable" value="true" /></c:if>
+
+	<rich:panel id="#{id}" header="#{msg['edit.listShuttle.source']}" style="height:#{height}px;width:#{width}px;margin:0px;padding:0px;" >
+		<div style="left:-8px;top:-10px;position:relative;margin:0px;padding:0px;overflow-x:hidden;overflow-y:auto;width:#{width-2}px; height:#{height-20}px;">
+			<h:panelGrid id="#{id}_corpo" columns="1" width="#{width}" cellpadding="0" cellspacing="0">		
+				<rich:dataTable value="#{value}" id="#{id}_table" style="#{style}; height: #{height}px;" columnsWidth="#{columnsWidth}" 
+								rows="#{rows}" var="row" rowClasses="tab_row_normal" rowKeyVar="rowKey"
+		 						onRowClick="if(#{selectable}) e_onClick(this, '#{rowId}')" 
+		 						onRowMouseOver="if(#{selectable}) e_onOver(this, '#{rowId}')" 
+		 						onRowMouseOut="if(#{selectable}) e_onOut(this, '#{rowId}')">
+					<ui:insert />
+				</rich:dataTable>
+				<f:verbatim><script>verifySelection('#{compareId}');</script></f:verbatim>
+			</h:panelGrid>
+		</div>
+	</rich:panel>
+</ui:composition>

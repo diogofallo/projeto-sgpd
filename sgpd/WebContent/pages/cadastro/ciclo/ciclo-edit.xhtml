@@ -1,0 +1,164 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+        
+        
+	<ui:define name="header">
+		<style>
+			.space {
+				padding-left: 20px;
+			}
+			
+			.desc_head {
+				font-weight: bold;
+			}
+			
+			.cell_center {
+				text-align: center; 
+				border: solid 1px black;
+			}
+		</style>
+	</ui:define>
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.cadastro.ciclo.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body">
+		<h:form id="form">
+		    <rich:panel header="#{msg['edit.title']} #{cicloSelected.sigla}">
+		    	<rich:tabPanel selectedTab="#{utilAction.hmAux['tab_ciclo']}">
+		    		<rich:tab label="#{msg['edit.tab.geral']}">
+		    			<h:panelGrid columns="4" columnClasses=",,space,">
+					    	<t:text id="data_base" label="edit.data_base.label" value="#{cicloSelected.dataBase}" editable="false">
+					    		<f:convertDateTime pattern="MMM/yyyy" />
+					    	</t:text>
+					    	
+					    	<t:text id="sigla" label="edit.sigla.label" value="#{cicloSelected.sigla}" required="true" editable="#{ciclo.editable}" />
+					    	
+					    	<t:month  id="inicio_rol" label="edit.inicio_rol.label" editable="#{ciclo.editable}" required="true"
+				    		monthValue="#{ciclo.hmDate['inicio_rol_month']}" yearValue="#{ciclo.hmDate['inicio_rol_year']}" />
+					    	
+					    	<t:month  id="fim_rol" label="edit.fim_rol.label" editable="#{ciclo.editable}" required="true" style=""
+				    		monthValue="#{ciclo.hmDate['fim_rol_month']}" yearValue="#{ciclo.hmDate['fim_rol_year']}" />
+				    		
+				    		<t:month  id="inicio_prg" label="edit.inicio_prg.label" editable="#{ciclo.editable}" required="true"
+				    		monthValue="#{ciclo.hmDate['inicio_prg_month']}" yearValue="#{ciclo.hmDate['inicio_prg_year']}" />
+					    	
+					    	<t:month  id="fim_prg" label="edit.fim_prg.label" editable="#{ciclo.editable}" required="true"
+				    		monthValue="#{ciclo.hmDate['fim_prg_month']}" yearValue="#{ciclo.hmDate['fim_prg_year']}" />
+				    		
+				    		<t:text id="perc_pd" label="edit.perc_pd.label" value="#{cicloSelected.percPD}" required="true" editable="#{ciclo.editable}" />
+				    		<t:text id="perc_ee" label="edit.perc_ee.label" value="#{cicloSelected.percEE}" required="true" editable="#{ciclo.editable}" />
+				    		<t:text id="perc_fndct" label="edit.perc_fndct.label" value="#{cicloSelected.percFNDCT}" required="true" editable="#{ciclo.editable}" />
+				    		<t:text id="perc_epe" label="edit.perc_epe.label" value="#{cicloSelected.percEPE}" required="true" editable="#{ciclo.editable}" />
+				    		
+				    		<t:text id="perc_total" label="edit.total.label" editable="#{ciclo.editable}" disabled="true" value="#{cicloSelected.percPD + cicloSelected.percEE + cicloSelected.percEPE + cicloSelected.percFNDCT}" />
+				    	</h:panelGrid>
+		    		</rich:tab>
+		    		<rich:tab label="#{msg['edit.tab.coordenador']}" disabled="#{cicloSelected.id eq null}">
+		    			<h:panelGrid columns="2">
+		    				<t:text id="lov_nome" label="edit.coord.nome" value="#{ciclo.coordenador.pessoa.nome}" editable="false" />
+		    				<t:text id="lov_cpf" label="edit.coord.cpf" value="#{ciclo.coordenador.pessoa.cpfFormated}" editable="false" />
+		    				<t:text id="lov_nasc" label="edit.coord.nasc" value="#{ciclo.coordenador.pessoa.dataNascimento}" editable="false" />
+		    				<t:date id="data_inicio" label="edit.coord.data_inicio" value="#{ciclo.coordenador.dataInicio}" editable="false" />
+		    				<t:date id="data_fim" label="edit.coord.data_fim" value="#{ciclo.coordenador.dataFim}" editable="false" />
+			    		</h:panelGrid>
+			    		<br />
+			    		<h:panelGrid columns="2">
+			    			<t:button id="btA" bean="#{ciclo}" action="editCoordAtual" value="button.edit_coord_atual" rendered="#{ciclo.editable and ciclo.coordenador.id ne null}" width="250" />
+			    			<t:button id="btB" bean="#{ciclo}" action="changeCoord" value="button.change_coord" width="250" rendered="#{ciclo.editable and ciclo.coordenador.id ne null}" />
+			    			<t:button id="btC" bean="#{ciclo}" action="changeCoord" value="button.define_coord" width="250" rendered="#{ciclo.editable and ciclo.coordenador.id eq null}"/>
+			    		</h:panelGrid>
+			    		
+		    			<t:separator />
+		    			
+		    			<t:text id="desc_hist" label="edit.coord.hist" editable="false" />
+		    			<br />
+		    			<a:outputPanel ajaxRendered="true">
+		    				<t:table id="tabHist" value="#{ciclo.coordenadorHistoricoList}" maxPages="5" rows="5" width="600">
+			    				<f:facet name="header">
+			    					<rich:columnGroup>
+				    					<t:column width="100" value="#{msg['edit.coord.data_inicio']}" styleClass="date_text" />
+				    					<t:column width="100" value="#{msg['edit.coord.data_fim']}" styleClass="date_text" />
+				    					<t:column width="300" value="#{msg['edit.coord.nome']}" />
+				    					<t:column width="100" value="#{msg['edit.coord.cpf']}" />
+				    				</rich:columnGroup>
+			    				</f:facet>
+			    				<t:column width="100" value="#{row.dataInicio}" />
+			    				<t:column width="100" value="#{row.dataFim}" />
+			    				<t:column width="300" value="#{row.pessoa.nome}" />
+		    					<t:column width="100" value="#{row.pessoa.cpfFormated}" />
+			    			</t:table>
+		    			</a:outputPanel>
+		    		</rich:tab>
+		    		<rich:tab label="#{msg['edit.tab.processo']}" disabled="#{cicloSelected.id eq null}">
+		    			<ui:include src="ciclo-edit-processo.xhtml" />
+		    		</rich:tab>
+		    		<rich:tab label="#{msg['edit.tab.projeto']}" disabled="#{cicloSelected.id eq null}">
+		    			<ui:include src="ciclo-edit-projeto.xhtml" />
+		    		</rich:tab>
+		    		<rich:tab label="#{msg['edit.tab.memoria']}" disabled="#{cicloSelected.id eq null}">
+		    			<ui:include src="ciclo-edit-memoria.xhtml" />
+		    		</rich:tab>
+		    	</rich:tabPanel>
+		    	
+		    	<br />
+		    	<t:button id="btSave" bean="#{ciclo}" action="save" value="button.save" rendered="#{ciclo.editable}" />
+		    	<t:button id="btCancel" bean="#{ciclo}" action="cancel" value="button.cancel" immediate="true" />
+		    </rich:panel>
+		    <f:verbatim>
+			    <script>
+			    	perc_pd = document.getElementById("form:perc_pd");
+			    	perc_ee = document.getElementById("form:perc_ee");
+			    	perc_fndct = document.getElementById("form:perc_fndct");
+			    	perc_epe = document.getElementById("form:perc_epe");
+			    	perc_total = document.getElementById("form:perc_total");
+			    	
+			    	perc_pd.onblur = function() { preencheTotal(); }
+			    	perc_ee.onblur = function() { preencheTotal(); }
+			    	perc_fndct.onblur = function() { preencheTotal(); }
+			    	perc_epe.onblur = function() { preencheTotal(); }
+			    	
+			    	function preencheTotal() {
+			    		perc_pd.value = perc_pd.value.replace(",", ".");
+			    		perc_ee.value = perc_ee.value.replace(",", ".");
+			    		perc_fndct.value = perc_fndct.value.replace(",", ".");
+			    		perc_epe.value = perc_epe.value.replace(",", ".");
+			    		
+			    		pd = parseFloat(perc_pd.value.replace(",", "."), 10);
+			    		ee = parseFloat(perc_ee.value.replace(",", "."), 10);
+			    		fndct = parseFloat(perc_fndct.value.replace(",", "."), 10);
+			    		epe = parseFloat(perc_epe.value.replace(",", "."), 10);
+			    		
+			    		pd = pd * 10000;
+			    		ee = ee * 10000;
+			    		fndct = fndct * 10000;
+			    		epe = epe * 10000;
+			    		
+			    		total = pd + ee + fndct + epe;
+			    		total = total / 10000;
+			    		
+			    		if(isNaN(total)) {
+			    			perc_total.value = "Valores Incorretos";
+			    		} else {
+			    			perc_total.value = total;
+			    		}
+			    	}
+			    	
+			    	preencheTotal();
+			    </script>
+			</f:verbatim>
+	    </h:form>
+	</ui:define> 
+</ui:composition>

@@ -1,0 +1,4 @@
+#Sat Dec 08 01:01:44 BRST 2007
+default.configuration=sgpd-ejb
+eclipse.preferences.version=1
+hibernate3.enabled=true

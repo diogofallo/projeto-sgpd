@@ -1,0 +1,54 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.cadastro.link.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body">
+		<h:form>
+		    <rich:panel header="#{msg['search.title']}">
+		    	
+		    	<h:panelGrid columns="2">
+		    		<t:text id="titulo" label="search.label.titulo" value="#{link.hmFilter['titulo']}" width="350" />
+		    		<t:combo id="categoria" label="search.label.tipo" value="#{link.hmFilter['categoria']}"  
+		    		listItems="#{categoriaLink.all}" itemLabel="descricao" />
+		    	</h:panelGrid>
+		    	<br />
+		    	<t:button id="find" bean="#{link}" action="find" value="search.button.search" width="150"
+		    		ajax="true" reRender="tabSelecao, pan"/>
+		    	
+		    	<t:separator />
+		    	
+		    	<t:editToolBar id="pan" bean="#{link}" selected="#{linkSelected}"
+		    	actionNew="add" actionDelete="delete" actionView="view" actionEdit="edit" />
+		    	
+	    		<t:table id="tabSelecao" value="#{linkResultList}" compareId="#{linkSelected.id}" maxPages="5" rows="5">
+	    			<f:facet name="header">
+		    			<rich:columnGroup>
+		    				<t:column width="200" value="#{msg['search.table.column.categoria']}" />
+		    				<t:column width="400" value="#{msg['search.table.column.link']}" />
+	    				</rich:columnGroup>
+		    		</f:facet>
+		    		<t:column width="200" value="#{row.categoriaLink.descricao}" />
+		    		<t:column width="400" value="">
+		    			<a href="#{row.url}" target="_blank">
+		    				<h:outputText value="#{row.titulo}" style="white-space: nowrap" />
+		    			</a>
+		    		</t:column>
+    				<t:selectColumn bean="#{link}" action="select" reRender="pan" />
+		    	</t:table>
+		    </rich:panel>
+	    </h:form>
+	</ui:define> 
+</ui:composition>

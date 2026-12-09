@@ -1,0 +1,65 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template_prjAtivo.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.acompanhamento.capacitacao.resource.labels" />
+	<ui:param name="panelHeader" value="#{msg['search.title']}" />
+	
+	<ui:define name="label">
+		#{prj.ativo.nome} - #{msg['title']}
+	</ui:define>
+	<ui:define name="body_projeto">
+		<h:panelGrid columns="2">
+			<t:text id="t_ano" label="label.ano" value="#{capacitacao.cicloProjeto.ciclo.sigla}" editable="false" />
+			<t:text id="t_mes" label="label.mes" value="#{capacitacao.mesSelected.label}" editable="false" />
+		</h:panelGrid>
+		<t:separator />
+		
+				<t:table id="tabRecurso" value="#{capacitacao.lancamentoCapacitacaoList}" width="550" maxPages="5" rows="20" selectable="false">
+					<f:facet name="header">
+						<rich:columnGroup>
+							<rich:column width="250"><h:outputText value="#{msg['table.tipo']}" /></rich:column>
+							<rich:column width="100"><h:outputText value="#{msg['table.colaboradores']}" /></rich:column>
+							<rich:column width="100"><h:outputText value="#{msg['table.horas']}" /></rich:column>
+							<rich:column width="100"><h:outputText value="#{msg['table.total']}" /></rich:column>
+						</rich:columnGroup>
+					</f:facet>
+		   			<rich:column width="250">
+		   				<h:outputLabel value="#{row.tipoCapacitacao.descricao}" />
+		   				<f:facet name="footer"><h:outputText value="" /></f:facet>
+		   			</rich:column>
+		   			<rich:column width="100">
+		   				<h:inputText value="#{row.numeroColaboradores}" style="width: 75px" converter="#{utilAction.doubleConverter}">
+		   					<a:support event="onblur" reRender="txt_total, total_1, total_2, total_3" />
+		   				</h:inputText>
+		   				<f:facet name="footer"><h:outputText id="total_1" value="#{capacitacao.totalColabotadores}" converter="#{utilAction.doubleConverter}" /></f:facet>
+		   			</rich:column>
+		   			<rich:column width="100">
+		   				<h:inputText value="#{row.numeroHoras}" style="width: 75px" converter="#{utilAction.doubleConverter}">
+		   					<a:support event="onblur" reRender="txt_total, total_1, total_2, total_3" />
+		   				</h:inputText>
+		   				<f:facet name="footer"><h:outputText id="total_2" value="#{capacitacao.totalHoras}" converter="#{utilAction.doubleConverter}" /></f:facet>
+		   			</rich:column>
+		   			<rich:column width="100">
+		   				<h:outputText id="txt_total" value="#{row.total}" converter="#{utilAction.doubleConverter}" />
+		   				<f:facet name="footer">
+		   					<h:outputText id="total_3" value="#{capacitacao.totalGeral}" converter="#{utilAction.doubleConverter}" />
+		   				</f:facet>
+		   			</rich:column>
+		   		</t:table>
+		<br />
+		<t:button id="btSave" bean="#{capacitacao}" action="save" value="button.save" width="150" />
+		<t:button id="btCancel" bean="#{capacitacao}" action="cancel" value="button.cancel" width="150" immediate="true" />
+		<t:button id="btMemoria" bean="#{capacitacao}" action="savememorias" value="button.save" width="150" />
+		<h:inputHidden id="p_menu_sel" value="ACE-MEMORIAS" />
+	</ui:define> 
+</ui:composition>

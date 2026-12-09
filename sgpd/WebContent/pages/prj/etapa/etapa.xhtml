@@ -1,0 +1,63 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template_prjAtivo.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.prj.etapa.resource.labels" />
+	<ui:param name="panelHeader" value="#{msg['etapa.title']}" />
+	
+	<ui:define name="label">
+		#{prj.ativo.nome} - #{msg['title']}
+	</ui:define>
+	<ui:define name="body_projeto">
+
+   				<h:panelGrid columns="1">
+   					<t:text id="desc_recurso" label="etapa.label.descricao" editable="false" />
+   					<t:table id="tabRecurso" value="#{prj.cronogromaFisicoAction.hmCronogramaList}" rowId="#{row['id']}" width="750" maxPages="5" rows="20">
+   						<f:facet name="header">
+   							<rich:columnGroup>
+   								<rich:column width=""><h:outputText value="#{msg['etapa.table.numero']}" /></rich:column>
+   								<rich:column width=""><h:outputText value="#{msg['etapa.table.nome']}" /></rich:column>
+   								<rich:column width=""><h:outputText value="#{msg['etapa.table.ano']}" /></rich:column>
+   								<rich:column width=""><h:outputText value="#{msg['etapa.table.mes_1']}" /></rich:column>
+   								<rich:column width=""><h:outputText value="#{msg['etapa.table.mes_2']}" /></rich:column>
+   								<rich:column width=""><h:outputText value="#{msg['etapa.table.mes_3']}" /></rich:column>
+   								<rich:column width=""><h:outputText value="#{msg['etapa.table.mes_4']}" /></rich:column>
+   								<rich:column width=""><h:outputText value="#{msg['etapa.table.mes_5']}" /></rich:column>
+   								<rich:column width=""><h:outputText value="#{msg['etapa.table.mes_6']}" /></rich:column>
+   								<rich:column width=""><h:outputText value="#{msg['etapa.table.mes_7']}" /></rich:column>
+   								<rich:column width=""><h:outputText value="#{msg['etapa.table.mes_8']}" /></rich:column>
+   								<rich:column width=""><h:outputText value="#{msg['etapa.table.mes_9']}" /></rich:column>
+   								<rich:column width=""><h:outputText value="#{msg['etapa.table.mes_10']}" /></rich:column>
+   								<rich:column width=""><h:outputText value="#{msg['etapa.table.mes_11']}" /></rich:column>
+   								<rich:column width=""><h:outputText value="#{msg['etapa.table.mes_12']}" /></rich:column>
+   							</rich:columnGroup>
+   						</f:facet>
+		    			<rich:column width="" style="text-align: center"><h:outputLabel value="#{row['numero']}" /></rich:column>
+		    			<rich:column width=""><h:outputLabel value="#{row['nome']}" /></rich:column>
+		    			<rich:column width="" style="text-align: center"><h:outputLabel value="#{row['ano']}" /></rich:column>
+		    			<rich:column width="" style="text-align: center"><h:outputLabel value=" X " rendered="#{row['mes_1']}" /></rich:column>
+		    			<rich:column width="" style="text-align: center"><h:outputLabel value=" X " rendered="#{row['mes_2']}" /></rich:column>
+		    			<rich:column width="" style="text-align: center"><h:outputLabel value=" X " rendered="#{row['mes_3']}" /></rich:column>
+		    			<rich:column width="" style="text-align: center"><h:outputLabel value=" X " rendered="#{row['mes_4']}" /></rich:column>
+		    			<rich:column width="" style="text-align: center"><h:outputLabel value=" X " rendered="#{row['mes_5']}" /></rich:column>
+		    			<rich:column width="" style="text-align: center"><h:outputLabel value=" X " rendered="#{row['mes_6']}" /></rich:column>
+		    			<rich:column width="" style="text-align: center"><h:outputLabel value=" X " rendered="#{row['mes_7']}" /></rich:column>
+		    			<rich:column width="" style="text-align: center"><h:outputLabel value=" X " rendered="#{row['mes_8']}" /></rich:column>
+		    			<rich:column width="" style="text-align: center"><h:outputLabel value=" X " rendered="#{row['mes_9']}" /></rich:column>
+		    			<rich:column width="" style="text-align: center"><h:outputLabel value=" X " rendered="#{row['mes_10']}" /></rich:column>
+		    			<rich:column width="" style="text-align: center"><h:outputLabel value=" X " rendered="#{row['mes_11']}" /></rich:column>
+		    			<rich:column width="" style="text-align: center"><h:outputLabel value=" X " rendered="#{row['mes_12']}" /></rich:column>
+		    		</t:table>
+   				</h:panelGrid>
+
+	</ui:define> 
+</ui:composition>

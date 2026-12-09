@@ -1,0 +1,57 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template_prjAtivo.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.cadastro.cicloprojeto.resource.labels" />
+	<ui:param name="panelHeader" value="#{msg['search.title']}" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body_projeto">
+
+	    	 	<t:editToolBar id="pan" bean="#{cicloProjeto}" selected="#{prjCicloProjetoSelected}"
+		    	 actionDelete="delete" actionView="view" actionEdit="edit" 
+		    	 disableDelete="#{(prjCicloProjetoSelected.cicloProjeto.id == null) ? true : false}" />
+		    	  
+	    		<t:table id="tabSelecao" value="#{prjCicloProjetoResultList}" compareId="#{prjCicloProjetoSelected.id}" maxPages="5" rows="5">
+	    			<f:facet name="header">
+		    			<rich:columnGroup>
+		    				<rich:column width="70"><h:outputText value="#{msg['label.projeto.ano']}" /></rich:column>
+		    				<rich:column width="70"><h:outputText value="#{msg['label.ciclo']}" /></rich:column>
+		    				<rich:column width="80"><h:outputText value="#{msg['label.cicloProjeto.dataInicio']}" /></rich:column>
+		    				<rich:column width="80"><h:outputText value="#{msg['label.cicloProjeto.dataFim']}" /></rich:column>
+		    				<rich:column width="80"><h:outputText value="#{msg['label.cicloProjeto.numeroContrato']}" /></rich:column>
+		    				<rich:column width="100"><h:outputText value="#{msg['label.cicloProjeto.numero_aneel']}" /></rich:column>
+		    				<rich:column width="100"><h:outputText value="#{msg['label.despacho.numero']}" /></rich:column>
+		    				<rich:column width="100"><h:outputText value="#{msg['label.despacho.data']}" /></rich:column>
+		    				<rich:column width="50"><h:outputText value="#{msg['label.odi']}" /></rich:column>
+		    				<rich:column width="50"><h:outputText value="#{msg['label.ods']}" /></rich:column>
+		    				<rich:column width="50"><h:outputText value="#{msg['label.cci']}" /></rich:column>
+		    				<rich:column width="50"><h:outputText value="#{msg['label.ccd']}" /></rich:column>
+	    				</rich:columnGroup>
+		    		</f:facet>
+		    		<rich:column width="70"><h:outputText value="#{row.ano}" /></rich:column>
+		    		<rich:column width="70"><h:outputText value="#{row.cicloProjeto.ciclo.sigla}" /></rich:column>
+    				<rich:column width="80"><h:outputText value="#{row.cicloProjeto.dataInicio}" /></rich:column>
+    				<rich:column width="80"><h:outputText value="#{row.cicloProjeto.dataFim}" /></rich:column>
+    				<rich:column width="80"><h:outputText value="#{row.cicloProjeto.numeroContrato}" /></rich:column>
+    				<rich:column width="100"><h:outputText value="#{row.cicloProjeto.numeroAneel}" /></rich:column>
+    				<rich:column width="100"><h:outputText value="#{row.cicloProjeto.ciclo.despachoCiclo.numero}" /></rich:column>
+    				<rich:column width="100"><h:outputText value="#{row.cicloProjeto.ciclo.despachoCiclo.data}" /></rich:column>
+    				<t:column width="50" value="#{row.cicloProjeto.odi.numero}" />
+    				<t:column width="50" value="#{row.cicloProjeto.ods.numero}" />
+    				<t:column width="50" value="#{row.cicloProjeto.cci.numero}" />
+    				<t:column width="50" value="#{row.cicloProjeto.ccd.numero}" />
+    				<t:selectColumn bean="#{cicloProjeto}" action="select" reRender="pan" />
+		    	</t:table>
+	</ui:define> 
+</ui:composition>

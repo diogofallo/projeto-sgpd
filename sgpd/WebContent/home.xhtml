@@ -1,0 +1,53 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.home.resource.labels" />
+	
+	<ui:define name="label">
+		#{msg['title']}
+	</ui:define>
+	<ui:define name="body">
+		<h:form>
+		    <rich:panel style="margin-top: 5px">
+		    	<f:facet name="header">#{msg['notice.title']}</f:facet>
+	    		<marquee id="m_not" direction="up" scrolldelay="1000" style="height: 100px" scrollamount="10" onmouseout="this.start()" onmouseover="this.stop()">
+	    			<c:forEach items="#{noticiaAction.noticiasValidas}" var="item">
+	    				<b><h:outputText value="#{item.titulo}"></h:outputText></b>
+	    				<br/><br/>
+	    				<h:outputText value="#{item.descricao}"></h:outputText>
+	    				<br/>
+	    				<t:upload bean="#{item}" data="arquivo" fileName="arquivoNome" editable="false" rendered="#{item.arquivoNome ne null}" />
+	    				<t:separator />
+	    			</c:forEach>
+	    		</marquee>
+		    </rich:panel>
+		    <br />
+		    <rich:panel style="margin-top: 5px">
+		    	<f:facet name="header">Links</f:facet>
+		    	
+		    	<rich:tree switchType="ajax">
+		    		<rich:treeNodesAdaptor nodes="#{categoriaLink.all}" var="categoria" includedNode="#{categoria.contemLinks}">
+		    			<rich:treeNode name="icon"><h:outputText value="#{categoria.descricao}" /></rich:treeNode>
+	    				<rich:treeNodesAdaptor nodes="#{categoria.linkList}" var="item">
+			    			<rich:treeNode>
+			    				<a href="#{item.url}" target="_blank">
+				    				<h:outputText value="#{item.titulo}" style="white-space: nowrap" />
+				    			</a>
+			    			</rich:treeNode>
+		    			</rich:treeNodesAdaptor>
+		    		</rich:treeNodesAdaptor>
+				</rich:tree>
+		    </rich:panel>
+		</h:form>
+	</ui:define> 
+</ui:composition>

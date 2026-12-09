@@ -1,0 +1,108 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template_prjAtivo.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.acompanhamento.lancamentofiscal.resource.labels" />
+	<ui:param name="panelHeader" value="#{msg['search.title']}" />
+	
+	<ui:define name="label">
+		#{prj.ativo.nome} - #{msg['title']}
+	</ui:define>
+	<ui:define name="body_projeto">
+		<h:panelGrid columns="2">
+			<t:text id="t_ano" label="label.ano" value="#{lancamentoFiscal.cicloProjeto.ciclo.sigla}" editable="false" />
+			<t:text id="t_mes" label="label.mes" value="#{lancamentoFiscal.mesSelected.label}" editable="false" />
+		</h:panelGrid>
+		<t:separator />
+		
+		<t:table id="tabLancFis" value="#{lancamentoFiscal.lancamentoFiscaList}" selectable="false" width="740" maxPages="5" rows="10">
+			<f:facet name="header">
+				<rich:columnGroup>
+					<t:column width="20" value="" />
+					<t:column width="200" value="#{msg['table.rubrica']}" />
+					<t:column width="100" value="#{msg['table.previsto']}" />
+					<t:column width="100" value="#{msg['table.realizado']}" />
+					<t:column width="140" value="#{msg['table.aprovado']}" />
+					<t:column width="100" value="#{msg['table.aprov_real']}" />
+					<t:column width="100" value="#{msg['table.aprov_prev']}" />
+				</rich:columnGroup>
+			</f:facet>
+			<rich:column width="20">
+				<h:commandLink action="acomp-arquivos-find" actionListener="#{arquivo.actionSelect}" style="border: 0px" rendered="#{row.id ne null}">
+					<h:graphicImage value="/img/files.png" style="border: 0px" />
+					<f:param name="p_origem" value="LANCAMENTO_FISCAL" />
+					<f:param name="p_id_origem" value="#{row.id}" />
+					<f:param name="p_view_id" value="acomp-lanc_fiscal-edit" />
+				</h:commandLink>
+				<f:facet name="footer"><h:outputText value="" /></f:facet>
+			</rich:column>
+			<rich:column width="200">
+				<h:outputText value="#{row.rubricaMenor.descricao}" />
+				<f:facet name="footer"><h:outputText value="" /></f:facet>
+			</rich:column>
+			<rich:column>
+				<h:outputText value="#{row.valorPrevisto}" >
+					<f:convertNumber type="currency" />
+				</h:outputText>
+				<f:facet name="footer">
+					<h:outputText id="txt_total_1" value="#{lancamentoFiscal.totalPrevisto}">
+						<f:convertNumber type="currency" />
+					</h:outputText>
+				</f:facet>
+			</rich:column>
+			<rich:column width="100">
+				<h:outputText value="#{row.valorRealizado}">
+					<f:convertNumber type="currency" />
+				</h:outputText>
+				<f:facet name="footer">
+					<h:outputText id="txt_total_2" value="#{lancamentoFiscal.totalRealizado}">
+						<f:convertNumber type="currency" />
+					</h:outputText>
+				</f:facet>
+			</rich:column>
+			<rich:column width="140">
+			<t:text id="txt_aprov"  value="#{row.valorAprovado}" converter="#{utilAction.doubleConverter}"
+                                                          required="false" readonly="false" rendered="true" width="100"
+                                                          ajax="true" reRender="txt_aprov, txt_1, txt_2, txt_total_1, txt_total_2, txt_total_3, txt_total_4, txt_total_5" />
+				<f:facet name="footer">
+					<h:outputText id="txt_total_3" value="#{lancamentoFiscal.totalAprovado}">
+						<f:convertNumber type="currency" />
+					</h:outputText>
+				</f:facet>
+			</rich:column>
+			<rich:column width="100">
+				<h:outputText id="txt_1" value="#{row.valorAprovado - row.valorRealizado}">
+					<f:convertNumber type="currency" />
+				</h:outputText>
+				<f:facet name="footer">
+					<h:outputText id="txt_total_4" value="#{lancamentoFiscal.totalAprovReal}">
+						<f:convertNumber type="currency" />
+					</h:outputText>
+				</f:facet>
+			</rich:column>
+			<rich:column width="100">
+				<h:outputText id="txt_2" value="#{row.valorAprovado - row.valorPrevisto}">
+					<f:convertNumber type="currency" />
+				</h:outputText>
+				<f:facet name="footer">
+					<h:outputText id="txt_total_5" value="#{lancamentoFiscal.totalAprovPrev}">
+						<f:convertNumber type="currency" />
+					</h:outputText>
+				</f:facet>
+			</rich:column>
+		</t:table>
+		
+		<br />
+		<t:button id="btSave" bean="#{lancamentoFiscal}" action="save" value="button.save" width="150" />
+		<t:button id="btCancel" bean="#{lancamentoFiscal}" action="cancel" value="button.cancel" width="150" immediate="true" />
+	</ui:define> 
+</ui:composition>

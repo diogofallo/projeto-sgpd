@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- <?xml version='1.0' encoding='UTF-8' ?> -->
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:s="http://jboss.com/products/seam/taglib"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:a="http://richfaces.org/a4j"
+	xmlns:c="http://java.sun.com/jstl/core"
+	xmlns:t="http://www.mfap.com.br/tags"
+	template="/layout/template_prjAtivo.xhtml">
+
+	<ui:param name="resourceBundle"
+		value="br.com.mfap.sgpd.prj.descricao.resource.labels" />
+	ui:param name="panelHeader" value="#{msg['description.title']}" />
+	
+	<ui:define name="label">
+		#{prj.ativo.nome} - #{msg['title']}
+	</ui:define>
+	<ui:define name="body_projeto">
+		<rich:tabPanel switchType="ajax">
+			<rich:tab label="#{msg['description.label.justification']}">
+				<h:panelGrid columns="1">
+					<t:textArea id="justificativa"
+						label="description.label.justification"
+						value="#{prj.ativo.descricaoJustificativa.descricao}"
+						editable="false" width="700" rows="20" />
+				</h:panelGrid>
+			</rich:tab>
+			<rich:tab label="#{msg['description.label.objective']}">
+				<h:panelGrid columns="1">
+					<t:textArea id="objective" label="description.label.objective"
+						value="#{prj.ativo.descricaoObjetivo.descricao}" editable="false"
+						width="700" rows="20" />
+				</h:panelGrid>
+			</rich:tab>
+			<rich:tab label="#{msg['description.label.biblio']}">
+				<h:panelGrid columns="1">
+					<t:textArea id="biblio" label="description.label.biblio"
+						value="#{prj.ativo.descricaoBibliografia.descricao}"
+						editable="false" width="700" rows="20" />
+				</h:panelGrid>
+			</rich:tab>
+			<rich:tab label="#{msg['description.label.metodologia']}">
+				<h:panelGrid columns="1">
+					<t:textArea id="metodologia" label="description.label.metodologia"
+						value="#{prj.ativo.descricaoMetodologia.descricao}"
+						editable="false" width="700" rows="20" />
+				</h:panelGrid>
+			</rich:tab>
+		</rich:tabPanel>
+	</ui:define>
+</ui:composition>

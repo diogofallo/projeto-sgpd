@@ -1,0 +1,41 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:s="http://jboss.com/products/seam/taglib"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:a="http://richfaces.org/a4j"
+	xmlns:t="http://www.mfap.com.br/tags" 
+	template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle"
+		value="br.com.mfap.sgpd.xml.projeto.prorrogacao.resource.labels" />
+
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}" />
+	</ui:define>
+	<ui:define name="body">
+		<h:form>
+			<rich:panel header="#{msg['edit.title']}">
+				<h:panelGrid columns="2">
+					<t:text id="nomeProjeto" label="edit.label.projeto" value="#{PdProjetoProrrogacaoBean.campos.nomeProjeto}" required="false" editable="false" />
+					
+					<t:text id="inicioProjeto" label="edit.label.inicio" value="#{PdProjetoProrrogacaoBean.campos.dataIncio}" required="false" editable="false" />
+					
+					<t:text id="duracaoAtual" label="edit.label.duracao.atual" value="#{PdProjetoProrrogacaoBean.campos.duracaoAtual}" required="false" editable="false" />
+					
+					<h:outputLabel value="#{msg['edit.label.nova.duracao']}"/>
+					<h:selectOneMenu value="#{PdProjetoProrrogacaoBean.campos.novaDuracao}" style="width:40px" >
+							<f:selectItems value="#{PdProjetoProrrogacaoBean.mesDuracao}" required="true"/>
+					</h:selectOneMenu>					
+				</h:panelGrid>
+			</rich:panel>
+			<br />
+			<t:button id="btSave" bean="#{PdProjetoProrrogacaoBean}" action="save" value="edit.button.save" width="80" />
+		    <t:button id="btCancel" bean="#{PdProjetoProrrogacaoBean}" action="cancel" value="edit.button.cancel" width="80" immediate="true" />				
+			<t:button id="btXml" bean="#{ProjetoExportacaoBean}" action="exporta_projeto_prazoprorrogacao" value="#{msg['edit.button.xml']}" width="80" disabled="#{PdProjetoProrrogacaoBean.campos.dataAlt eq null}" />
+		</h:form>
+	</ui:define>
+</ui:composition>

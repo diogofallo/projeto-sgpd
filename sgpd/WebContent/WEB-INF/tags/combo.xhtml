@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+				xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:s="http://jboss.com/products/seam/taglib">
+	
+	<c:if test="#{rendered == null}"><c:set var="rendered" value="true"></c:set></c:if>
+	<c:if test="#{renderLabel == null}"><c:set var="renderLabel" value="true"></c:set></c:if>
+	<c:if test="#{renderCombo == null}"><c:set var="renderCombo" value="true"></c:set></c:if>
+	<c:if test="#{required == null}"><c:set var="required" value="false"></c:set></c:if>
+	<c:if test="#{editable == null}"><c:set var="editable" value="true"></c:set></c:if>
+	<c:if test="#{renderBlankItem == null}"><c:set var="renderBlankItem" value="true"></c:set></c:if>
+	<c:if test="#{fullSubmit != null}"><c:set var="fullSubmit" value="javascript:document.getElementById('#{fullSubmit}').submit();" /></c:if>
+	
+	<h:outputLabel value="#{(required and editable ? '* ' : '')}#{msg[label]}#{(not editable ? ': ' : '')}" style="white-space: nowrap;" 
+	styleClass="#{required and editable ? 'labelRequired' : ''}#{not editable ? 'labelNonEditable' : ''}" for="#{id}" rendered="#{rendered and renderLabel}" />
+	
+	<h:panelGrid id="#{id}_pan" columns="2" cellpadding="0" cellspacing="0" rendered="#{rendered and renderCombo}">
+		<h:selectOneMenu id="#{id}" value="#{value}" converter="#{utilAction.selectOneMenuConverter}" onchange="#{fullSubmit}"
+		style="width: #{width}px" required="#{required}" disabled="#{disabled == null ? false : disabled}" rendered="#{editable == null ? true : editable}">
+			
+			<ui:insert />
+			
+			<c:if test="#{not required and renderBlankItem}">
+				<f:selectItem itemLabel="" itemValue="#{null}" />
+			</c:if>
+			
+			<c:forEach items="#{listItems}" var="item">
+				<f:selectItem itemLabel="#{item[itemLabel]}" itemValue="#{item}" />
+			</c:forEach>
+		</h:selectOneMenu>
+		<h:outputText value="#{value[itemLabel]}" rendered="#{(editable == null ? false : not editable) and (itemLabel ne null)}" styleClass="textNonEditable" />
+		<h:outputText value="#{value}" rendered="#{(editable == null ? false : not editable) and (itemLabel eq null)}" styleClass="textNonEditable" />
+		<h:message for="#{id}" styleClass="localMessage" style="margin-left: 10px;"></h:message>
+	</h:panelGrid>
+</ui:composition>

@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Sgpd_CiclosPd" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="19" rightMargin="19" topMargin="28" bottomMargin="28" uuid="f9804972-f669-4711-8c11-b24d96ddfcba">
+	<property name="ireport.scriptlethandling" value="0"/>
+	<property name="ireport.encoding" value="UTF-8"/>
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<import value="net.sf.jasperreports.engine.*"/>
+	<import value="java.util.*"/>
+	<import value="net.sf.jasperreports.engine.data.*"/>
+	<parameter name="Ciclo" class="java.lang.String" isForPrompting="false"/>
+	<parameter name="Sub_DS_Geral" class="java.util.Collection" isForPrompting="false"/>
+	<parameter name="Sub_DS_Coord" class="java.util.Collection" isForPrompting="false"/>
+	<parameter name="Sub_DS_Proc" class="java.util.Collection" isForPrompting="false"/>
+	<parameter name="Sub_DS_Prop" class="java.util.Collection" isForPrompting="false"/>
+	<parameter name="Sub_DS_Sub1" class="java.util.Collection" isForPrompting="false"/>
+	<parameter name="Sub_DS_Sub2" class="java.util.Collection" isForPrompting="false"/>
+	<parameter name="Sub_DS_Exec" class="java.util.Collection" isForPrompting="false"/>
+	<parameter name="SubRelatorioGeral" class="java.lang.String">
+		<property name="SubRelatorioTit" value="false"/>
+		<defaultValueExpression><![CDATA["relatorio//Sgpd_SubCiclosPd_Geral.jasper"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SubRelatorioCoord" class="java.lang.String">
+		<property name="SubRelatorioTit" value="false"/>
+		<defaultValueExpression><![CDATA["relatorio//Sgpd_SubCiclosPd_Coord.jasper"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SubRelatorioProces" class="java.lang.String">
+		<property name="SubRelatorioTit" value="false"/>
+		<defaultValueExpression><![CDATA["relatorio//Sgpd_SubCiclosPd_Processo.jasper"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SubRelatorioPropost" class="java.lang.String">
+		<property name="SubRelatorioTit" value="false"/>
+		<defaultValueExpression><![CDATA["relatorio//Sgpd_SubCiclosPd_Proposta.jasper"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SubRelatorioSub1" class="java.lang.String">
+		<property name="SubRelatorioTit" value="false"/>
+		<defaultValueExpression><![CDATA["relatorio//Sgpd_SubCiclosPd_Sub1.jasper"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SubRelatorioSub2" class="java.lang.String">
+		<property name="SubRelatorioTit" value="false"/>
+		<defaultValueExpression><![CDATA["relatorio//Sgpd_SubCiclosPd_Sub2.jasper"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SubRelatorioExec" class="java.lang.String">
+		<property name="SubRelatorioTit" value="false"/>
+		<defaultValueExpression><![CDATA["relatorio//Sgpd_SubCiclosPd_Exec.jasper"]]></defaultValueExpression>
+	</parameter>
+	<field name="ciclo" class="java.lang.String">
+		<fieldDescription><![CDATA[ciclo]]></fieldDescription>
+	</field>
+	<field name="cpf" class="java.lang.String">
+		<fieldDescription><![CDATA[cpf]]></fieldDescription>
+	</field>
+	<field name="database" class="java.lang.String">
+		<fieldDescription><![CDATA[database]]></fieldDescription>
+	</field>
+	<field name="datadesp" class="java.util.Date">
+		<fieldDescription><![CDATA[datadesp]]></fieldDescription>
+	</field>
+	<field name="dataini" class="java.util.Date">
+		<fieldDescription><![CDATA[dataini]]></fieldDescription>
+	</field>
+	<field name="despnumero" class="java.lang.String">
+		<fieldDescription><![CDATA[despnumero]]></fieldDescription>
+	</field>
+	<field name="datasub2" class="java.util.Date">
+		<fieldDescription><![CDATA[datasub2]]></fieldDescription>
+	</field>
+	<field name="datasub1" class="java.util.Date">
+		<fieldDescription><![CDATA[datasub1]]></fieldDescription>
+	</field>
+	<field name="datafim" class="java.util.Date">
+		<fieldDescription><![CDATA[datafim]]></fieldDescription>
+	</field>
+	<field name="execand" class="java.lang.Integer">
+		<fieldDescription><![CDATA[execand]]></fieldDescription>
+	</field>
+	<field name="execnov" class="java.lang.Integer">
+		<fieldDescription><![CDATA[execnov]]></fieldDescription>
+	</field>
+	<field name="fimapurol" class="java.util.Date">
+		<fieldDescription><![CDATA[fimapurol]]></fieldDescription>
+	</field>
+	<field name="fimoficial" class="java.util.Date">
+		<fieldDescription><![CDATA[fimoficial]]></fieldDescription>
+	</field>
+	<field name="iniapurol" class="java.util.Date">
+		<fieldDescription><![CDATA[iniapurol]]></fieldDescription>
+	</field>
+	<field name="inioficial" class="java.util.Date">
+		<fieldDescription><![CDATA[inioficial]]></fieldDescription>
+	</field>
+	<field name="nascimento" class="java.util.Date">
+		<fieldDescription><![CDATA[nascimento]]></fieldDescription>
+	</field>
+	<field name="nome" class="java.lang.String">
+		<fieldDescription><![CDATA[nome]]></fieldDescription>
+	</field>
+	<field name="percee" class="java.lang.Double">
+		<fieldDescription><![CDATA[percee]]></fieldDescription>
+	</field>
+	<field name="percfndct" class="java.lang.Double">
+		<fieldDescription><![CDATA[percfndct]]></fieldDescription>
+	</field>
+	<field name="percepe" class="java.lang.Double">
+		<fieldDescription><![CDATA[percepe]]></fieldDescription>
+	</field>
+	<field name="percpd" class="java.lang.Double">
+		<fieldDescription><![CDATA[percpd]]></fieldDescription>
+	</field>
+	<field name="propaproext" class="java.lang.Integer">
+		<fieldDescription><![CDATA[propaproext]]></fieldDescription>
+	</field>
+	<field name="propaproint" class="java.lang.Integer">
+		<fieldDescription><![CDATA[propaproint]]></fieldDescription>
+	</field>
+	<field name="proprecext" class="java.lang.Integer">
+		<fieldDescription><![CDATA[proprecext]]></fieldDescription>
+	</field>
+	<field name="proprecint" class="java.lang.Integer">
+		<fieldDescription><![CDATA[proprecint]]></fieldDescription>
+	</field>
+	<field name="protsub1" class="java.lang.String">
+		<fieldDescription><![CDATA[protsub1]]></fieldDescription>
+	</field>
+	<field name="protsub2" class="java.lang.String">
+		<fieldDescription><![CDATA[protsub2]]></fieldDescription>
+	</field>
+	<field name="sub1aprand" class="java.lang.Integer">
+		<fieldDescription><![CDATA[sub1aprand]]></fieldDescription>
+	</field>
+	<field name="sub1aprnov" class="java.lang.Integer">
+		<fieldDescription><![CDATA[sub1aprnov]]></fieldDescription>
+	</field>
+	<field name="sub1envand" class="java.lang.Integer">
+		<fieldDescription><![CDATA[sub1envand]]></fieldDescription>
+	</field>
+	<field name="sub1envnov" class="java.lang.Integer">
+		<fieldDescription><![CDATA[sub1envnov]]></fieldDescription>
+	</field>
+	<field name="sub1repand" class="java.lang.Integer">
+		<fieldDescription><![CDATA[sub1repand]]></fieldDescription>
+	</field>
+	<field name="sub1repnov" class="java.lang.Integer">
+		<fieldDescription><![CDATA[sub1repnov]]></fieldDescription>
+	</field>
+	<field name="sub1revand" class="java.lang.Integer">
+		<fieldDescription><![CDATA[sub1revand]]></fieldDescription>
+	</field>
+	<field name="sub1revnov" class="java.lang.Integer">
+		<fieldDescription><![CDATA[sub1revnov]]></fieldDescription>
+	</field>
+	<field name="sub2repand" class="java.lang.Integer">
+		<fieldDescription><![CDATA[sub2repand]]></fieldDescription>
+	</field>
+	<field name="sub2envnov" class="java.lang.Integer">
+		<fieldDescription><![CDATA[sub2envnov]]></fieldDescription>
+	</field>
+	<field name="sub2envand" class="java.lang.Integer">
+		<fieldDescription><![CDATA[sub2envand]]></fieldDescription>
+	</field>
+	<field name="sub2aprand" class="java.lang.Integer">
+		<fieldDescription><![CDATA[sub2aprand]]></fieldDescription>
+	</field>
+	<field name="sub2aprnov" class="java.lang.Integer">
+		<fieldDescription><![CDATA[sub2aprnov]]></fieldDescription>
+	</field>
+	<field name="sub2repnov" class="java.lang.Integer">
+		<fieldDescription><![CDATA[sub2repnov]]></fieldDescription>
+	</field>
+	<variable name="zebra" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA["1"]]></variableExpression>
+	</variable>
+	<group name="SubGeral">
+		<groupExpression><![CDATA[]]></groupExpression>
+		<groupHeader>
+			<band height="59" splitType="Stretch">
+				<subreport isUsingCache="true">
+					<reportElement key="subreport-1" x="-17" y="6" width="590" height="51" uuid="df79a204-1a92-4d86-b762-0ad5b7c413a1"/>
+					<dataSourceExpression><![CDATA[new JRBeanCollectionDataSource($P{Sub_DS_Geral})]]></dataSourceExpression>
+					<subreportExpression><![CDATA[$P{SubRelatorioGeral}]]></subreportExpression>
+				</subreport>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band splitType="Stretch"/>
+		</groupFooter>
+	</group>
+	<group name="SubCoord">
+		<groupExpression><![CDATA[]]></groupExpression>
+		<groupHeader>
+			<band height="58" splitType="Stretch">
+				<subreport isUsingCache="true">
+					<reportElement key="subreport-2" x="-17" y="4" width="590" height="51" uuid="7d648a51-b1e1-4f61-89bf-538f7d86d418"/>
+					<dataSourceExpression><![CDATA[new JRBeanCollectionDataSource($P{Sub_DS_Coord})]]></dataSourceExpression>
+					<subreportExpression><![CDATA[$P{SubRelatorioCoord}]]></subreportExpression>
+				</subreport>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band splitType="Stretch"/>
+		</groupFooter>
+	</group>
+	<group name="SubProces">
+		<groupExpression><![CDATA[]]></groupExpression>
+		<groupHeader>
+			<band height="57" splitType="Stretch">
+				<subreport isUsingCache="true">
+					<reportElement key="subreport-3" x="-17" y="3" width="590" height="51" uuid="850ada2c-a4f7-494a-a1e7-9dfef07cd1ad"/>
+					<dataSourceExpression><![CDATA[new JRBeanCollectionDataSource($P{Sub_DS_Proc})]]></dataSourceExpression>
+					<subreportExpression><![CDATA[$P{SubRelatorioProces}]]></subreportExpression>
+				</subreport>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band splitType="Stretch"/>
+		</groupFooter>
+	</group>
+	<group name="SubProp">
+		<groupExpression><![CDATA[]]></groupExpression>
+		<groupHeader>
+			<band height="57" splitType="Stretch">
+				<subreport isUsingCache="true">
+					<reportElement key="subreport-4" x="-17" y="3" width="590" height="51" uuid="d799e709-b590-44cc-aa1f-37fcbdaa223e"/>
+					<dataSourceExpression><![CDATA[new JRBeanCollectionDataSource($P{Sub_DS_Prop})]]></dataSourceExpression>
+					<subreportExpression><![CDATA[$P{SubRelatorioPropost}]]></subreportExpression>
+				</subreport>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band splitType="Stretch"/>
+		</groupFooter>
+	</group>
+	<group name="SubSB1">
+		<groupExpression><![CDATA[]]></groupExpression>
+		<groupHeader>
+			<band height="57" splitType="Stretch">
+				<subreport isUsingCache="true">
+					<reportElement key="subreport-5" x="-17" y="3" width="590" height="51" uuid="4838cdd6-af4e-498f-9183-e66b9d2b8dbd"/>
+					<dataSourceExpression><![CDATA[new JRBeanCollectionDataSource($P{Sub_DS_Sub1})]]></dataSourceExpression>
+					<subreportExpression><![CDATA[$P{SubRelatorioSub1}]]></subreportExpression>
+				</subreport>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band splitType="Stretch"/>
+		</groupFooter>
+	</group>
+	<group name="SubSB2">
+		<groupExpression><![CDATA[]]></groupExpression>
+		<groupHeader>
+			<band height="57" splitType="Stretch">
+				<subreport isUsingCache="true">
+					<reportElement key="subreport-6" x="-17" y="4" width="590" height="51" uuid="cde3813e-4687-4f02-8b02-96d69a1ba113"/>
+					<dataSourceExpression><![CDATA[new JRBeanCollectionDataSource($P{Sub_DS_Sub2})]]></dataSourceExpression>
+					<subreportExpression><![CDATA[$P{SubRelatorioSub2}]]></subreportExpression>
+				</subreport>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band splitType="Stretch"/>
+		</groupFooter>
+	</group>
+	<group name="SubExec">
+		<groupExpression><![CDATA[]]></groupExpression>
+		<groupHeader>
+			<band height="57" splitType="Stretch">
+				<subreport isUsingCache="true">
+					<reportElement key="subreport-7" x="-17" y="3" width="590" height="51" uuid="5d0bc6d7-8a3d-4a87-83ce-69a36d1cc8d3"/>
+					<dataSourceExpression><![CDATA[new JRBeanCollectionDataSource($P{Sub_DS_Exec})]]></dataSourceExpression>
+					<subreportExpression><![CDATA[$P{SubRelatorioExec}]]></subreportExpression>
+				</subreport>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="1" splitType="Stretch"/>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="84" splitType="Stretch">
+			<image>
+				<reportElement key="image-1" x="3" y="2" width="133" height="43" uuid="9682b3aa-4997-4c54-930b-b6e634835013"/>
+				<imageExpression><![CDATA["\\img\\logo_sgpd_2.gif"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement key="staticText-1" x="139" y="2" width="264" height="25" uuid="ef845f05-038a-4edd-a7f1-aa2ddf9be905"/>
+				<textElement verticalAlignment="Middle">
+					<font size="14" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[Relatório Ciclos P&D]]></text>
+			</staticText>
+			<textField evaluationTime="Report" pattern="EEE, d MMM yyyy HH:mm:ss Z" isBlankWhenNull="false">
+				<reportElement key="textField-1" x="423" y="2" width="134" height="18" uuid="5e872b7f-ceee-46d1-9e8f-ac30e21d28a0"/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText-2" x="3" y="51" width="55" height="18" uuid="925c9793-01d2-44d9-a768-5121ffc938c8"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[Ciclo......:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField" x="60" y="51" width="169" height="18" uuid="33ac10d4-504f-4178-be56-210433e617c0"/>
+				<textElement verticalAlignment="Middle">
+					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{Ciclo}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement key="line-1" x="0" y="77" width="557" height="1" uuid="f51de2b1-7d2e-440d-b57a-aa5264415539"/>
+			</line>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band splitType="Stretch"/>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="14" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

@@ -1,0 +1,61 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.cadastro.ciclo.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body">
+		<h:form>
+		    <rich:panel header="#{msg['search.title']}">
+		    	
+		    	<h:panelGrid columns="2">
+		    		<t:text id="searchSigla" label="search.label.sigla" value="#{ciclo.hmFilter['sigla']}" />
+		    	</h:panelGrid>
+		    	<br />
+		    	
+		    	<t:button id="find" bean="#{ciclo}" action="find" value="search.button.search" width="150"
+		    		ajax="true" reRender="tabSelecao, pan"/>
+		    	
+		    	<t:separator />
+		    	
+		    	<t:editToolBar id="pan" bean="#{ciclo}" selected="#{cicloSelected}"
+		    	actionNew="test" actionDelete="delete" actionView="view" actionEdit="edit" />
+		    	
+	    		<t:table id="tabSelecao" value="#{cicloResultList}" compareId="#{cicloSelected.id}" maxPages="5" rows="5">
+	    			<f:facet name="header">
+		    			<rich:columnGroup>
+		    				<t:column width="100" value="#{msg['search.table.sigla']}" />
+		    				<t:column width="100" value="#{msg['search.table.data_base']}" />
+		    				<t:column width="100" value="#{msg['search.table.inicio_rol']}" />
+		    				<t:column width="100" value="#{msg['search.table.fim_rol']}" />
+	    				</rich:columnGroup>
+		    		</f:facet>
+		    		
+		    		<t:column width="100" value="#{row.sigla}" styleClass="date_text"/>
+    				<t:column width="100" value="#{row.dataBase}" styleClass="date_text">
+    					<f:convertDateTime pattern="MM/yyyy" />
+    				</t:column>
+    				<t:column width="100" value="#{row.dataInicioRol}" styleClass="date_text">
+    					<f:convertDateTime pattern="MM/yyyy" />
+    				</t:column>
+    				<t:column width="100" value="#{row.dataFimRol}" styleClass="date_text">
+    					<f:convertDateTime pattern="MM/yyyy" />
+    				</t:column>
+		    		
+    				<t:selectColumn bean="#{ciclo}" action="select" reRender="pan" />
+		    	</t:table>
+		    </rich:panel>
+	    </h:form>
+	</ui:define> 
+</ui:composition>

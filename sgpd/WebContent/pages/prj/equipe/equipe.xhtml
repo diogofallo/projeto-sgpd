@@ -1,0 +1,41 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template_prjAtivo.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.prj.equipe.resource.labels" />
+	<ui:param name="panelHeader" value="#{msg['equipe.title']}" />
+	
+	<ui:define name="label">
+		#{prj.ativo.nome} - #{msg['title']}
+	</ui:define>
+	<ui:define name="body_projeto">
+
+		<h:panelGrid columns="1">
+			<t:text id="desc_equipe" label="equipe.label.descricao" editable="false" />
+			<t:table id="tabEquipe" value="#{participanteProjeto.allPrj}" width="750" maxPages="5" rows="20">
+				<f:facet name="header">
+					<rich:columnGroup>
+						<rich:column width="225"><h:outputLabel style="font-weight: bold" value="#{msg['equipe.table.nome']}" /></rich:column>
+						<rich:column width="100"><h:outputLabel style="font-weight: bold" value="#{msg['equipe.table.funcao']}" /></rich:column>
+						<rich:column width="100"><h:outputLabel style="font-weight: bold" value="#{msg['equipe.table.categoria']}" /></rich:column>
+						<rich:column width="325"><h:outputLabel style="font-weight: bold" value="#{msg['equipe.table.empregadora']}" /></rich:column>
+					</rich:columnGroup>
+				</f:facet>
+	  			<rich:column width="225"><h:outputLabel value="#{row.pessoa.nome eq null ? 'Recurso Humano' : row.pessoa.nome}" /></rich:column>
+	  			<rich:column width="100"><h:outputLabel value="#{row.funcaParticipante.descricao}" /></rich:column>
+	  			<rich:column width="100"><h:outputLabel value="#{row.categoriaParticipante.descricao}" /></rich:column>
+	  			<rich:column width="325"><h:outputLabel value="#{row.entidadeEmpregadora.razaoSocial}" /></rich:column>
+	  		</t:table>
+		</h:panelGrid>
+
+	</ui:define> 
+</ui:composition>

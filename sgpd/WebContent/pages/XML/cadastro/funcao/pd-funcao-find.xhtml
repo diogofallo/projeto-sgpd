@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- <?xml version='1.0' encoding='UTF-8' ?> -->
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:rich="http://richfaces.org/rich"
+	xmlns:a4j="http://richfaces.org/a4j"
+	xmlns:t="http://www.mfap.com.br/tags" template="/layout/template.xhtml">
+	<ui:param name="resourceBundle"
+		value="br.com.mfap.sgpd.xml.cadastro.funcao.resource.labels" />
+		
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}" />
+	</ui:define>
+	
+	<ui:define name="body">
+		<h:form id="frm1">
+			<rich:panel header="#{msg['find.panel.title.funcaodemembro']}">
+				<table border="0" cellspacing="10">
+					<tr>
+						<td><t:text id="txtcodigo" label="find.label.txt_codigo" width="200"
+							value="#{PdFuncaoBean.facade.txtBuscaCodigo}" /></td>
+					</tr>
+					<tr>
+						<td><t:text id="txtdescricao" label="find.label.txt_descricao" width="400"
+							value="#{PdFuncaoBean.facade.txtBuscaDescricao}" /></td>
+					</tr>
+					<tr>
+						<td><t:button id="btnpesquisar" value="find.button.pesquisar"
+							bean="#{PdFuncaoBean}" action="find" width="120" /></td>
+					</tr>
+					<tr>
+						<td>
+						<table border="0">
+							<tr>
+								<td><t:editToolBar id="pan" bean="#{PdFuncaoBean}"
+								disableEdit="#{PdFuncaoBean.facade.selected == null or PdFuncaoBean.facade.selected.id == 0}"
+									disableDelete="#{PdFuncaoBean.facade.selected == null or PdFuncaoBean.facade.selected.id == 0}"
+									selected="#{PdFuncaoBean.facade.selected}"  actionNew="add"
+									actionEdit="edit" actionDelete="delete"/> <t:table
+									id="tablesegmento" label="Funçoes" maxPages="5" rows="5"
+									value="#{PdFuncaoBean.resultList}"
+									compareId="#{PdFuncaoBean.facade.selected.id}">
+									<f:facet name="header">
+										<rich:columnGroup>
+											<rich:column width="50">
+												<h:outputText value="#{msg['find.tab.colum.codigo']}" />
+											</rich:column>
+											<rich:column width="750">
+												<h:outputText value="#{msg['find.tab.colum.descricao']}" />
+											</rich:column>
+										</rich:columnGroup>
+									</f:facet>
+									<rich:column width="50">
+										<h:outputText value="#{row.codigo}" />
+									</rich:column>
+									<rich:column width="750">
+										<h:outputText value="#{row.descricao}" />
+									</rich:column>
+									<t:selectColumn bean="#{PdFuncaoBean}" action="select"
+										reRender="tablesegmento" />
+									<a4j:support id="support" event="onRowClick" reRender="frm1">
+										<f:setPropertyActionListener
+											target="#{PdFuncaoBean.facade.selected}" value="#{row}" />
+									</a4j:support>
+								</t:table></td>
+							</tr>
+						</table>
+						</td>
+					</tr>
+				</table>
+			</rich:panel>
+		</h:form>
+	</ui:define>
+</ui:composition>
+

@@ -1,0 +1,33 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.cadastro.ciclo.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body">
+		<h:form>
+		    <rich:panel header="#{msg['new.title']}">
+		    	
+		    	<h:panelGrid columns="2">
+		    		<t:month  id="data_base" label="new.data_base.label" editable="true"
+		    		monthValue="#{ciclo.hmDate['base_month']}" yearValue="#{ciclo.hmDate['base_year']}" />
+		    	</h:panelGrid>
+		    	<br />
+		    	
+		    	<t:button id="find" bean="#{ciclo}" action="add" value="button.new" width="150" />
+		    	<t:button id="cancel" bean="#{ciclo}" action="cancel" value="button.cancel" width="150" />
+		    </rich:panel>
+	    </h:form>
+	</ui:define> 
+</ui:composition>

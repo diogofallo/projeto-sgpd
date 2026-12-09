@@ -1,0 +1,25 @@
+<ui:composition 
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:a="http://richfaces.org/a4j"
+	xmlns:c="http://java.sun.com/jstl/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:s="http://jboss.com/products/seam/taglib">
+	
+	<c:if test="#{rendered == null}"><c:set var="rendered" value="true" /></c:if>
+	<c:if test="#{ajax == null}"><c:set var="ajax" value="false" /></c:if>
+	<c:if test="#{disabled == null}"><c:set var="disabled" value="false" /></c:if>
+	
+	<h:commandButton id="#{id}" value="#{msg[value]}" actionListener="#{bean[actionListener]}"
+		immediate="#{immediate}" style="width: #{width}px; #{style}" rendered="#{rendered and not ajax}" 
+		styleClass="#{disabled ? 'button_disabled' : 'button_normal'}" onclick="#{onclick}"
+		onmouseover="this.className='button_over'" onmouseout="this.className='button_normal'" disabled="#{disabled}" />
+	
+	<a:commandButton id="#{id}_ajax" value="#{msg[value]}" actionListener="#{bean[actionListener]}" 
+		style="width: #{width}px; #{style}" reRender="#{reRender}" rendered="#{rendered and ajax}" 
+		styleClass="#{disabled ? 'button_disabled' : 'button_normal'}" oncomplete="#{oncomplete}"
+		onmouseover="this.className='button_over'" onmouseout="this.className='button_normal'" disabled="#{disabled}">
+		
+		<ui:insert />
+		
+	</a:commandButton>	
+</ui:composition>

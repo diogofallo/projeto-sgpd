@@ -1,0 +1,49 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template_prjAtivo.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.lancamento.entidadeprojeto.resource.labels" />
+	
+	<ui:define name="label">
+		#{prj.ativo.nome} - #{msg['title']}
+	</ui:define>
+	<ui:define name="body_projeto">
+		<rich:panel style="margin-top: 5px">
+	    	<f:facet name="header">#{msg['entidade.title']}</f:facet>
+	    	
+			<t:editToolBar id="pan" bean="#{entidadeProjeto}" selected="#{entidadeProjetoSelected}"
+   			actionNew="add" actionEdit="edit" actionView="view" actionDelete="delete"  
+   			disableDelete="#{entidadeProjetoSelected.flag ne 'SGPD'}"/>
+    		
+			<t:table id="tabEquipe" value="#{entidadeProjetoResultList}" compareId="#{entidadeProjetoSelected.id}" width="750" maxPages="5" rows="20">
+				<f:facet name="header">
+					<rich:columnGroup>
+						<rich:column width="300"><h:outputLabel style="font-weight: bold" value="#{msg['entidade.razao_social']}" /></rich:column>
+						<rich:column width="125"><h:outputLabel style="font-weight: bold" value="#{msg['entidade.cnpj']}" /></rich:column>
+						<rich:column width="150"><h:outputLabel style="font-weight: bold" value="#{msg['entidade.estado']}" /></rich:column>
+						<rich:column width="100"><h:outputLabel style="font-weight: bold" value="#{msg['entidade.funcao']}" /></rich:column>
+						<rich:column width="75"><h:outputLabel style="font-weight: bold" value="#{msg['entidade.nova']}" /></rich:column>
+					</rich:columnGroup>
+				</f:facet>
+    			<t:column width="300" value="#{row.entidade.razaoSocial}" />
+    			<t:column width="125" value="#{row.entidade.cnpjFormat}" />
+    			<t:column width="150" value="#{row.uf.nome}" />
+    			<t:column width="100" value="#{row.proponente eq 'S' ? 'Proponente' : row.funcaoEntidade.descricao}" />
+    			<rich:column width="75" style="text-align: center; white-space: nowrap">
+    				<h:selectBooleanCheckbox value="#{row.flag eq 'SGPD'}" disabled="true" />
+    			</rich:column>
+    			
+    			<t:selectColumn bean="#{entidadeProjeto}" action="select" reRender="pan" />
+    		</t:table>
+	    </rich:panel>
+	</ui:define> 
+</ui:composition>

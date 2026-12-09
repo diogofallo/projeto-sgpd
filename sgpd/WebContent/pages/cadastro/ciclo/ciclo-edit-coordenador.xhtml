@@ -1,0 +1,34 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.cadastro.ciclo.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body">
+		<h:form>
+		    <rich:panel header="#{msg['edit.title_coord']}">
+		    	<h:panelGrid columns="2">
+		    		<t:text id="lov_nome" label="edit.coord.nome" value="#{ciclo.coordenador.pessoa.nome}" editable="false" />
+    				<t:text id="lov_cpf" label="edit.coord.cpf" value="#{ciclo.coordenador.pessoa.cpfFormated}" editable="false" />
+    				<t:text id="lov_nasc" label="edit.coord.nasc" value="#{ciclo.coordenador.pessoa.dataNascimento}" editable="false" />
+    				<t:date id="data_inicio" label="edit.coord.data_inicio" value="#{ciclo.coordenador.dataInicio}" />
+    				<t:date id="data_fim" label="edit.coord.data_fim" value="#{ciclo.coordenador.dataFim}" />
+		    	</h:panelGrid>
+		    	<br />
+		    	<t:button id="btSave" bean="#{ciclo}" action="backCoord" value="edit.button.save" />
+		    	<t:button id="btCancel" bean="#{ciclo}" action="backCoord" value="edit.button.cancel" immediate="true" />
+		    </rich:panel>
+	    </h:form>
+	</ui:define> 
+</ui:composition>

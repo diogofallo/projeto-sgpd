@@ -1,0 +1,57 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags">
+                
+        <c:if test="#{width == null}"><c:set var="width" value="500" /></c:if>
+        <c:if test="#{height == null}"><c:set var="height" value="500" /></c:if>
+        <c:if test="#{maxPages == null}"><c:set var="maxPages" value="10" /></c:if>
+		<c:if test="#{rows == null}"><c:set var="rows" value="10" /></c:if>
+		<c:if test="#{beanLov == null}"><c:set var="beanLov" value="#{bean}" /></c:if>
+		
+		<rich:modalPanel id="#{id}" width="#{width}" height="#{height}">
+        	<f:facet name="header"><h:outputText value="#{msg[title]}" /></f:facet>
+			<f:facet name="controls"><h:graphicImage value="/img/close_16.png" style="cursor:pointer" onclick="Richfaces.hideModalPanel('#{id}')" /></f:facet>
+	    	 
+	    	<h:form id="formInternoLov">
+	    		
+	    		<a:outputPanel ajaxRendered="true">
+	    			<h:panelGrid columns="2">
+	    				<ui:insert name="filtro" />
+	    			</h:panelGrid>
+	    		</a:outputPanel>
+	    		
+	    		<br />
+		    	<t:button id="#{id}find" bean="#{beanLov}" action="#{filterLov}" value="search.button.search" width="150"
+		    		ajax="true" reRender="#{id}tabSelecao" oncomplete="javascript:verifySelection('#{compareId}');" />
+	    	
+		    	<t:separator />
+		    	
+	    		<rich:dataTable id="#{id}tabSelecao" value="#{list}" var="row" rows="#{rows}" 
+	    		onRowClick="e_onClick(this, '#{row.id}')" onRowMouseOver="e_onOver(this, '#{row.id}')" onRowMouseOut="e_onOut(this, '#{row.id}')">
+	    			<f:facet name="header">
+		    			<rich:columnGroup>
+		    				<ui:insert name="headers" />
+	    				</rich:columnGroup>
+		    		</f:facet>
+		    		
+		    		<ui:insert name="columns" />
+		    		
+		    		<rich:column style="display: none">
+						<a:commandLink value="#{row.id == compareId ? 'XselectedX' : 'Select'}" actionListener="#{bean[actionListener]}" oncomplete="javascript:Richfaces.hideModalPanel('#{id}')" reRender="#{reRender}">
+							<f:param name="#{id}_p_#{row.id}" value="#{row.id}" />
+						</a:commandLink>
+					</rich:column>
+		    		
+		    		<f:facet name="footer">
+		    			<rich:datascroller for="#{id}tabSelecao" maxPages="#{maxPages}" oncomplete="javascript:verifySelection('#{compareId}');" />
+		    		</f:facet>
+		    	</rich:dataTable>
+		    </h:form>
+        </rich:modalPanel>
+</ui:composition>

@@ -1,0 +1,10 @@
+<Context path="/josefas" docBase="josefas"
+        debug="5" reloadable="true" crossContext="true">
+
+  <Resource name="jdbc/JosefasDB" auth="Container" type="javax.sql.DataSource"
+               maxActive="100" maxIdle="30" maxWait="10000"
+               username="sa" driverClassName="org.postgresql.Driver"
+               
+               url="jdbc:hsqldb:."/>
+ 
+</Context>

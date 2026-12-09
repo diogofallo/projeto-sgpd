@@ -1,0 +1,38 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.acompanhamento.arquivos.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body">
+		<h:form enctype="multipart/form-data">
+			<rich:panel header="#{msg['edit.title']}">		
+		    	<h:panelGrid columns="2">
+					
+					<t:text id="titulo" label="label.memoria.descricao" value="#{arquivoSelected.descricao}" width="250" required="true"
+					editable="#{projetoMemoria.editable}"/>
+					
+					<t:upload label="label.memoria.titulo.arquivo" bean="#{arquivoSelected}" data="arquivo" fileName="arquivoNome" required="true" 
+					editable="#{arquivo.editable and arquivoSelected.id eq null}" renderDownload="#{arquivoSelected.id ne null}" />
+					
+					<t:date id="data" label="label.memoria.data" value="#{arquivoSelected.data}" required="true" editable="false" />
+		    	</h:panelGrid>
+		    	
+		    	<br />
+		    	<t:button id="btSave" bean="#{arquivo}" action="save" value="button.save" rendered="#{arquivo.editable}" />
+		    	<t:button id="btCancel" bean="#{arquivo}" action="cancel" value="button.cancel" immediate="true" />
+			</rich:panel>
+		</h:form>
+	</ui:define> 
+</ui:composition>

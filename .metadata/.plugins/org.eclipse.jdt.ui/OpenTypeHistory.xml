@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<typeInfoHistroy>
+<typeInfo handle="=sgpd-ejb/ejbModule&lt;br.com.mfap.sgpd.cadastro.cicloprojeto.action{CicloProjetoActionBean.java[CicloProjetoActionBean" modifiers="1" timestamp="1221593618000"/>
+<typeInfo handle="=sgpd-ejb/ejbModule&lt;br.com.mfap.sgpd.cadastro.ciclo.action{CicloAction.java[CicloAction" modifiers="513" timestamp="1222906036000"/>
+<typeInfo handle="=sgpd-ejb/ejbModule&lt;br.com.mfap.sgpd.cadastro.participante.action{ParticipanteActionBean.java[ParticipanteActionBean" modifiers="1" timestamp="1239719863640"/>
+<typeInfo handle="=sgpd-ejb/ejbModule&lt;br.com.mfap.sgpd.util.action{UtilActionBean.java[UtilActionBean" modifiers="1" timestamp="1239650806406"/>
+<typeInfo handle="=sgpd-ejb/ejbModule&lt;enove{Util.java[Util" modifiers="1" timestamp="1239895729250"/>
+<typeInfo handle="=sgpd-ejb/ejbModule&lt;br.com.mfap.sgpd.XML.projeto.inic_execucao.action{InicExecProjetoBean.java[InicExecProjetoBean" modifiers="1" timestamp="1239734497203"/>
+<typeInfo handle="=sgpd-ejb/ejbModule&lt;br.com.mfap.sgpd.cadastro.ciclo.action{CicloActionBean.java[CicloActionBean" modifiers="1" timestamp="1239719863562"/>
+<typeInfo handle="=sgpd-ejb/ejbModule&lt;br.com.mfap.sgpd.XML.gestao.projeto.cadastro.projetobase.action{GestaoProjetoBean.java[GestaoProjetoBean" modifiers="1" timestamp="1238595166234"/>
+</typeInfoHistroy>

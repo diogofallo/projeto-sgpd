@@ -1,0 +1,38 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.usuario.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body">
+		<h:form>
+		    <rich:panel header="#{msg['edit.title']}">
+		    	
+		    	<h:panelGrid columns="2">
+		    		<t:text id="username" label="edit.label.username" value="#{usuarioSelected.username}" width="100" editable="#{usuarioAction.editable}" required="true" />
+		    		<t:password id="password" label="edit.label.password" value="#{usuarioSelected.password}" required="true" editable="#{usuarioAction.editable}" rendered="#{usuarioSelected.id eq null}" />
+		    		<t:text id="nome" label="edit.label.nome" value="#{usuarioSelected.nome}" required="true" editable="#{usuarioAction.editable}" width="200" />
+		    		<t:combo id="idioma" label="edit.label.idioma" value="#{usuarioSelected.idioma}" width="150" 
+		    		editable="#{usuarioAction.editable}" listItems="#{idiomaAction.all}" itemLabel="descricao" />
+		    		<t:combo id="grupo" label="edit.label.grupo" value="#{usuarioSelected.grupo}" width="150" required="true" 
+		    		editable="#{usuarioAction.editable}" listItems="#{grupoAction.all}" itemLabel="nome" />
+		    	</h:panelGrid>
+		    	<br />
+		    	<t:button id="btSave" bean="#{usuarioAction}" action="save" value="edit.button.save" rendered="#{usuarioAction.editable}" />
+		    	<t:button id="btChagePass" bean="#{usuarioAction}" action="changePass" value="edit.button.change_pass" rendered="#{usuarioSelected.id != null and usuarioAction.editable}" />
+		    	<t:button id="btCancel" bean="#{usuarioAction}" action="cancel" value="edit.button.cancel" immediate="true" />
+		    </rich:panel>
+	    </h:form>
+	</ui:define> 
+</ui:composition>

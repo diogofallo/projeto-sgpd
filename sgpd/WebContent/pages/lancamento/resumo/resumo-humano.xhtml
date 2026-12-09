@@ -1,0 +1,81 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template_prjAtivo.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.lancamento.resumo.resource.labels" />
+	<ui:param name="panelHeader" value="#{msg['search.title']}" />
+	
+	<ui:define name="label">
+		#{prj.ativo.nome} - #{msg['title']}
+	</ui:define>
+	<ui:define name="body_projeto">
+		<h:panelGrid columns="2">
+			<t:text id="txt_ano" label="recurso.label.ano" value="#{resumo.cicloProjeto.ciclo.sigla}" editable="false" />
+			<t:text id="txt_rubrica" label="recurso.label.rubrica" value="#{resumo.rubricaAneel.descricao}" editable="false" />
+		</h:panelGrid>	
+		<t:separator />
+		<rich:panel header="#{msg['tab.title']}">
+			<t:table id="tabEntidade" value="#{resumo.resumoList}" width="740" maxPages="5" rows="10" selectable="false">
+				<f:facet name="header">
+					<rich:columnGroup>
+						<t:column width="100" value="#{msg['tab_entidade.sigla']}" />
+						<t:column width="100" value="#{msg['tab_entidade.funcao']}" />
+						<t:column width="100" value="#{msg['tab_entidade.valor_prj']}" />
+						<t:column width="100" value="#{msg['tab_entidade.valor_sgpd']}" />
+						<t:column width="100" value="#{msg['tab_entidade.diferenca']}" />
+					</rich:columnGroup>
+				</f:facet>
+				<rich:column width="100">
+					<h:outputText value="#{row.projetoEntidade.entidade.sigla}" />
+					<f:facet name="footer"><h:outputText value="" /></f:facet>
+				</rich:column>
+				<rich:column width="100">
+					<h:outputText value="#{row.projetoEntidade.funcaoEntidade.descricao eq null ? 'Proponente' : row.projetoEntidade.funcaoEntidade.descricao}" />
+					<f:facet name="footer"><h:outputText value="" /></f:facet>
+				</rich:column>
+				<rich:column width="100">
+					<h:outputText value="#{row.valorPrj}">
+						<f:convertNumber type="currency" />
+					</h:outputText>
+					<f:facet name="footer">
+						<h:outputText value="#{resumo.totalPrj}">
+							<f:convertNumber type="currency" />
+						</h:outputText>
+					</f:facet>
+				</rich:column>
+				<rich:column width="100">
+					<h:outputText value="#{row.valorSgpd}">
+						<f:convertNumber type="currency" />
+					</h:outputText>
+					<f:facet name="footer">
+						<h:outputText value="#{resumo.totalSgpd}">
+							<f:convertNumber type="currency" />
+						</h:outputText>
+					</f:facet>
+				</rich:column>
+				<rich:column width="100">
+					<h:outputText value="#{row.valorPrj - row.valorSgpd}">
+						<f:convertNumber type="currency" />
+					</h:outputText>
+					<f:facet name="footer">
+						<h:outputText value="#{resumo.totalPrj - resumo.totalSgpd}">
+							<f:convertNumber type="currency" />
+						</h:outputText>
+					</f:facet>
+				</rich:column>
+			</t:table>
+			
+			<br />
+		    <t:button id="btView" bean="#{resumo}" action="cancel" value="button.cancel" width="150" />
+		</rich:panel>
+	</ui:define>
+</ui:composition>

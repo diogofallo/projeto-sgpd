@@ -1,0 +1,26 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+				xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:rich="http://richfaces.org/rich">
+                
+		<c:if test="#{initial eq null}"><c:set var="initial" value="first" /></c:if>
+		<c:if test="#{showLabel eq null and ignoreTestLabel eq null}"><c:set var="showLabel" value="Exibir" /></c:if>
+		<c:if test="#{hideLabel eq null and ignoreTestLabel eq null}"><c:set var="hideLabel" value="Ocultar" /></c:if>
+		
+		<rich:togglePanel stateOrder="first, last" switchType="client" initialState="#{initial}">
+			<f:facet name="first">
+				<h:panelGrid columns="1" cellpadding="0" cellspacing="1">
+					<rich:toggleControl value="#{hideLabel}" switchToState="last" />
+					
+					<h:panelGrid columns="1" cellpadding="0" cellspacing="0">
+						<ui:insert />
+					</h:panelGrid>
+				</h:panelGrid>
+			</f:facet>
+			<f:facet name="last">
+				<rich:toggleControl value="#{showLabel}" switchToState="first" />
+			</f:facet>
+		</rich:togglePanel>
+</ui:composition>

@@ -1,0 +1,21 @@
+#Mon Apr 20 17:58:39 GMT-03:00 2009
+content_assist_proposals_foreground=0,0,0
+spelling_locale_initialized=true
+markOccurrences=false
+org.eclipse.jdt.ui.text.templates_migrated=true
+useAnnotationsPrefPage=true
+eclipse.preferences.version=1
+org.eclipse.jface.textfont=1|Courier New|10.0|0|WINDOWS|1|0|0|0|0|0|0|0|0|1|0|0|0|0|Courier New;
+tabWidthPropagated=true
+org.eclipse.jdt.ui.editor.tab.width=
+fontPropagated=true
+org.eclipse.jdt.ui.text.custom_code_templates=<?xml version\="1.0" encoding\="UTF-8" standalone\="no"?><templates/>
+org.eclipse.jdt.ui.javadoclocations.migrated=true
+proposalOrderMigrated=true
+content_assist_proposals_background=255,255,255
+org.eclipse.jdt.ui.formatterprofiles.version=11
+org.eclipse.jdt.internal.ui.navigator.layout=2
+useQuickDiffPrefPage=true
+org.eclipse.jdt.ui.text.custom_templates=<?xml version\="1.0" encoding\="UTF-8" standalone\="no"?><templates/>
+content_assist_lru_history=<?xml version\="1.0" encoding\="UTF-8" standalone\="no"?><history maxLHS\="100" maxRHS\="10"><lhs name\="java.util.Collection"><rhs name\="java.util.ArrayList"/></lhs><lhs name\="java.lang.Iterable"><rhs name\="java.util.ArrayList"/></lhs><lhs name\="java.util.List"><rhs name\="java.util.ArrayList"/></lhs><lhs name\="br.com.mfap.sgpd.relatorio.test.Projetos"><rhs name\="br.com.mfap.sgpd.relatorio.test.Projetos"/></lhs><lhs name\="net.sf.jasperreports.view.JRHyperlinkListener"><rhs name\="net.sf.jasperreports.view.JRViewer"/></lhs><lhs name\="javax.swing.JPanel"><rhs name\="net.sf.jasperreports.view.JRViewer"/></lhs><lhs name\="javax.accessibility.Accessible"><rhs name\="net.sf.jasperreports.view.JRViewer"/></lhs><lhs name\="javax.swing.JComponent"><rhs name\="net.sf.jasperreports.view.JRViewer"/></lhs><lhs name\="javax.swing.TransferHandler$HasGetTransferHandler"><rhs name\="net.sf.jasperreports.view.JRViewer"/></lhs><lhs name\="java.awt.Container"><rhs name\="net.sf.jasperreports.view.JRViewer"/></lhs><lhs name\="java.awt.Component"><rhs name\="net.sf.jasperreports.view.JRViewer"/></lhs><lhs name\="java.awt.image.ImageObserver"><rhs name\="net.sf.jasperreports.view.JRViewer"/></lhs><lhs name\="java.awt.MenuContainer"><rhs name\="net.sf.jasperreports.view.JRViewer"/></lhs><lhs name\="net.sf.jasperreports.view.JRViewer"><rhs name\="net.sf.jasperreports.view.JRViewer"/></lhs><lhs name\="br.com.mfap.sgpd.cadastro.cicloprojeto.model.CicloProjeto"><rhs name\="br.com.mfap.sgpd.cadastro.cicloprojeto.model.CicloProjeto"/></lhs><lhs name\="javax.faces.application.FacesMessage"><rhs name\="javax.faces.application.FacesMessage"/></lhs><lhs name\="br.com.mfap.sgpd.relatorio.participante.model.HorasReais"><rhs name\="br.com.mfap.sgpd.relatorio.participante.model.HorasReais"/></lhs><lhs name\="br.com.mfap.sgpd.relatorio.td_pub.model.RelatorioPadrao"><rhs name\="br.com.mfap.sgpd.relatorio.td_pub.model.RelatorioPadrao"/></lhs><lhs name\="br.com.mfap.sgpd.XML.gestao.mov_financeira.facade.MovFinancCcpdDAO"><rhs name\="br.com.mfap.sgpd.XML.gestao.mov_financeira.facade.MovFinancCcpdDAO"/></lhs><lhs name\="br.com.mfap.sgpd.XML.projeto.prorrogacao.model.PdProjetoProrrogacaoModel"><rhs name\="br.com.mfap.sgpd.XML.projeto.prorrogacao.model.PdProjetoProrrogacaoModel"/></lhs><lhs name\="java.lang.CharSequence"><rhs name\="java.lang.String"/></lhs></history>
+org.eclipse.jdt.ui.text.code_templates_migrated=true

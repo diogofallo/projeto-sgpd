@@ -1,0 +1,98 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags">
+                
+                
+                
+	<t:table id="tabRTerc" value="#{lancamentoEconomico.recursoFisicoTerceiroList}" selectable="false" maxPages="5" rows="10">
+		<f:facet name="header">
+			<rich:columnGroup>
+				<t:column width="18" value="" />
+				<t:column value="#{msg['table.recurso']}" />
+				<t:column width="90" value="#{msg['table.previsto']}" />
+				<t:column width="80" value="#{msg['table.real']}" />
+				<t:column width="100" value="#{msg['table.cc']}" />
+				<t:column width="200" value="#{msg['table.rubrica']}" />
+				<t:column width="50" value="#{msg['table.odi_ods']}" />
+				<t:column width="90" value="#{msg['table.cci_ccd']}" />
+			</rich:columnGroup>
+		</f:facet>
+		<rich:column >
+			<h:commandLink action="acomp-arquivos-find" actionListener="#{arquivo.actionSelect}" style="border: 0px" rendered="#{row.id ne null}">
+				<h:graphicImage value="/img/files.png" style="border: 0px" />
+				<f:param name="p_origem" value="LANCAMENTO_ECONOMICO_FISICO_TERCEIRO" />
+				<f:param name="p_id_origem" value="#{row.id}" />
+				<f:param name="p_view_id" value="acomp-lanc_economico-edit" />
+			</h:commandLink>
+			<f:facet name="footer"><h:outputText value="" /></f:facet>
+		</rich:column>
+ 		<rich:column >
+			<h:outputLabel value="#{row.recursoFisico.descricaoLimite200}" />
+			<f:facet name="footer"><h:outputText value="" /></f:facet>
+ 		</rich:column>
+ 		<rich:column >
+			<h:outputLabel value="#{row.valorLancar}">
+				<f:convertNumber type="currency"/>
+			</h:outputLabel>
+			<f:facet name="footer">
+				<h:outputText id="txtTotalFTercPrev" value="#{lancamentoEconomico.totalFisicoTerceiroPrevisto}">
+					<f:convertNumber type="currency" />
+				</h:outputText>
+			</f:facet>
+ 		</rich:column>
+		<rich:column >
+			<h:inputText id="txtValorFTerc" value="#{row.valor}" style="width:80px" converter="#{utilAction.doubleConverter}">
+				<a:support event="onchange" reRender="txtValorFTerc, txtTotalFTercReal, cpRubrica, cpClasseContabil, cpOrdem, cpCentroCusto" />
+			</h:inputText>
+			<f:facet name="footer">
+				<h:outputText id="txtTotalFTercReal" value="#{lancamentoEconomico.totalFisicoTerceiroRealizado}">
+					<f:convertNumber type="currency" />
+				</h:outputText>
+			</f:facet>
+		</rich:column>
+		<rich:column >
+			<h:panelGrid columns="1" cellpadding="0" cellspacing="0" style="width: 100%">
+				<t:combo id="cpClasseContabil" renderLabel="false" value="#{row.classeContabil}" itemLabel="numero" width="100" renderBlankItem="false">
+					<f:selectItem itemLabel="" itemValue="#{null}" />
+					<f:selectItems value="#{lancamentoEconomico.classeContabilByRecursoTerceiro[row.recursoFisico.rubricaMenor]}" />
+				</t:combo>
+			</h:panelGrid>
+			<f:facet name="footer"><h:outputText value="" /></f:facet>
+		</rich:column>
+		<rich:column >
+			<h:panelGrid columns="1" cellpadding="0" cellspacing="0" style="width: 100%">
+				<h:selectOneMenu id="cpRubrica" value="#{row.rubricaMenor}" width="200" disabled="true" converter="#{utilAction.selectOneMenuConverter}">
+					<f:selectItem itemLabel="" itemValue="#{null}" />
+					<f:selectItems value="#{lancamentoEconomico.rubricaMenorList}" />
+				</h:selectOneMenu>
+			</h:panelGrid>
+			<f:facet name="footer"><h:outputText value="" /></f:facet>
+		</rich:column>
+		<rich:column >
+			<h:panelGrid columns="1" cellpadding="0" cellspacing="0" style="width: 100%">
+				<h:selectOneMenu id="cpOrdem" value="#{row.ordem}" width="50" converter="#{utilAction.selectOneMenuConverter}">
+					<f:selectItem itemLabel="" itemValue="#{null}" />
+					<f:selectItems value="#{lancamentoEconomico.ordemList}" />
+				</h:selectOneMenu>
+			</h:panelGrid>
+			<f:facet name="footer"><h:outputText value="" /></f:facet>
+		</rich:column>
+		<rich:column >
+			<h:panelGrid columns="1" cellpadding="0" cellspacing="0" style="width: 100%">
+				<h:selectOneMenu id="cpCentroCusto" value="#{row.centroCusto}" width="90" converter="#{utilAction.selectOneMenuConverter}">
+					<f:selectItem itemLabel="" itemValue="#{null}" />
+					<f:selectItems value="#{lancamentoEconomico.centroCustoList}" />
+				</h:selectOneMenu>
+			</h:panelGrid>
+			<f:facet name="footer"><h:outputText value="" /></f:facet>
+		</rich:column>
+  	</t:table>
+                
+                
+</ui:composition>

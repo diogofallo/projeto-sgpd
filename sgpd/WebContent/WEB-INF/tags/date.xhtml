@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+				xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:rich="http://richfaces.org/rich">
+
+	<c:if test="#{rendered == null}"><c:set var="rendered" value="true"></c:set></c:if>
+	<c:if test="#{required == null}"><c:set var="required" value="false"></c:set></c:if>
+	<c:if test="#{editable == null}"><c:set var="editable" value="true"></c:set></c:if>
+
+	<h:outputLabel value="#{(required and editable ? '* ' : '')}#{msg[label]}#{(not editable ? ': ' : '')}" 
+	styleClass="#{(required and editable ? 'labelRequired' : '')}#{(not editable ? 'labelNonEditable' : '')}" for="#{id}" rendered="#{rendered}" />
+	
+	<h:panelGrid columns="2" cellpadding="0" cellspacing="0" rendered="#{rendered}">
+		<rich:calendar datePattern="dd/MM/yyyy" popup="true" showWeeksBar="false" id="#{id}" value="#{value}" style="width: #{width}px"  required="#{required}" disabled="#{disabled == null ? false : disabled}" rendered="#{editable == null ? true : editable}">
+			<f:facet name="todayControl"><h:outputText value="Hoje" /></f:facet>
+		</rich:calendar>
+		<h:outputText value="#{value}" rendered="#{editable == null ? false : not editable}" styleClass="textNonEditable" />
+		<h:message for="#{id}" styleClass="localMessage" style="margin-left: 10px;"></h:message>
+	</h:panelGrid>
+</ui:composition>

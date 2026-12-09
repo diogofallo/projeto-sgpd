@@ -1,0 +1,50 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template_prjAtivo.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.acompanhamento.titularizacao.resource.labels" />
+	<ui:param name="panelHeader" value="#{msg['edit.title']}" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+	<ui:define name="body_projeto">
+		<h:panelGrid columns="2">
+			<t:text id="t_ano" label="search.label.ano" value="#{titularizacao.cicloProjeto.ciclo.sigla}" editable="false" />
+			<t:text id="t_mes" label="search.label.mes" value="#{titularizacao.mesSelected.label}" editable="false" />
+		</h:panelGrid>
+		<t:separator />
+		<rich:panel header="#{msg['edit.title']}">		
+		    <h:panelGrid columns="2">
+		    	<t:combo id="titulo" label="edit.label.titulo" value="#{titularizacaoSelected.tituloCapacitacao}" editable="#{titularizacao.editable}"
+		    	listItems="#{titularizacao.allTitulo}" itemLabel="descricao" required="true"/>
+		    	
+		    	<t:combo id="participante" label="edit.label.nome" value="#{titularizacaoSelected.participante}" editable="#{titularizacao.editable}"
+		    	listItems="#{titularizacao.allParticipante}" itemLabel="nome" required="true"/>
+		    	
+		    	<t:combo id="instituicao" label="edit.label.instituicao" value="#{titularizacaoSelected.entidade}" editable="#{titularizacao.editable}"
+		    	listItems="#{titularizacao.allEntidade}" itemLabel="sigla" required="true"/>
+								
+				<t:date id="data_conclusao" label="edit.label.dataconclusao" value="#{titularizacaoSelected.dataConclusao}" required="true" editable="#{titularizacao.editable}" />
+												
+				<t:text id="areaPesquisa" label="edit.label.areapesquisa" value="#{titularizacaoSelected.areaPesquisa}" width="250" editable="#{titularizacao.editable}"/>	
+				
+				<t:text id="tituloTrabalho" label="edit.label.titulotrabalho" value="#{titularizacaoSelected.tituloTrabalho}" width="250"  editable="#{titularizacao.editable}"/>		    			    	
+
+		    </h:panelGrid>
+		    	
+		    <br />
+		    <t:button id="btSave" bean="#{titularizacao}" action="save" value="button.save" rendered="#{titularizacao.editable}" />
+		    <t:button id="btCancel" bean="#{titularizacao}" action="cancel" value="button.cancel" immediate="true" />
+		</rich:panel>
+	</ui:define> 
+</ui:composition>

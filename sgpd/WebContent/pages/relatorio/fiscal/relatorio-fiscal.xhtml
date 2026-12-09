@@ -1,0 +1,100 @@
+<!DOCTYPE composition PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:s="http://jboss.com/products/seam/taglib"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:rich="http://richfaces.org/rich"
+                xmlns:a="http://richfaces.org/a4j"
+                xmlns:c="http://java.sun.com/jstl/core"
+                xmlns:t="http://www.mfap.com.br/tags"
+                template="/layout/template.xhtml">
+
+	<ui:param name="resourceBundle" value="br.com.mfap.sgpd.relatorio.fiscal.resource.labels" />
+	
+	<ui:define name="label">
+		<h:outputText value="#{msg.title}"/>
+	</ui:define>
+    <ui:define name="body">
+		<h:form>
+        	
+        	<table border="0">
+        		<tr>
+					<td>            	
+						<h:outputLabel value="#{msg['relatorio.label.grupo']}" for="cpGrupos" />
+					</td><td>
+						<h:selectOneMenu id="cpGrupos" value="#{relatorioFiscal.grupoSelected}" converter="#{utilAction.selectOneMenuConverter}" style=" width : 250px;">
+        	        		<c:forEach items="#{relatorioFiscal.grupoList}" var="item">
+            	        		<f:selectItem itemLabel="#{item.titulo}" itemValue="#{item}" />
+                			</c:forEach>
+                			<a:support event="onchange" reRender="cpProjetos, cpCiclos, cpRubrica, cpDataInicial, cpDataFinal"/>                	
+						</h:selectOneMenu> 
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<h:outputLabel value="#{msg['relatorio.label.projetos']}" for="cpProjetos" />
+					</td>
+					<td>
+						<h:selectOneMenu id="cpProjetos" value="#{relatorioFiscal.projetoSelected}" converter="#{utilAction.selectOneMenuConverter}" style=" width : 250px;">
+							<c:forEach items="#{relatorioFiscal.projetoList}" var="item">
+								<f:selectItem itemLabel="#{item.nome}" itemValue="#{item}" />
+							</c:forEach>
+							<a:support event="onchange" reRender="cpCiclos, cpRubrica, cpDataInicial, cpDataFinal"/>                	
+						</h:selectOneMenu> 
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<h:outputLabel value="#{msg['relatorio.label.ciclos']}" for="cpCiclos" disabled="#{relatorioFiscal.projetoSelected.id eq 0}" />
+					</td>
+					<td>
+						<h:selectOneMenu id="cpCiclos" value="#{relatorioFiscal.cicloProjeto}" disabled="#{relatorioFiscal.projetoSelected.id eq 0}" converter="#{utilAction.selectOneMenuConverter}" style=" width : 250px;">
+							<c:forEach items="#{relatorioFiscal.cicloProjetoList}" var="item">
+								<f:selectItem itemLabel="#{item.ciclo.sigla}" itemValue="#{item}" />
+							</c:forEach>
+							<a:support event="onchange" reRender="cpDataInicial, cpDataFinal"/>    	            
+						</h:selectOneMenu>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<h:outputLabel value="#{msg['relatorio.label.rubrica']}" for="cpRubrica" />
+					</td>
+					<td>
+						<h:selectOneMenu id="cpRubrica" value="#{relatorioFiscal.rubricaSelected}" converter="#{utilAction.selectOneMenuConverter}" style=" width : 250px;">
+							<c:forEach items="#{relatorioFiscal.rubricaList}" var="item">
+								<f:selectItem itemLabel="#{item.descricao}" itemValue="#{item}" />
+							</c:forEach>  
+						</h:selectOneMenu>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="2">
+						<table border="0" cellpadding="0" cellspacing="0" style="width:100%">  
+							<tr>
+								<td style="width:188px">
+									<h:outputLabel value="#{msg['relatorio.label.DataInicial']}" for="cpDataInicial"/><br/>
+									<rich:calendar id="cpDataInicial" value="#{relatorioFiscal.dataInicial}" datePattern="dd/MMMM/yyyy"/>									        	    
+								</td>
+								<td>
+									<h:outputLabel value="#{msg['relatorio.label.DataFinal']}" for="cpDataFinal"/><br/>
+									<rich:calendar id="cpDataFinal" value="#{relatorioFiscal.dataFinal}" datePattern="dd/MMMM/yyyy"/>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+			</table>	
+        
+	        <br />
+	        
+    	    <t:button id="btAbrirMensal" bean="#{relatorioFiscal}" action="AbrirRelatorioMensal" value="#{msg['relatorio.label.relatoriomensal']}" width="120" />
+    	    <t:button id="btAbrirAnual"  bean="#{relatorioFiscal}" action="AbrirRelatorioAnual"  value="#{msg['relatorio.label.relatorioanual']}"  width="120" />
+    	    <t:button id="btAbrirCiclo"  bean="#{relatorioFiscal}" action="AbrirRelatorioCiclo"  value="#{msg['relatorio.label.relatoriociclo']}"  width="120" />    	    	    
+    	    	    
+	    </h:form>
+        
+    </ui:define> 
+</ui:composition>

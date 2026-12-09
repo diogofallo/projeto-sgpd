@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Layout resource="/josefas/WebContent/WEB-INF/components.xml">
+ <TreeFormPage>
+  <Memento type="FileSeamComponents20">
+   <Memento type="Seam Components 2.0 File"/>
+   <Memento type="Components"/>
+   <Memento type="Factories"/>
+   <Memento type="Events"/>
+   <Memento type="Imports"/>
+  </Memento>
+ </TreeFormPage>
+</Layout>

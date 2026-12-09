@@ -1,0 +1,5 @@
+package br.com.josefas.beans;
+
+public class TestBean {
+
+}
